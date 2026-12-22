@@ -1,0 +1,2 @@
+// Exemplo fictício. Copie para dados.js e preencha com conteúdo seu.
+window.CRIS_DADOS={"classes":{"Exemplo":{"nome":"Exemplo","resumo":"Texto curto de exemplo.","caracteristicas":{"PONTOS DE VIDA INICIAIS":"10+VIGOR"}}},"origens":[{"nome":"Origem Exemplo"}],"paranormais":[],"rituais":[{"nome":"Ritual Exemplo","custo":2,"efeito":"Efeito de exemplo."}],"itens":[{"nome":"Item Exemplo","categoria":"I"}],"ameacas":[{"nome":"Ameaça Exemplo","vd":10,"tipo":"comum","tam":"médio","elem":"Sangue","slug":"ameaca-exemplo"}],"pericias":{"Luta":{"atributo":"AGI"}}};
