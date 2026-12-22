@@ -1,0 +1,65 @@
+/* Preferência de visual: 5 efeitos. Usa as cores do C.R.I.S. quando existirem. */
+
+/* 1. Botão elástico: <button class="btn-elastico"> */
+.btn-elastico, .btn-segurar {
+  font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--tx, #ece8f4); background: var(--s, #6d1fb0);
+  border: 0; border-radius: var(--r, 6px); padding: 12px 20px;
+}
+.btn-elastico { transition: transform .5s cubic-bezier(.3, 2.5, .4, 1); }
+.btn-elastico:hover { transform: scale(1.05); }
+.btn-elastico:active { transform: scale(.9); transition-duration: .1s; }
+
+/* 2. Segurar para confirmar: <button class="btn-segurar"> + efeitos.js */
+.btn-segurar {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--g, #2d2739); user-select: none; touch-action: none;
+}
+.btn-segurar::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #b0223a; transform: scaleX(0); transform-origin: left;
+  transition: transform .2s;
+}
+.btn-segurar.segurando::before { transform: scaleX(1); transition: transform 1.2s linear; }
+
+/* 3. Aba deslizante: 3 radios dentro de .abas */
+.abas {
+  display: inline-grid; grid-template-columns: repeat(3, 1fr); position: relative;
+  background: var(--dg, #1c1826); border: 0; border-radius: var(--r, 6px); padding: 4px; margin: 0;
+}
+.abas::before {
+  content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3);
+  background: var(--s, #6d1fb0); border-radius: var(--r, 6px);
+  transition: transform .35s cubic-bezier(.3, 1.4, .5, 1);
+}
+.abas:has(label:nth-of-type(2) input:checked)::before { transform: translateX(100%); }
+.abas:has(label:nth-of-type(3) input:checked)::before { transform: translateX(200%); }
+.abas label { position: relative; text-align: center; padding: 8px 16px; cursor: pointer; }
+.abas input { position: absolute; opacity: 0; pointer-events: none; }
+.abas label:has(:focus-visible) { outline: 2px solid var(--pl, #c98bff); }
+
+/* 4. Carregar e revelar: <div class="revelar" aria-busy="true">; troque para "false" quando chegar */
+.revelar { min-height: 72px; border-radius: var(--r, 6px); }
+.revelar[aria-busy="true"] {
+  background: linear-gradient(100deg, var(--dg, #1c1826) 30%, var(--g, #2d2739) 50%, var(--dg, #1c1826) 70%) 0 0 / 300% 100%;
+  animation: brilho 1.2s linear infinite;
+}
+.revelar[aria-busy="true"] > * { visibility: hidden; }
+.revelar[aria-busy="false"] > * { animation: surgir .5s both; }
+@keyframes brilho { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes surgir { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } }
+
+/* 5. Busca que abre: <label class="busca">🔍<input type="search" placeholder="Buscar" aria-label="Buscar"></label> */
+.busca {
+  display: inline-flex; align-items: center; width: 44px; height: 44px; overflow: hidden; cursor: pointer;
+  background: var(--dg, #1c1826); border: 1px solid var(--g, #2d2739); border-radius: 22px;
+  padding: 0 0 0 12px; box-sizing: border-box; transition: width .35s ease;
+}
+.busca:focus-within, .busca:has(input:not(:placeholder-shown)) { width: 240px; border-color: var(--p, #a347ff); }
+.busca input { flex: 1; min-width: 0; margin-left: 12px; font: inherit; color: inherit; background: none; border: 0; outline: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-elastico, .abas::before, .busca { transition: none; }
+  .btn-elastico:hover, .btn-elastico:active { transform: none; }
+  .revelar, .revelar > * { animation: none !important; }
+}

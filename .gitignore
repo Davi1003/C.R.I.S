@@ -1,0 +1,9 @@
+index.backup-*.html
+extracao-por-categoria.md
+*.md.bak
+scratchpad/
+node_modules/
+.env
+ataques.js
+config.js
+dados.js

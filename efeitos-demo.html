@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efeitos</title>
+<link rel="stylesheet" href="efeitos.css">
+<style>
+  body { background: #0c0a11; color: #ece8f4; font-family: system-ui, sans-serif; display: grid; gap: 28px; justify-items: start; padding: 32px; }
+  .revelar { width: 280px; }
+  .revelar p { margin: 0; padding: 16px; }
+</style>
+</head>
+<body>
+  <button class="btn-elastico">Botão elástico</button>
+
+  <button class="btn-segurar">Segurar para apagar</button>
+
+  <fieldset class="abas" aria-label="Abas">
+    <label><input type="radio" name="aba" checked>Ficha</label>
+    <label><input type="radio" name="aba">Ataques</label>
+    <label><input type="radio" name="aba">Itens</label>
+  </fieldset>
+
+  <button class="btn-elastico" id="carregar">Carregar</button>
+  <div class="revelar" aria-busy="true"><p>Conteúdo revelado.</p></div>
+
+  <label class="busca">🔍<input type="search" placeholder="Buscar" aria-label="Buscar"></label>
+
+<script src="efeitos.js"></script>
+<script>
+  const caixa = document.querySelector('.revelar');
+  const carregar = () => { caixa.setAttribute('aria-busy', 'true'); setTimeout(() => caixa.setAttribute('aria-busy', 'false'), 1500); };
+  document.getElementById('carregar').onclick = carregar;
+  carregar();
+  document.addEventListener('confirmado', e => e.target.textContent = 'Confirmado ✓');
+</script>
+</body>
+</html>
