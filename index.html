@@ -629,6 +629,59 @@ input.search-x:focus,input.search-x:not(:placeholder-shown){width:100%;cursor:te
 @keyframes dado{from{opacity:0;transform:scale(1.12);color:var(--pl)}}
 @keyframes rolagem{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){html::after{display:none}}
+
+/* ===== Organização das telas: um botão de destaque por tela, menu com página atual, barra inferior no celular ===== */
+button{background:var(--dg);border-color:var(--g2);color:var(--tx);box-shadow:none}
+button:hover{background:#2a2438;border-color:var(--p)}
+:root[data-tema="claro"] button:not(.pr):not(.on):hover{background:#e6def4;color:var(--tx)}
+button.pr,:root[data-tema="claro"] button.pr{border-color:transparent;color:#fff}
+button[style*="8b1a1a"],.item .x,.cb-r .x{background:transparent!important;border-color:#8b1a1a;color:#ff8a98}
+button[style*="8b1a1a"]:hover,.item .x:hover,.cb-r .x:hover{background:#8b1a1a!important;color:#fff!important}
+:root[data-tema="claro"] button[style*="8b1a1a"],:root[data-tema="claro"] .item .x,:root[data-tema="claro"] .cb-r .x{color:#a01c2c}
+nav a svg{display:none}nav a i{font-style:normal;white-space:pre}
+nav a.on{color:var(--tx)}nav a.on::after{transform:scaleX(1)}
+nav a.sep{margin-left:14px}nav a.sep::before{content:'';position:absolute;left:-7px;top:18px;bottom:18px;width:1px;background:var(--g2)}
+.foto{border-style:dashed}.foto:has(img){border-style:solid}
+.tacts{display:flex;flex-direction:column;gap:8px}.top .tacts .btn-print{margin:0}
+.bkpw{border-color:var(--g)}
+.card[data-c="Combatente"]::before{background:#d6334a}.card[data-c="Especialista"]::before{background:#2e9e5a}
+.card .cv{display:flex;gap:12px;font-size:12px;color:var(--ow);margin-top:4px}.card .cv b{color:var(--tx)}
+.card>.row{margin-top:auto!important;padding-top:10px}.card>.row button,.tc .ct button{padding:4px 10px;font-size:12px}
+.bar button,:root[data-tema="claro"] .bar button:not(.pr):not(.on):hover{color:#fff}:root[data-tema="claro"] .bar button:not(.pr):not(.on):hover{background:var(--p)}:root[data-tema="claro"] .bol{background:transparent}
+.card.cf>.cv{padding-right:72px;flex-wrap:wrap;gap:2px 10px}td button{border-color:transparent}.vit{margin-top:14px}
+.card.cf .fav{z-index:0}.card>.row{position:relative;z-index:1}
+.tc .ct>div:last-child{display:flex;flex-wrap:wrap;gap:6px}
+.tbar{display:flex;align-items:flex-start;gap:12px;margin-top:16px}.tbar .tabs{flex:1}
+.cb-add{display:grid;grid-template-columns:minmax(160px,2fr) 100px 90px auto minmax(140px,1fr) minmax(140px,1fr);align-items:center}.cb-add input{width:100%!important}
+.am-bar select{width:auto}.am-bar input.search-x{max-width:340px}
+.cols .acc>summary{padding:10px 12px}.cols .acc>summary h4{margin:0!important;flex:1;font-size:15px}
+.vit{gap:6px}.def{margin-top:10px;margin-bottom:8px}.dfb{margin-bottom:12px}.dfb button,#rest button{flex:1}
+.mtb{display:none}
+@media(max-width:1100px){.cb-add{grid-template-columns:1fr 1fr auto}.cb-add #cbn,.cb-add select{grid-column:1/-1}}
+@media screen and (max-width:1100px){
+ .tabs.mtb{display:flex;position:sticky;top:var(--hh);z-index:4;background:var(--bg);padding:8px 0 0;gap:0;flex-wrap:nowrap}
+ .mtb button{flex:1;margin:0 3px 6px}
+ .cols>section{display:none}
+ .cols[data-mt="0"]>section:nth-child(1),.cols[data-mt="1"]>section:nth-child(2),.cols[data-mt="2"]>section:nth-child(3){display:block}
+ .ftabs{position:static}
+ .top{flex-direction:row;flex-wrap:wrap;align-items:flex-start}.top .hd{min-width:0;flex:1 1 60%}
+ .tacts{flex-direction:row;width:100%}.tacts button{flex:1}
+}
+@media screen and (max-width:700px){
+ :root{--hh:56px}
+ /* sem backdrop-filter: ele prenderia a barra inferior dentro do cabeçalho */
+ header{backdrop-filter:none;background:var(--bg);flex-wrap:nowrap;height:56px}
+ nav,:root[data-tema="claro"] nav{position:fixed;left:0;right:0;bottom:0;width:auto;height:auto;gap:0;overflow:visible;background:var(--lb);border-top:1px solid var(--g);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+ nav a{flex:1 1 0;min-width:0;height:56px;padding:0;flex-direction:column;justify-content:center;gap:3px;font:600 10px var(--bf);letter-spacing:0;text-transform:none}
+ nav a svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ nav a i{display:none}nav a.sep{margin-left:0}nav a.sep::before{content:none}
+ nav a.on{color:var(--pl)}nav a::after{left:20%;right:20%;top:-1px;bottom:auto}
+ main{padding-bottom:90px}.toast{left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom))}
+ main>.row:first-child h2{flex:1 1 100%!important}
+ .ptb table{min-width:0;width:100%}.ptb td,.ptb th{padding:3px 2px}.ptb th{font-size:10px;letter-spacing:0}.ptb select{width:58px;padding:3px}.ptb td input{width:42px!important}
+ .tbar{flex-direction:column;align-items:stretch;gap:0}.tbar>button{margin-bottom:12px}.tbar .tabs button{padding:6px 11px}
+ .foto{width:76px;height:76px}.top{gap:12px}.hd{gap:8px}
+}
 </style></head><body><div id="app"></div>
 <script src="config.js"></script>
 <script src="dados.js"></script>
@@ -669,7 +722,10 @@ let _tp;
 window.addEventListener('beforeprint',()=>{_tp=document.documentElement.getAttribute('data-tema');temaSet('claro')});
 window.addEventListener('afterprint',()=>{if(_tp!==undefined)temaSet(_tp);_tp=undefined});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#tema,[data-print]');if(!t)return;if(t.id==='tema'){const n=document.documentElement.getAttribute('data-tema')==='claro'?'escuro':'claro';try{localStorage.cris_tema=n}catch(x){}document.startViewTransition?document.startViewTransition(()=>temaSet(n)):temaSet(n)}else window.print()});
-const draw=h=>{spnHide();$('#app').innerHTML=`<header><div class="logo">C.R.I.S.</div><nav><a data-a="list">Agentes</a><a data-a="campanhas">Campanhas</a><a data-a="classes">Classes e NEX</a><a data-a="ameacas">Ameaças</a><a data-a="combate">Combate</a><a data-a="homebrew">Homebrew</a><a data-a="busca">Buscar</a></nav><span id="st"></span><button type="button" id="tema" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro"><svg class="ti-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ti-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>${U?'<button data-a="out">Sair</button>':''}</header><main>${h}</main>`};
+/* Menu: mesa de jogo primeiro, consulta depois. NV = página atual (definida no fim do arquivo) */
+let NV='list',MT=0;
+const NAV=[['list','Agentes','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-7 8-7s7 2 8 7'],['campanhas','Campanhas','M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14'],['combate','Combate','M4 4l13 13M20 4 7 17M14 20l6-6M4 14l6 6'],['ameacas','Ameaças','M6 17a8 8 0 1 1 12 0v3H6zM9 11v1M15 11v1M10 20v-3M14 20v-3'],['homebrew','Homebrew','M9 3h6M10 3v6L5 19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2L14 9V3M8 14h8'],['classes','Classes<i> e NEX</i>','M12 3l9 5-9 5-9-5zM3 13l9 5 9-5'],['busca','Buscar','M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5']];
+const draw=h=>{spnHide();$('#app').innerHTML=`<header><div class="logo">C.R.I.S.</div><nav aria-label="Principal">${NAV.map(([k,l,d])=>`<a data-a="${k}" class="${k==NV?'on':''}${k=='ameacas'?' sep':''}" ${k==NV?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${l}</span></a>`).join('')}</nav><span id="st"></span><button type="button" id="tema" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro"><svg class="ti-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ti-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>${U?'<button data-a="out">Sair</button>':''}</header><main>${h}</main>`};
 /* W-C: skeleton enquanto o Supabase carrega (substituído pelo draw) */
 const skel=()=>{const h='<div class="skl" aria-hidden="true"><i></i><i></i><i></i></div>',m=document.querySelector('#app>main');if(m)m.innerHTML=h;else draw(h)};
 /* W-C: atalhos de teclado */
@@ -684,9 +740,9 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
 
 const EMI={ag:'<circle cx="32" cy="22" r="10"/><path d="M12 54c2-14 10-20 20-20s18 6 20 20"/><path d="M28 22h8" opacity=".5"/>',ca:'<path d="M10 14h28a6 6 0 0 1 6 6v30H16a6 6 0 0 1-6-6z"/><path d="M44 24h10v26H44M18 24h18M18 32h18M18 40h12" opacity=".7"/>',cb:'<path d="M12 52L52 12M52 52L12 12"/><circle cx="32" cy="32" r="8" opacity=".6"/>',hb:'<path d="M20 8h24v10l8 30a6 6 0 0 1-6 8H18a6 6 0 0 1-6-8l8-30z"/><path d="M20 18h24M16 40h32" opacity=".6"/>',pt:'<circle cx="32" cy="32" r="20"/><path d="M32 12l12 40-20-26h16L20 52z" opacity=".6"/>'};
 const empty=(k,t,s)=>`<div class="emp-st"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMI[k]||EMI.ag}</svg><b>${t}</b>${s?`<span>${s}</span>`:''}</div>`;
-function auth(){draw(`<div class="auth-wrap"><svg class="auth-sym" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="78" stroke-dasharray="2 5"/><path d="M100 14L168 158 22 70H178L32 158z"/><circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="4" fill="currentColor"/><path d="M100 8v26M100 166v26M8 100h26M166 100h26"/></svg><div class="box auth-box"><div class="auth-logo">C.R.I.S.</div><div class="auth-sub">Ordem Paranormal · Ficha de Agente</div><h2>Acesso ao C.R.I.S.</h2><input id="em" type="email" placeholder="E-mail"><input id="pw" type="password" placeholder="Senha"><button data-a="in">Entrar</button><button data-a="up">Criar conta</button></div></div>`)}
+function auth(){draw(`<div class="auth-wrap"><svg class="auth-sym" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="78" stroke-dasharray="2 5"/><path d="M100 14L168 158 22 70H178L32 158z"/><circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="4" fill="currentColor"/><path d="M100 8v26M100 166v26M8 100h26M166 100h26"/></svg><div class="box auth-box"><div class="auth-logo">C.R.I.S.</div><div class="auth-sub">Ordem Paranormal · Ficha de Agente</div><h2>Acesso ao C.R.I.S.</h2><input id="em" type="email" placeholder="E-mail"><input id="pw" type="password" placeholder="Senha"><button class="pr" data-a="in">Entrar</button><button data-a="up">Criar conta</button></div></div>`)}
 async function list(){await flush();if(U){skel();const r=await sb.from('fichas').select('id,nome,data,updated_at').order('updated_at',{ascending:false});F=r.data||[]}
- draw(`<div class="row"><h2 style="flex:1;margin:0">Agentes</h2><button data-a="new">+ Novo agente</button><button data-bkp>Backup de todos</button><label style="cursor:pointer;display:inline"><span class="row"><button as="x" onclick="this.nextElementSibling.click()">Importar JSON</button><input type="file" id="imp" accept=".json" hidden></span></label></div><div class="cards">${F.map(r=>`<div class="card${r.data.foto?' cf':''}" data-open="${r.id}">${fotoImg(r.data.foto,'class="fav"')}<h3>${esc(r.nome||'Sem nome')}</h3><small>${esc(r.data.classe||'—')} · NEX ${esc(r.data.nex||'')}</small><div class="row" style="margin-top:8px"><button data-del="${r.id}" data-hold style="background:#8b1a1a">Excluir</button></div></div>`).join('')||empty('ag','Nenhum agente ainda','Crie sua primeira ficha em + Novo agente.')}</div>`)}
+ draw(`<div class="row"><h2 style="flex:1;margin:0">Agentes</h2><button class="pr" data-a="new">+ Novo agente</button><button data-bkp>Backup de todos</button><label style="cursor:pointer;display:inline"><span class="row"><button as="x" onclick="this.nextElementSibling.click()">Importar JSON</button><input type="file" id="imp" accept=".json" hidden></span></label></div><div class="cards">${F.map(r=>`<div class="card${r.data.foto?' cf':''}" data-c="${esc(r.data.classe||'')}" data-open="${r.id}">${fotoImg(r.data.foto,'class="fav"')}<h3>${esc(r.nome||'Sem nome')}</h3><small>${esc(r.data.classe||'—')} · NEX ${esc(r.data.nex||'')}${r.data.jogador?' · '+esc(r.data.jogador):''}</small><div class="cv">${[['pv','PV'],['san','SAN'],['pe','PE']].map(([k,l])=>{const v=r.data[k];return Array.isArray(v)?`<span>${l} <b>${+v[0]||0}/${+v[1]||0}</b></span>`:''}).join('')}</div><div class="row" style="margin-top:8px"><button data-del="${r.id}" data-hold style="background:#8b1a1a">Excluir</button></div></div>`).join('')||empty('ag','Nenhum agente ainda','Crie sua primeira ficha em + Novo agente.')}</div>`)}
 // Garante tipos certos numa ficha vinda do banco ou de arquivo importado (evita travar com dado incompleto)
 function fixF(d){const b=blank(),o=d&&typeof d=='object'&&!Array.isArray(d)?d:{};d=Object.assign(b,o);
  ['atq','hab','rit','inv','cond'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
@@ -696,7 +752,7 @@ function fixF(d){const b=blank(),o=d&&typeof d=='object'&&!Array.isArray(d)?d:{}
  d.ex={pv:0,san:0,pe:0,tr:0,...(d.ex&&typeof d.ex=='object'?d.ex:{})};
  if(!NEX.includes(d.nex))d.nex='5%';
  return d}
-function open_(r){id=r.id;f=fixF(r.data);tab='atq';OPEN.clear();sheet();const j0=JSON.stringify(f);auto();if(JSON.stringify(f)!==j0)sv()}
+function open_(r){MT=0;id=r.id;f=fixF(r.data);tab='atq';OPEN.clear();sheet();const j0=JSON.stringify(f);auto();if(JSON.stringify(f)!==j0)sv()}
 const CLS={Combatente:[20,4,2,2,12,3],Especialista:[16,3,3,3,16,4],Ocultista:[12,2,4,4,20,5]};
 const clsel=()=>`<select data-k="classe">${['','Combatente','Especialista','Ocultista',...(f.classe&&!CLS[f.classe]?[f.classe]:[])].map(o=>`<option value="${esc(o)}" ${o==f.classe?'selected':''}>${o||'Sem classe (mundano)'}</option>`).join('')}</select>`;
 // A classe define os máximos de Vida, Sanidade e Esforço e o PE/turno (a partir de NEX, VIG e PRE)
@@ -720,14 +776,15 @@ function sheet(){
  const vit=[['pv','VIDA'],['san','SANIDADE'],['pe','ESFORÇO']].map(([k,l])=>`<h4>${l}</h4><div class="bar ${k}"><i data-d="bar:${k}"></i><button data-b="${k}:-1">−</button>${num(k+'.0')}/${num(k+'.1')}<button data-b="${k}:1">+</button></div><div data-fm="${k}"></div>`).join('');
  const per=P.map(([n,a,fl=''])=>`<tr data-d="row:${n}"><td><span class="pnm" data-pi="${n}" role="button" tabindex="0" title="Ver regras da perícia">${n}</span>${fl.includes('+')?'+':''}${fl.includes('*')?'*':''}</td><td><button data-roll="${n}:${a}">( ${a} )</button></td><td data-d="b:${n}"></td><td><select data-num data-k="per.${n}.t">${[0,5,10,15].map(v=>`<option ${(+f.per[n]?.t||0)==v?'selected':''}>${v}</option>`).join('')}</select></td><td>${num('per.'+n+'.o','style="width:46px"')}</td></tr>`).join('');
  const tabs=Object.entries(TABS).map(([k,[l]])=>`<a data-tab="${k}" class="${k==tab?'on':''}">${l}</a>`).join('');
- draw(`<div class="top" data-c="${esc(f.classe||'')}"><button type="button" class="foto" id="fag" onclick="fotoAgente()" title="Trocar foto" aria-label="Foto do agente">${fotoImg(f.foto)||'+ Foto'}</button><div class="hd">${[['nome','PERSONAGEM'],['jogador','JOGADOR'],['origem','ORIGEM'],['classe','CLASSE']].map(([k,l])=>`<label>${l}${k=='classe'?clsel():txt(k)}</label>`).join('')}</div><button data-a="exp">Exportar</button><button type="button" class="btn-print" data-print>Imprimir / PDF</button></div>
- <div class="cols"><section><div class="at">${A.map(a=>`<label>${a}${num('attr.'+a)}</label>`).join('')}</div>
- <div class="row" style="margin-top:12px"><label style="width:80px">NEX<select data-k="nex">${NEX.map(n=>`<option ${n==f.nex?'selected':''}>${n}</option>`).join('')}</select></label><label style="flex:1">PE / TURNO${txt('pet')}</label><label style="flex:1">DESLOCAMENTO${txt('desl')}</label></div><div class="vit">${vit}</div><div id="bol"></div><div style="margin-top:8px"><span style="font-size:11px">Bônus no máximo (poderes, itens):</span><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><label>PV${num('ex.pv')}</label><label>SAN${num('ex.san')}</label><label>PE${num('ex.pe')}</label><label title="Vezes que escolheu o poder Transcender: não ganha Sanidade nesses aumentos de NEX">TRANSC.${num('ex.tr')}</label></div><label style="margin-top:6px" title="Elemento de afinidade: ativa os efeitos de afinidade dos poderes">AFINIDADE<select data-k="afin">${AFINS.map(a=>`<option value="${a}" ${a==(f.afin||'')?'selected':''}>${a||'Nenhuma'}</option>`).join('')}</select></label><button type="button" data-nexcmp style="margin-top:6px">Comparar NEX</button><div id="efx" class="efx"></div></div>
- <div class="def"><b data-d="def"></b><div><b style="font-size:14px">DEFESA</b><div class="note" style="margin:0">= 10 + AGI + Equip. + Outros.</div></div><label>Equip.${num('eq')}</label><label>Outros${num('ou')}</label></div>
- <details class="acc" ${(f.cond||[]).length?'open':''} ontoggle="condRender()"><summary><h4 style="margin:14px 0 8px">CONDIÇÕES<span id="cdc"></span></h4></summary><div style="padding:8px 12px" id="cdb"></div></details><div class="row" style="margin-top:8px"><button data-roll="Bloqueio (Fortitude):VIG" data-n="Fortitude">BLOQUEIO</button><button data-roll="Esquiva (Reflexos):AGI" data-n="Reflexos">ESQUIVA</button></div>
- <details class="acc" ${f.prot?'open':''}><summary><h4 style="margin:14px 0 8px">PROTEÇÃO</h4></summary><div style="padding:8px 12px"><textarea data-k="prot"></textarea></div></details><details class="acc" ${f.res?'open':''}><summary><h4 style="margin:14px 0 8px">RESISTÊNCIAS</h4></summary><div style="padding:8px 12px"><textarea data-k="res"></textarea></div></details><details class="acc" ${f.prof?'open':''}><summary><h4 style="margin:14px 0 8px">PROFICIÊNCIAS</h4></summary><div style="padding:8px 12px"><textarea data-k="prof"></textarea></div></details></section>
+ draw(`<div class="top" data-c="${esc(f.classe||'')}"><button type="button" class="foto" id="fag" onclick="fotoAgente()" title="Trocar foto" aria-label="Foto do agente">${fotoImg(f.foto)||'+ Foto'}</button><div class="hd">${[['nome','PERSONAGEM'],['jogador','JOGADOR'],['origem','ORIGEM'],['classe','CLASSE']].map(([k,l])=>`<label>${l}${k=='classe'?clsel():txt(k)}</label>`).join('')}</div><div class="tacts"><button data-a="exp">Exportar</button><button type="button" class="btn-print" data-print>Imprimir / PDF</button></div></div>
+ <div class="tabs mtb">${['Status','Perícias','Ações'].map((l,i)=>`<button type="button" data-mt="${i}" class="${i==MT?'on':''}">${l}</button>`).join('')}</div>
+ <div class="cols" data-mt="${MT}"><section><div class="at">${A.map(a=>`<label>${a}${num('attr.'+a)}</label>`).join('')}</div>
+ <div class="row" style="margin-top:12px"><label style="width:80px">NEX<select data-k="nex">${NEX.map(n=>`<option ${n==f.nex?'selected':''}>${n}</option>`).join('')}</select></label><label style="flex:1">PE / TURNO${txt('pet')}</label><label style="flex:1">DESLOCAMENTO${txt('desl')}</label></div><div class="vit">${vit}</div><div id="bol"></div>
+ <div class="def"><b data-d="def"></b><div><b style="font-size:14px">DEFESA</b><div class="note" style="margin:0">= 10 + AGI + Equip. + Outros.</div></div><label>Equip.${num('eq')}</label><label>Outros${num('ou')}</label></div><div class="row dfb"><button data-roll="Bloqueio (Fortitude):VIG" data-n="Fortitude">BLOQUEIO</button><button data-roll="Esquiva (Reflexos):AGI" data-n="Reflexos">ESQUIVA</button></div>
+ <details class="acc" ${(f.cond||[]).length?'open':''} ontoggle="condRender()"><summary><h4 style="margin:14px 0 8px">CONDIÇÕES<span id="cdc"></span></h4></summary><div style="padding:8px 12px" id="cdb"></div></details>
+ <details class="acc" ${f.prot?'open':''}><summary><h4 style="margin:14px 0 8px">PROTEÇÃO</h4></summary><div style="padding:8px 12px"><textarea data-k="prot"></textarea></div></details><details class="acc" ${f.res?'open':''}><summary><h4 style="margin:14px 0 8px">RESISTÊNCIAS</h4></summary><div style="padding:8px 12px"><textarea data-k="res"></textarea></div></details><details class="acc" ${f.prof?'open':''}><summary><h4 style="margin:14px 0 8px">PROFICIÊNCIAS</h4></summary><div style="padding:8px 12px"><textarea data-k="prof"></textarea></div></details><details class="acc" ${f.afin||Object.values(f.ex||{}).some(v=>+v)?'open':''}><summary><h4>BÔNUS E NEX</h4></summary><div style="padding:0 12px 12px"><div style="margin-top:8px"><span style="font-size:11px">Bônus no máximo (poderes, itens):</span><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><label>PV${num('ex.pv')}</label><label>SAN${num('ex.san')}</label><label>PE${num('ex.pe')}</label><label title="Vezes que escolheu o poder Transcender: não ganha Sanidade nesses aumentos de NEX">TRANSC.${num('ex.tr')}</label></div><label style="margin-top:6px" title="Elemento de afinidade: ativa os efeitos de afinidade dos poderes">AFINIDADE<select data-k="afin">${AFINS.map(a=>`<option value="${a}" ${a==(f.afin||'')?'selected':''}>${a||'Nenhuma'}</option>`).join('')}</select></label><button type="button" data-nexcmp style="margin-top:6px">Comparar NEX</button><div id="efx" class="efx"></div></div></div></details></section>
  <section><h4 style="margin-top:0">PERÍCIAS</h4><div class="note">+ Penalidade de carga. * Somente treinada.</div><div class="ptb"><table><tr><th style="text-align:left">PERÍCIA</th><th>DADOS</th><th>BÔNUS</th><th>TREINO</th><th>OUTROS</th></tr>${per}</table></div></section>
- <section><div class="row"><input id="fr" placeholder="Rolar dados (ex.: 2d6+3)" style="flex:1"><button data-a="fr">Rolar</button></div><div class="log" id="log"></div><div class="tabs ftabs" style="margin-top:12px">${tabs}</div><div id="pn"></div></section></div>`);
+ <section><div class="row"><input id="fr" placeholder="Rolar dados (ex.: 2d6+3)" style="flex:1"><button class="pr" data-a="fr">Rolar</button></div><div class="log" id="log"></div><div class="tabs ftabs" style="margin-top:12px">${tabs}</div><div id="pn"></div></section></div>`);
  $$('textarea[data-k]').forEach(t=>t.value=g(f,t.dataset.k)||'');panel();condRender();bolRender();upd();logr()}
 
 /* Morrendo (vida) e enlouquecendo (sanidade): 3 bolinhas marcadas a cada rodada; 3 marcas = morre ou enlouquece */
@@ -868,7 +925,8 @@ async function kview(id,tab){await kfl();if(!K.list)await kload();K.c=K.list.fin
  const body=K.tab=='agentes'?(ag.length?`<div class="thr">${ag.map(x=>`<div class="tc" style="--ec:var(--p)"><div class="im">${esc((x.nome||'?')[0])}${fotoImg(x.data.foto)}</div><div class="ct"><div class="nm">${esc(x.nome)}</div><small>${esc(x.data.classe||'sem classe')} · NEX ${esc(x.data.nex||'')}</small><div class="vd">PV ${st(x.data.pv)} · SAN ${st(x.data.san)} · PE ${st(x.data.pe)}</div><div style="margin-top:6px"><button data-a="k:ag:open:${x.id}">Abrir ficha</button> <button data-a="k:ag:rm:${x.id}">Remover</button></div></div></div>`).join('')}</div>`:empty('ag','Nenhum agente na campanha','Use Adicionar Agentes.'))
  :K.tab=='jogadores'?(()=>{const g={};ag.forEach(x=>(g[x.data.jogador||'Sem jogador informado']=g[x.data.jogador||'Sem jogador informado']||[]).push(x.nome));const k=Object.keys(g);return k.length?k.map(j=>`<div class="card" style="cursor:default;margin-bottom:8px"><b>${esc(j)}</b><br><small>${g[j].map(esc).join(', ')}</small></div>`).join('')+'<p class="mut">Os jogadores vêm do campo JOGADOR de cada ficha.</p>':empty('ag','Nenhum jogador ainda','Adicione agentes para ver os jogadores.')})()
  :(d.combates.length?`<div class="thr">${d.combates.map(c=>`<div class="tc" style="--ec:#b22222"><div class="im">${c.part.length}</div><div class="ct"><div class="nm">${esc(c.nome)}</div><small>Rodada ${c.rodada}</small><div style="margin-top:6px"><button data-a="k:cm:open:${c.id}">Abrir</button> <button data-a="k:cm:del:${c.id}" data-hold>Apagar</button></div></div></div>`).join('')}</div>`:empty('cb','Nenhum combate','Use Criar Combate.'));
- draw(`<div class="row" style="margin-bottom:10px;flex-wrap:wrap"><button data-a="campanhas" class="n">← Campanhas</button>${[['capa','Foto de Capa'],['add','Adicionar Agentes'],['edit','Editar Campanha'],['cmb','Criar Combate'],['esc','Escudo do Mestre']].map(([k,l])=>`<button data-a="k:${k}">${l}</button>`).join('')}</div>${d.capa?`<img src="${d.capa}" style="width:100%;max-height:240px;object-fit:cover;border-radius:8px;margin-bottom:10px">`:''}<h2 style="margin:0 0 6px">${esc(K.c.nome)}</h2><p style="white-space:pre-wrap">${esc(d.desc)}</p><div class="tabs">${[['agentes','Agentes'],['jogadores','Jogadores'],['combates','Combates']].map(([k,l])=>`<button data-a="k:tab:${k}" class="${k==K.tab?'on':''}">${l}</button>`).join('')}</div>${body}`)}
+ const ac={agentes:['add','+ Adicionar Agentes'],combates:['cmb','+ Criar Combate']}[K.tab];
+ draw(`<div class="row" style="margin-bottom:10px;flex-wrap:wrap"><button data-a="campanhas" class="n">← Campanhas</button><h2 style="flex:1;margin:0">${esc(K.c.nome)}</h2>${[['edit','Editar'],['capa','Foto de Capa'],['esc','Escudo do Mestre']].map(([k,l])=>`<button data-a="k:${k}">${l}</button>`).join('')}</div>${d.capa?`<img src="${esc(d.capa)}" alt="" style="width:100%;max-height:240px;object-fit:cover;border-radius:8px;margin-bottom:10px">`:''}${d.desc?`<p style="white-space:pre-wrap">${esc(d.desc)}</p>`:''}<div class="tbar"><div class="tabs">${[['agentes','Agentes',ag.length],['jogadores','Jogadores',new Set(ag.map(x=>x.data.jogador||'')).size],['combates','Combates',d.combates.length]].map(([k,l,n])=>`<button data-a="k:tab:${k}" class="${k==K.tab?'on':''}">${l} (${n})</button>`).join('')}</div>${ac?`<button class="pr" data-a="k:${ac[0]}">${ac[1]}</button>`:''}</div>${body}`)}
 function kcapa(){const m=modal(`<h3>Foto de Capa</h3><input type="file" id="kf" accept="image/*"><p class="mut">A imagem é reduzida e guardada na própria campanha.</p><div class="row"><button id="kx">Remover foto</button><button data-x="1">Fechar</button></div>`);
  $('#kx').onclick=()=>{K.c.data.capa='';ksave();m.remove();kview(K.c.id)};
  $('#kf').onchange=e=>lerFoto(e.target.files[0],900,v=>{K.c.data.capa=v;ksave();m.remove();kview(K.c.id)})}
@@ -1265,7 +1323,7 @@ upd=function(){const r=_upd.apply(this,arguments);
 (()=>{
 const _panel=panel;
 panel=function(){const r=_panel.apply(this,arguments);
- if(tab=='atq'&&Array.isArray(f.atq))document.querySelectorAll('#pn .item').forEach(it=>{const x=it.querySelector('[data-rm^="atq."]');if(!x||it.querySelector('[data-atk]'))return;const i=x.dataset.rm.split('.')[1];x.insertAdjacentHTML('beforebegin',`<button type="button" class="w" data-atk="${esc(i)}">🎲 Atacar</button>`)});
+ if(tab=='atq'&&Array.isArray(f.atq))document.querySelectorAll('#pn .item').forEach(it=>{const x=it.querySelector('[data-rm^="atq."]');if(!x||it.querySelector('[data-atk]'))return;const i=x.dataset.rm.split('.')[1];x.insertAdjacentHTML('beforebegin',`<button type="button" class="w pr" data-atk="${esc(i)}">🎲 Atacar</button>`)});
  return r};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-atk]');if(!b)return;e.stopImmediatePropagation();
  const a=(f.atq||[])[+b.dataset.atk];if(!a)return;
@@ -1366,5 +1424,12 @@ const appEl=document.getElementById('app');
 if(appEl)new MutationObserver(()=>setTimeout(()=>{tabsSlideAll();staggerReveal()},0)).observe(appEl,{childList:true,subtree:true});
 addEventListener('resize',()=>setTimeout(tabsSlideAll,0));
 })();
+</script>
+<script>
+// ---------- Organização: página atual no menu, seções da ficha no celular, resultado da rolagem quando o histórico está fora da tela ----------
+Object.entries({auth:'',list:'list',wiz:'list',sheet:'list',klist:'campanhas',kview:'campanhas',kcmv:'campanhas',kesc:'campanhas',combate:'combate',ame:'ameacas',amf:'ameacas',hb:'homebrew',hbForm:'homebrew',cls:'classes',busca:'busca'}).forEach(([n,k])=>{const o=window[n];window[n]=function(...a){NV=n=='amf'&&a[1]?'homebrew':k;return o.apply(this,a)}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mtb [data-mt]');if(!b)return;MT=+b.dataset.mt;$('.cols').dataset.mt=MT;$$('.mtb button').forEach(x=>x.classList.toggle('on',x==b));const c=$('.cols').getBoundingClientRect().top,t=$('.mtb').getBoundingClientRect().bottom;if(c<t)scrollBy(0,c-t-8)});
+window.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[data-roll],[data-atk],[data-rd]')))return;const n=LOG.length;setTimeout(()=>{const l=$('#log');if(!l||LOG.length<=n)return;const r=l.getBoundingClientRect();if(l.offsetParent&&r.bottom>60&&r.top<innerHeight-60)return;
+ $$('.toast').forEach(x=>x.remove());toast(LOG.slice(0,LOG.length-n).map(h=>new DOMParser().parseFromString(h,'text/html').body.textContent).join(' | '))},0)},true);
 </script>
 </body></html>
