@@ -12,6 +12,7 @@ Ficha de agente, consulta de ameaças, rituais e itens para **Ordem Paranormal R
 - `schema.sql`: cria o banco inteiro (tabelas, permissões, funções e espaço das fotos).
 - `sw.js`, `manifest.json` e `icone-*.png`: instalar no celular e abrir sem internet.
 - `exemplos/`: modelos fictícios dos arquivos de dados.
+- `testes/`: testes automáticos, com banco e dados de mentira.
 
 ## O que não tem aqui
 
@@ -37,3 +38,15 @@ O app usa Supabase para salvar fichas, homebrew e campanhas. Para montar o seu:
 Abra `index.html` no navegador, ou publique a pasta com GitHub Pages.
 
 Instalar no celular e abrir sem internet só funcionam com o site publicado em https, não com o arquivo aberto direto do computador.
+
+Opcional: imagens das ameaças em `img/ameacas/<slug>-profile.webp`, com o `slug` de cada ameaça do `dados.js`.
+
+## Testes
+
+Com o Node 22 ou mais novo e o Edge, Chrome ou Brave instalado:
+
+```
+node testes/rodar.mjs
+```
+
+Abre o app num navegador invisível, no tamanho de PC e de celular, e usa um banco de mentira na memória. Não toca no seu Supabase nem precisa de internet.

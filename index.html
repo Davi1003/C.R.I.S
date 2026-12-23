@@ -33,6 +33,7 @@
       - Luz nos cartões e destaque da última rolagem
       - Organização das telas: destaque único, menu e celular
       - Avisos, dano, mesa e senha
+      - Próximo teste, dado, efeitos, sessões e pistas
     JavaScript (a ordem importa: os blocos de baixo estendem funções dos de cima)
        1. Núcleo: conexão, menu, agentes, ficha e campanhas
        2. Efeitos de poderes, condições, carga, histórico, busca e backup
@@ -45,6 +46,7 @@
        9. Efeitos de interface: botão, segurar, abas e cartões
       10. Menu, seções no celular e campanha ao vivo
       11. Senha, conjurar, dano, mesa e instalação
+      12. Próximo teste, NEX, descanso, efeitos, sessões, entregas e tempo real
 -->
 <html lang="pt-BR">
   <head>
@@ -4467,6 +4469,257 @@ main .cmr > .cmx {
     display: none !important;
   }
 }
+/* ======================================================================
+   Próximo teste, dado, efeitos, sessões e pistas
+   ====================================================================== */
+.bxb {
+  display: flex;
+  gap: 8px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  background: var(--lb);
+  border: 1px solid var(--g);
+  border-radius: 10px;
+}
+.bxb.vez {
+  border-color: var(--p);
+}
+.bxt {
+  font: 700 15px var(--hf);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pl);
+}
+.bxc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bxc small {
+  color: var(--ow);
+}
+.bxc b {
+  min-width: 44px;
+  text-align: center;
+}
+.bxc button {
+  padding: 3px 11px;
+}
+.bxb [data-anim] {
+  margin-left: auto;
+  font-size: 12px;
+}
+.d20 {
+  position: fixed;
+  left: 50%;
+  top: 42%;
+  width: 150px;
+  height: 165px;
+  margin: -82px 0 0 -75px;
+  z-index: 30;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  animation: d20g 0.42s linear;
+}
+.d20 svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #1c1826f2;
+  stroke: var(--p);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 10px 30px #000);
+}
+.d20 b {
+  position: relative;
+  font: 700 48px var(--hf);
+  color: #fff;
+  padding-top: 14px;
+}
+.d20.fim {
+  animation: d20f 1.05s ease-in forwards;
+}
+.d20.fim.cri svg {
+  stroke: #5fd068;
+  fill: #173a1ef2;
+}
+.d20.fim.fal svg {
+  stroke: #d6334a;
+  fill: #3d121bf2;
+}
+@keyframes d20g {
+  from {
+    transform: rotate(-200deg) scale(0.4);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes d20f {
+  0% {
+    transform: scale(1.15);
+  }
+  12%,
+  72% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.fvb,
+td .fvb {
+  background: none;
+  border: 0;
+  padding: 2px 6px;
+  min-height: 0;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--g2);
+}
+.fvb[aria-pressed='true'],
+td .fvb[aria-pressed='true'] {
+  color: #ffc24a;
+}
+.fvb:hover {
+  background: none;
+  color: #ffc24a;
+}
+#rest button {
+  flex: 1 1 40%;
+}
+.nug > div {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--g);
+  display: grid;
+  gap: 6px;
+}
+.nux {
+  white-space: pre-wrap;
+  max-height: 160px;
+  overflow: auto;
+}
+.vrs {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--g);
+}
+.vrs > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.cdm {
+  display: inline-block;
+  margin: 4px 4px 0 0;
+  padding: 2px 9px;
+  min-height: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ow);
+  border-radius: 99px;
+  text-align: left;
+}
+.cdm.tem {
+  color: var(--tx);
+  border-color: var(--p);
+}
+.pdl {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.pdl li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--g);
+}
+.pdl .up {
+  color: #5fd068;
+}
+.pdl .dn {
+  color: #ff8a98;
+}
+:root[data-tema='claro'] .pdl .up {
+  color: #1d7a2b;
+}
+:root[data-tema='claro'] .pdl .dn {
+  color: #a01c2c;
+}
+.pds {
+  margin-bottom: 14px;
+}
+.pds .row {
+  align-items: flex-end;
+}
+.pds .row label {
+  flex: 1 1 130px;
+}
+.ck {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.ck input {
+  width: auto;
+}
+.blc {
+  margin-bottom: 12px;
+}
+.blc label {
+  margin-top: 10px;
+}
+.pre {
+  white-space: pre-wrap;
+  padding: 0 16px 12px;
+  margin: 0;
+}
+.msd {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+.pst {
+  background: var(--dg);
+  border: 1px solid var(--g);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pst img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  background: #000;
+}
+.pst b,
+.pst p {
+  display: block;
+  margin: 0;
+  padding: 10px 14px 0;
+}
+.pst p {
+  white-space: pre-wrap;
+  padding-bottom: 12px;
+}
+@media print {
+  .bxb,
+  .d20,
+  .fvb {
+    display: none !important;
+  }
+}
     </style>
   </head>
 
@@ -4506,7 +4759,7 @@ const P =
 const TABS = {
   atq: [
     'COMBATE',
-    ['nome', 'teste', 'dano', 'crítico', 'multiplicador', 'bônus', 'tipo', 'atributo', 'alcance'],
+    ['nome', 'teste', 'dano', 'crítico', 'multiplicador', 'bônus', 'tipo', 'atributo', 'alcance', 'munição'],
   ],
   hab: ['HABILIDADES', ['nome', 'descrição']],
   rit: [
@@ -4527,7 +4780,7 @@ const TABS = {
       'verdadeiro',
     ],
   ],
-  inv: ['INVENTÁRIO', ['item', 'categoria', 'espaços', 'descrição']],
+  inv: ['INVENTÁRIO', ['item', 'categoria', 'espaços', 'usos', 'descrição']],
   desc: ['DESCRIÇÃO'],
 };
 const NEX = [...Array.from({ length: 19 }, (_, i) => (i + 1) * 5 + '%'), '99%'];
@@ -4578,7 +4831,7 @@ const set = (o, p, v) => {
     l = k.pop();
   k.reduce((a, x) => (a[x] ??= {}), o)[l] = v;
 };
-const num = (k, x = '') => `<input type="number" data-num data-k="${k}" value="${g(f, k) ?? 0}" ${x}>`;
+const num = (k, x = '') => `<input type="number" data-num data-k="${k}" value="${esc(g(f, k) ?? 0)}" ${x}>`;
 const txt = (k, x = '') => `<input data-k="${k}" value="${esc(g(f, k))}" ${x}>`;
 const bon = (n) => (+f.per[n]?.t || 0) + (+f.per[n]?.o || 0) + (efx().per[n] || 0);
 /* Fotos: só aceita imagem embutida ou http(s); lerFoto reduz o arquivo antes de guardar nos dados */
@@ -4713,6 +4966,8 @@ const draw = (h) => {
         ${NAV.map(
           ([k, l, d]) =>
             /* HTML */ `<a
+              role="link"
+              tabindex="0"
               data-a="${k}"
               class="${k == NV ? 'on' : ''}${k == 'ameacas' ? ' sep' : ''}"
               ${k == NV ? 'aria-current="page"' : ''}
@@ -4935,7 +5190,7 @@ function fixF(d) {
   const b = blank(),
     o = d && typeof d == 'object' && !Array.isArray(d) ? d : {};
   d = Object.assign(b, o);
-  ['atq', 'hab', 'rit', 'inv', 'cond'].forEach((k) => {
+  ['atq', 'hab', 'rit', 'inv', 'cond', 'fav'].forEach((k) => {
     if (!Array.isArray(d[k])) d[k] = [];
   });
   ['pv', 'san', 'pe'].forEach((k) => {
@@ -4957,7 +5212,7 @@ function open_(r) {
   id = r.id;
   f = fixF(r.data);
   const ff = f;
-  SB = { pv: f.pv[0], san: f.san[0], pe: f.pe[0] };
+  SB = { pv: f.pv[0], san: f.san[0], pe: f.pe[0], cond: [...f.cond] };
   OFB = OFF ? { id, em: r.updated_at } : null;
   MES = [];
   MST = null;
@@ -4969,7 +5224,7 @@ function open_(r) {
       if (f !== ff) return;
       MES = (x.data || []).map((m) => m.campanha_id);
       LIG = !!MES.length;
-      mesaTira();
+      if (LIG) mesaTira().then(pegaEntregas);
     });
   if (/^data:/.test(f.foto || '')) {
     const v0 = f.foto;
@@ -4994,7 +5249,7 @@ const CLS = {
 };
 const clsel = () =>
   /* HTML */ `<select data-k="classe">
-    ${['', 'Combatente', 'Especialista', 'Ocultista', ...(f.classe && !CLS[f.classe] ? [f.classe] : [])].map((o) => `<option value="${esc(o)}" ${o == f.classe ? 'selected' : ''}>${o || 'Sem classe (mundano)'}</option>`).join('')}
+    ${['', 'Combatente', 'Especialista', 'Ocultista', ...(f.classe && !CLS[f.classe] ? [f.classe] : [])].map((o) => `<option value="${esc(o)}" ${o == f.classe ? 'selected' : ''}>${esc(o) || 'Sem classe (mundano)'}</option>`).join('')}
   </select>`;
 // A classe define os máximos de Vida, Sanidade e Esforço e o PE/turno (a partir de NEX, VIG e PRE)
 document.addEventListener('click', (e) => {
@@ -5097,11 +5352,12 @@ function aviso(m) {
   setTimeout(() => d.remove(), 7000);
 }
 // Pergunta de sim ou não; usa <dialog> para ficar por cima de qualquer janela aberta
-function pergunta(m, sim = 'Confirmar') {
+// Devolve true, false ou null (Esc: decidir depois)
+function pergunta(m, sim = 'Confirmar', nao = 'Cancelar') {
   return new Promise((ok) => {
     const d = document.createElement('dialog');
     d.className = 'perg';
-    d.innerHTML = `<p>${esc(m)}</p><div class="row"><button data-r="">Cancelar</button><button class="pr" data-r="1">${esc(sim)}</button></div>`;
+    d.innerHTML = `<p>${esc(m)}</p><div class="row"><button data-r="">${esc(nao)}</button><button class="pr" data-r="1">${esc(sim)}</button></div>`;
     const fim = (v) => {
       d.remove();
       ok(v);
@@ -5111,7 +5367,7 @@ function pergunta(m, sim = 'Confirmar') {
     };
     d.oncancel = (e) => {
       e.preventDefault();
-      fim(false);
+      fim(null);
     };
     d.onkeydown = (e) => e.stopPropagation();
     document.body.appendChild(d);
@@ -5205,25 +5461,40 @@ function sheet() {
           <div data-fm="${k}"></div>`,
     )
     .join('');
-  const per = P.map(
-    ([n, a, fl = '']) =>
-      /* HTML */ `<tr data-d="row:${n}">
-        <td>
-          <span class="pnm" data-pi="${n}" role="button" tabindex="0" title="Ver regras da perícia">${n}</span
-          >${fl.includes('+') ? '+' : ''}${fl.includes('*') ? '*' : ''}
-        </td>
-        <td><button data-roll="${n}:${a}">( ${a} )</button></td>
-        <td data-d="b:${n}"></td>
-        <td>
-          <select data-num data-k="per.${n}.t">
-            ${[0, 5, 10, 15].map((v) => `<option ${(+f.per[n]?.t || 0) == v ? 'selected' : ''}>${v}</option>`).join('')}
-          </select>
-        </td>
-        <td>${num('per.' + n + '.o', 'style="width:46px"')}</td>
-      </tr>`,
-  ).join('');
+  const per = [...P]
+    .sort((a, b) => fvP(b[0]) - fvP(a[0]))
+    .map(
+      ([n, a, fl = '']) =>
+        /* HTML */ `<tr data-d="row:${n}">
+          <td>
+            <button
+              type="button"
+              class="fvb"
+              data-fav="${n}"
+              aria-pressed="${!!fvP(n)}"
+              aria-label="Favoritar ${n}"
+              title="Fixar no topo"
+            >
+              ★</button
+            ><span class="pnm" data-pi="${n}" role="button" tabindex="0" title="Ver regras da perícia"
+              >${n}</span
+            >${fl.includes('+') ? '+' : ''}${fl.includes('*') ? '*' : ''}
+          </td>
+          <td><button data-roll="${n}:${a}">( ${a} )</button></td>
+          <td data-d="b:${n}"></td>
+          <td>
+            <select data-num data-k="per.${n}.t">
+              ${[0, 5, 10, 15].map((v) => `<option ${(+f.per[n]?.t || 0) == v ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+          </td>
+          <td>${num('per.' + n + '.o', 'style="width:46px"')}</td>
+        </tr>`,
+    )
+    .join('');
   const tabs = Object.entries(TABS)
-    .map(([k, [l]]) => `<a data-tab="${k}" class="${k == tab ? 'on' : ''}">${l}</a>`)
+    .map(
+      ([k, [l]]) => `<a role="button" tabindex="0" data-tab="${k}" class="${k == tab ? 'on' : ''}">${l}</a>`,
+    )
     .join('');
   draw(
     /* HTML */ `<div class="top" data-c="${esc(f.classe || '')}">
@@ -5248,11 +5519,12 @@ function sheet() {
             .join('')}
         </div>
         <div class="tacts">
-          <button data-a="exp">Exportar</button
+          <button type="button" data-vers>Versões</button><button data-a="exp">Exportar</button
           ><button type="button" class="btn-print" data-print>Imprimir / PDF</button>
         </div>
       </div>
       <div id="mst" class="mst" hidden></div>
+      <div id="bxb" class="bxb"></div>
       <div class="tabs mtb">
         ${['Status', 'Perícias', 'Ações'].map((l, i) => `<button type="button" data-mt="${i}" class="${i == MT ? 'on' : ''}">${l}</button>`).join('')}
       </div>
@@ -5866,7 +6138,7 @@ const TPI = { criatura: '👹', pessoa: '👤', animal: '🐾', 'animal (enxame)
 const TPL = ['Todos', 'Criatura', 'Pessoa', 'Animal', 'Relíquia'],
   tpMatch = (tp, f) => f == 'Todos' || (f == 'Animal' ? tp.startsWith('animal') : nrm(tp) == nrm(f));
 const tcard = (n, vd, tp, el, btn, img) =>
-  `<div class="tc" style="--ec:${EC[el] || '#555'}"><div class="im">${esc((n || '?')[0])}${img ? `<img src="img/ameacas/${img}-profile.webp" onerror="this.remove()">` : ''}</div><div class="ct"><div class="nm">${esc(n)}</div><div class="vd"><span class="vdn">VD ${esc(vd)}</span><span class="tpc">${TPI[tp.split(' - ')[0]] || '❔'} ${esc(tp)}</span></div><div style="margin-top:6px">${btn}</div></div></div>`;
+  `<div class="tc" style="--ec:${EC[el] || '#555'}"><div class="im">${esc((n || '?')[0])}${img && IMGA ? `<img src="img/ameacas/${img}-profile.webp" onerror="this.remove()">` : ''}</div><div class="ct"><div class="nm">${esc(n)}</div><div class="vd"><span class="vdn">VD ${esc(vd)}</span><span class="tpc">${TPI[tp.split(' - ')[0]] || '❔'} ${esc(tp)}</span></div><div style="margin-top:6px">${btn}</div></div></div>`;
 function modal(h) {
   let m = $('#hm');
   if (m) m.remove();
@@ -5882,6 +6154,7 @@ function modal(h) {
 }
 var AMQ = { q: '', min: '', max: '', tipo: 'Todos', ord: '' };
 function ame(sel = 'Todos') {
+  probaImg();
   AMQ.sel = sel;
   const L = CRIS_DADOS.ameacas,
     grp = (e) => L.filter((x) => x.elem == e),
@@ -6057,11 +6330,11 @@ function amf(i, ov) {
     ata = ov ? ov.ata : (window.CRIS_ATAQUES || {})[x.slug] || [],
     corpo = f
       ? /* HTML */ `<div class="fx-att">
-            ${['AGI', 'FOR', 'INT', 'PRE', 'VIG'].map((k, j) => `<div class="fx-hex"><small>${k}</small><b>${f.a[j]}</b></div>`).join('')}
+            ${['AGI', 'FOR', 'INT', 'PRE', 'VIG'].map((k, j) => `<div class="fx-hex"><small>${k}</small><b>${esc(f.a[j])}</b></div>`).join('')}
           </div>
           <div class="fx-combat">
-            <div class="fx-big pv"><small>PV</small><b>${f.pv}</b></div>
-            <div class="fx-big df"><small>Defesa</small><b>${f.def}</b></div>
+            <div class="fx-big pv"><small>PV</small><b>${esc(f.pv)}</b></div>
+            <div class="fx-big df"><small>Defesa</small><b>${esc(f.def)}</b></div>
             <div class="fx-big ds"><small>Deslocamento</small><b>${ok(f.des) ? esc(f.des) : '—'}</b></div>
           </div>
           <div class="fx-grid">
@@ -6191,7 +6464,8 @@ async function kfich() {
   }
 }
 const kag = () => [...new Set([...K.c.data.agentes, ...(K.mb || [])])].map((i) => K.fd[i]).filter(Boolean),
-  kdef = (d) => Object.assign({ desc: '', capa: '', agentes: [], combates: [], notas: '' }, d);
+  kdef = (d) =>
+    Object.assign({ desc: '', capa: '', agentes: [], combates: [], notas: '', sessoes: [], pistas: [] }, d);
 let kP = null;
 function ksave() {
   const c = K.c;
@@ -6374,7 +6648,11 @@ async function kview(id, tab) {
                       </div>
                       <div style="margin-top:6px">
                         <button data-a="k:ag:open:${x.id}">${x.m ? 'Ver ficha' : 'Abrir ficha'}</button>
-                        <button data-a="k:ag:rm:${x.id}">Remover</button>
+                        ${x.m ? `<button data-a="k:ag:dar:${x.id}">Entregar</button> ` : ''}<button
+                          data-a="k:ag:rm:${x.id}"
+                        >
+                          Remover
+                        </button>
                       </div>
                     </div>
                   </div>`,
@@ -6405,31 +6683,39 @@ async function kview(id, tab) {
               : empty('ag', 'Nenhum jogador ainda', 'Adicione agentes para ver os jogadores.');
           })()
         : K.tab == 'mesa'
-          ? '<div class="row"><input id="mrd" placeholder="Rolar para a mesa (ex.: 2d6+3)" aria-label="Dados" style="flex:1"><button class="pr" data-a="k:rolar">Rolar</button></div><p class="note">Todos na campanha veem estas rolagens. As do Escudo do Mestre continuam só suas.</p><div id="mlog" class="mlog"></div>'
-          : d.combates.length
-            ? /* HTML */ `<div class="thr">
-                ${d.combates
-                  .map(
-                    (c) =>
-                      /* HTML */ `<div class="tc" style="--ec:#b22222">
-                        <div class="im">${c.part.length}</div>
-                        <div class="ct">
-                          <div class="nm">${esc(c.nome)}</div>
-                          <small>Rodada ${c.rodada}</small>
-                          <div style="margin-top:6px">
-                            <button data-a="k:cm:open:${c.id}">Abrir</button>
-                            <button data-a="k:cm:del:${c.id}" data-hold>Apagar</button>
+          ? `<section class="pds"><h4 style="margin-top:0">PEDIR TESTE</h4><div class="row"><label>Perícia<select id="pdp">${P.map(([n]) => `<option>${n}</option>`).join('')}</select></label><label>DT<input id="pdd" type="number" min="1" placeholder="opcional"></label><label class="ck"><input id="pdv" type="checkbox">Jogadores veem a DT</label><button class="pr" data-a="k:pedir">Pedir a todos</button></div><div id="pdr"></div></section><section><h4 style="margin-top:0">ROLAGENS DA MESA</h4><div class="row"><input id="mrd" placeholder="Rolar para a mesa (ex.: 2d6+3)" aria-label="Dados" style="flex:1"><button class="pr" data-a="k:rolar">Rolar</button></div><p class="note">Todos na campanha veem estas rolagens. As do Escudo do Mestre continuam só suas.</p><div id="mlog" class="mlog"></div></section>`
+          : BLC[K.tab]
+            ? kbl(K.tab)
+            : d.combates.length
+              ? /* HTML */ `<div class="thr">
+                  ${d.combates
+                    .map(
+                      (c) =>
+                        /* HTML */ `<div class="tc" style="--ec:#b22222">
+                          <div class="im">${c.part.length}</div>
+                          <div class="ct">
+                            <div class="nm">${esc(c.nome)}</div>
+                            <small
+                              >${c.part.length} participante(s) · Rodada
+                              ${c.rodada}${d.ativo == c.id ? ' · <b>jogadores veem</b>' : ''}</small
+                            >
+                            <div style="margin-top:6px">
+                              <button data-a="k:cm:open:${c.id}">Abrir</button>
+                              <button data-a="k:cm:dup:${c.id}">Duplicar</button>
+                              <button data-a="k:cm:del:${c.id}" data-hold>Apagar</button>
+                            </div>
                           </div>
-                        </div>
-                      </div>`,
-                  )
-                  .join('')}
-              </div>`
-            : empty('cb', 'Nenhum combate', 'Use Criar Combate.');
+                        </div>`,
+                    )
+                    .join('')}
+                </div>`
+              : empty('cb', 'Nenhum combate', 'Use Criar Combate.');
   const ac = {
     agentes: ['add', '+ Adicionar Agentes'],
     jogadores: ['conv', 'Convidar jogadores'],
     combates: ['cmb', '+ Criar Combate'],
+    sessoes: ['bl:add:sessoes', '+ Nova Sessão'],
+    pistas: ['bl:add:pistas', '+ Nova Pista'],
   }[K.tab];
   if (K.tab == 'mesa') setTimeout(mesaPux, 0);
   draw(
@@ -6451,7 +6737,9 @@ async function kview(id, tab) {
             ['agentes', 'Agentes', ag.length],
             ['jogadores', 'Jogadores', new Set(ag.map((x) => x.data.jogador || '')).size],
             ['combates', 'Combates', d.combates.length],
-            ['mesa', 'Rolagens'],
+            ['mesa', 'Testes e rolagens'],
+            ['sessoes', 'Sessões', d.sessoes.length],
+            ['pistas', 'Pistas', d.pistas.length],
           ]
             .map(
               ([k, l, n]) =>
@@ -6676,10 +6964,11 @@ function kcmv(id) {
         <b>${esc(ag ? K.fd[p.ref].nome : p.nome)}</b><br /><small class="mut"
           >${p.tipo == 'agente' ? (ag ? 'agente' : 'agente fora da campanha') : p.tipo == 'ameaca' ? 'ameaça' : 'outro'}${df != null && df !== '' ? ' · Defesa ' + esc(df) : ''}${i == K.cm.turno ? ' · TURNO' : ''}</small
         >
+        <div>${cdTxt(p)}</div>
       </div>
       ${hp('pv', 'PV', !ag)}${ag ? hp('san', 'SAN') : '<span></span>'}${ag ? hp('pe', 'PE') : '<span></span>'}<input
         data-kc="nt:${p.id}"
-        placeholder="condições / notas"
+        placeholder="notas"
         value="${esc(p.notas || '')}"
       /><span class="cmx"
         ><button data-a="k:cm:dano:${p.id}">Dano</button
@@ -6687,11 +6976,22 @@ function kcmv(id) {
       >
     </div>`;
   };
+  const cdTxt = (p) => {
+    const ef = (K.cm.ef || []).filter((e) => e.alvo == p.id),
+      t = [
+        ...kcondL(p)
+          .filter((c) => !ef.some((e) => e.nome == c))
+          .map(esc),
+        ...ef.map((e) => `${esc(e.nome)} (${+e.rest || 0})`),
+      ].join(' · ');
+    return `<button class="cdm${t ? ' tem' : ''}" data-a="k:cm:cond:${p.id}">${t || '+ condição ou efeito'}</button>${K.c.id && p.tipo != 'agente' ? `<button class="cdm${p.sec ? ' tem' : ''}" data-a="k:cm:sec:${p.id}" aria-pressed="${!!p.sec}" title="O que os jogadores leem na ordem dos turnos">${p.sec ? 'Nome oculto (???)' : 'Nome visível'}</button>` : ''}`;
+  };
   const op = (v, l, on) => `<option value="${v}" ${on ? 'selected' : ''}>${esc(l)}</option>`;
   draw(
     /* HTML */ `<div class="row" style="margin-bottom:10px;flex-wrap:wrap">
         <h2 style="flex:1;margin:0">Combate</h2>
-        <button data-a="k:cm:add">+ Participante</button
+        ${K.c.id ? `<button data-a="k:cm:ren">Renomear</button>` : ''}<button data-a="k:cm:add">
+          + Participante</button
         ><button data-a="k:cm:roll">🎲 Rolar iniciativa</button
         ><button data-a="k:cm:zero" data-hold style="background:#8b1a1a">Zerar</button>
       </div>
@@ -6802,6 +7102,7 @@ function kcmadd() {
           >PV máx. (ameaças/outros)<input id="cv" type="number" value="" placeholder="padrão: ficha"
         /></label>
       </div>
+      ${K.c.id ? `<label class="ck" style="margin-top:10px"><input id="csec" type="checkbox">Esconder o nome dos jogadores (aparece como ???)</label>` : ''}
       <div class="row" style="margin-top:12px">
         <button class="pr" id="cadd">Adicionar</button><button data-x="1">Fechar</button>
       </div>`,
@@ -6841,6 +7142,7 @@ function kcmadd() {
               ? [+(hd.pd || {}).Iniciativa || 1, +(hd.pb || {}).Iniciativa || 0]
               : undefined,
           rs: rsDe(fp, hd),
+          sec: !!($('#csec') && $('#csec').checked),
           notas: '',
         });
       }
@@ -6857,9 +7159,10 @@ function kroll() {
   });
   K.cm.turno = 0;
   K.cm.rodada = 1;
+  if (K.c.id) K.c.data.ativo = K.cm.id;
   ksave();
   kcmv(K.cm.id);
-  toast('Iniciativa rolada');
+  toast(K.c.id ? 'Iniciativa rolada. Os jogadores já veem os turnos.' : 'Iniciativa rolada');
 }
 function kesc() {
   const ag = kag(),
@@ -6935,6 +7238,13 @@ async function kact(a) {
   if (k == 'esc') return kesc();
   if (k == 'conv') return kconv();
   if (k == 'rolar') return mesaRola();
+  if (k == 'pedir') return kpedir();
+  if (k == 'enc') {
+    K.c.data.pedido = null;
+    ksave();
+    return kfl().then(mesaPux);
+  }
+  if (k == 'bl') return kblAct(p[2], p[3], p[4]);
   if (k == 'mesa') return kmesa(p[2], p[3]);
   if (k == 'entrar') return kentrar();
   if (k == 'pt') {
@@ -6955,11 +7265,11 @@ async function kact(a) {
       part: kag().map((x) => ({ id: uid(), tipo: 'agente', ref: x.id, nome: x.nome, ini: 0, notas: '' })),
     };
     K.c.data.combates.push(c);
-    K.c.data.ativo = c.id;
     ksave();
     return kcmv(c.id);
   }
   if (k == 'ag') {
+    if (p[2] == 'dar') return kdar(p[3]);
     const r = K.fd[p[3]];
     if (p[2] == 'open') {
       if (!r) return;
@@ -6995,6 +7305,15 @@ async function kact(a) {
       return kcmv(K.cm.id);
     }
     if (o == 'dano') return kdano(p[3]);
+    if (o == 'cond') return kcond(p[3]);
+    if (o == 'dup') return kdup(p[3]);
+    if (o == 'ren') return kren();
+    if (o == 'sec') {
+      const x = K.cm.part.find((y) => y.id == p[3]);
+      if (x) x.sec = !x.sec;
+      ksave();
+      return kcmv(K.cm.id);
+    }
     if (o == 'add') {
       if (!HB) await loadHB();
       return kcmadd();
@@ -7005,11 +7324,13 @@ async function kact(a) {
       if (!n) return;
       K.cm.turno = (K.cm.turno + 1) % n;
       if (!K.cm.turno) K.cm.rodada++;
+      efPassa();
       ksave();
       return kcmv(K.cm.id);
     }
     if (o == 'zero') {
       K.cm.part = [];
+      K.cm.ef = [];
       K.cm.rodada = 1;
       K.cm.turno = 0;
       ksave();
@@ -7140,14 +7461,22 @@ function upd() {
 }
 const hm = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 function roll(label, at, b) {
+  const bx =
+    BX.n || BX.d
+      ? ` <em>(${[BX.n && (BX.n > 0 ? '+' : '−') + Math.abs(BX.n), BX.d && (BX.d > 0 ? '+' : '−') + Math.abs(BX.d) + 'd20'].filter(Boolean).join(', ')} só neste teste)</em>`
+      : '';
+  b += BX.n;
   const pen = condPen(at),
-    n = (+f.attr[at] || 0) - pen,
+    n = (+f.attr[at] || 0) - pen + BX.d,
     c = n > 0 ? n : 2,
     r = Array.from({ length: c }, () => 1 + Math.floor(Math.random() * 20)),
     d = n > 0 ? Math.max(...r) : Math.min(...r);
   LOG.unshift(
-    `<small>${hm()}</small> <b>${esc(label)}</b>${pen ? ` <em>(−${pen}d20 condições)</em>` : ''}: [${r}] → ${d} ${b < 0 ? '−' : '+'} ${Math.abs(b)} = <b>${d + b}</b>${d == 20 ? ' <span class="crt">✦ 20 natural</span>' : d == 1 ? ' <span class="crt f">✖ 1 natural</span>' : ''}`,
+    `<small>${hm()}</small> <b>${esc(label)}</b>${pen ? ` <em>(−${pen}d20 condições)</em>` : ''}${bx}: [${r}] → ${d} ${b < 0 ? '−' : '+'} ${Math.abs(b)} = <b>${d + b}</b>${d == 20 ? ' <span class="crt">✦ 20 natural</span>' : d == 1 ? ' <span class="crt f">✖ 1 natural</span>' : ''}`,
   );
+  BX.n = BX.d = 0;
+  bxRender();
+  dadoAnim(d);
   logr();
 }
 function free(s) {
@@ -7168,7 +7497,11 @@ async function syncV() {
   const d = f,
     b = SB,
     n = SN,
-    r = await sb.from('fichas').select('pv:data->pv,san:data->san,pe:data->pe').eq('id', id).single();
+    r = await sb
+      .from('fichas')
+      .select('pv:data->pv,san:data->san,pe:data->pe,cond:data->cond')
+      .eq('id', id)
+      .single();
   if (r.error || n !== SN) return;
   const m = [];
   ['pv', 'san', 'pe'].forEach((k) => {
@@ -7181,6 +7514,17 @@ async function syncV() {
     const i = f === d && $(`[data-k="${k}.0"]`);
     if (i) i.value = d[k][0];
   });
+  const cs = Array.isArray(r.data.cond) ? r.data.cond.map(String) : [],
+    cb = b.cond || [],
+    mais = cs.filter((x) => !cb.includes(x)),
+    menos = cb.filter((x) => !cs.includes(x));
+  if (mais.length || menos.length) {
+    b.cond = cs;
+    d.cond = [...d.cond.filter((x) => !menos.includes(x) && !mais.includes(x)), ...mais];
+    mais.forEach((x) => m.push(x));
+    menos.forEach((x) => m.push('sem ' + x));
+    if (f === d) condRender();
+  }
   if (m.length && f === d && $('.cols')) {
     upd();
     toast('Mudança na campanha: ' + m.join(', '));
@@ -7216,7 +7560,7 @@ async function save() {
     OFB = null;
   }
   if (LIG) await syncV();
-  const v = { pv: d.pv[0], san: d.san[0], pe: d.pe[0] };
+  const v = { pv: d.pv[0], san: d.san[0], pe: d.pe[0], cond: [...d.cond] };
   SN++;
   const { error } = await sb
     .from('fichas')
@@ -7262,6 +7606,23 @@ const pre = (x) =>
   x.dano
     ? `Dano ${x.dano} · Crítico ${x.critico} · ${x.tipo}${x.alcance ? ' · Alcance ' + x.alcance : ''}${x.municao ? ' · Munição ' + x.municao : ''}. `
     : (x.defesa ? 'Defesa ' + x.defesa + '. ' : '') + (x.elem ? '[' + x.elem + '] ' : '');
+const catItem = (x) => ({
+  atq: x.dano
+    ? {
+        nome: x.nome,
+        teste: /Corpo/.test(x.sub) ? 'Luta' : 'Pontaria',
+        dano: x.dano,
+        crítico: x.critico,
+        alcance: x.alcance || 'corpo a corpo',
+      }
+    : null,
+  it: {
+    item: x.nome,
+    categoria: x.categoria,
+    espaços: x.espacos,
+    descrição: pre(x) + (x.texto || ''),
+  },
+});
 let CAT = [],
   csel = 'Combatente';
 const ELRK = ['sangue', 'conhecimento', 'energia', 'morte', 'medo'];
@@ -7412,21 +7773,7 @@ function catFill() {
             .filter(Boolean)
             .join(' · '),
           t: pre(x) + (x.texto || '(sem descrição neste catálogo)'),
-          atq: x.dano
-            ? {
-                nome: x.nome,
-                teste: /Corpo/.test(x.sub) ? 'Luta' : 'Pontaria',
-                dano: x.dano,
-                crítico: x.critico,
-                alcance: x.alcance || 'corpo a corpo',
-              }
-            : null,
-          it: {
-            item: x.nome,
-            categoria: x.categoria,
-            espaços: x.espacos,
-            descrição: pre(x) + (x.texto || ''),
-          },
+          ...catItem(x),
         }),
       );
   else if (csel == 'Poderes Paranormais')
@@ -9309,6 +9656,10 @@ modal = function (h) {
         if (!x || it.querySelector('[data-atk]')) return;
         const i = x.dataset.rm.split('.')[1];
         it.querySelector('summary').insertAdjacentHTML(
+          'afterbegin',
+          `<button type="button" class="fvb" data-fva="${esc(i)}" aria-pressed="${!!(f.atq[i] && f.atq[i].fav)}" aria-label="Favoritar ataque" title="Fixar no topo">★</button>`,
+        );
+        it.querySelector('summary').insertAdjacentHTML(
           'beforeend',
           `<button type="button" class="pr" data-atk="${esc(i)}">🎲 Atacar</button>`,
         );
@@ -9331,7 +9682,7 @@ modal = function (h) {
       if (!b) return;
       e.stopImmediatePropagation();
       const a = (f.atq || [])[+b.dataset.atk];
-      if (!a) return;
+      if (!a || !gastaMun(a)) return;
       const nome = String(a.nome || 'Ataque'),
         tn = nrm(a.teste || ''),
         sk = P.find((x) => nrm(x[0]) == tn),
@@ -9400,6 +9751,7 @@ modal = function (h) {
     cmp = (a, b) => String(a).localeCompare(String(b), 'pt', { sensitivity: 'base' });
   const key = (t, it) => {
     if (!it || typeof it != 'object') return [9, 9, ''];
+    if (t == 'atq') return [it.fav ? 0 : 1, 0, ''];
     const n = String((t == 'inv' ? it.item : it.nome) || '').trim();
     if (t == 'rit') {
       const e = ER.indexOf(nrm(it.elemento || ''));
@@ -9410,7 +9762,7 @@ modal = function (h) {
   const _panel = panel;
   panel = function () {
     const t = tab;
-    if ((t == 'hab' || t == 'rit' || t == 'inv') && Array.isArray(f[t]) && f[t].length > 1) {
+    if (t != 'desc' && Array.isArray(f[t]) && f[t].length > 1) {
       const a = f[t].map((it, i) => ({ it, i, k: key(t, it) }));
       a.sort(
         (x, y) => !x.k[2] - !y.k[2] || x.k[0] - y.k[0] || x.k[1] - y.k[1] || cmp(x.k[2], y.k[2]) || x.i - y.i,
@@ -9728,7 +10080,10 @@ async function aoVivo() {
   if (document.hidden || !U || $('#hm')) return;
   if ($('.cols') && f) {
     if (LIG && !dirty) await syncV();
-    if (MES.length) await mesaTira();
+    if (MES.length) {
+      await mesaTira();
+      await pegaEntregas();
+    }
     return;
   }
   if ($('#msa')) return mesaPag();
@@ -9738,7 +10093,7 @@ async function aoVivo() {
   if (!c || !c.id || !(c.convite || (K.mb || []).length) || !$('[data-vit],.cmr,.tbar') || ocup()) return;
   const r = await sb
     .rpc('fichas_da_campanha', { p_campanha: c.id })
-    .select('id,pv:data->pv,san:data->san,pe:data->pe');
+    .select('id,pv:data->pv,san:data->san,pe:data->pe,cond:data->cond');
   if (r.error || K.c !== c || ocup() || !$('[data-vit],.cmr,.tbar')) return;
   const foco = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName),
     L = r.data || [];
@@ -9752,6 +10107,11 @@ async function aoVivo() {
   L.forEach((x) => {
     const y = K.fd[x.id];
     if (!y || !y.m) return;
+    const cd = Array.isArray(x.cond) ? x.cond.map(String) : [];
+    if (cd.join('|') != y.data.cond.join('|')) {
+      y.data.cond = cd;
+      mu = true;
+    }
     ['pv', 'san', 'pe'].forEach((k) => {
       const v = [+(x[k] || [])[0] || 0, +(x[k] || [])[1] || 0];
       if (v.join() != y.data[k].join()) {
@@ -9770,7 +10130,6 @@ async function aoVivo() {
         e.textContent = ['pv', 'san', 'pe'].map((k) => k.toUpperCase() + ' ' + d[k].join('/')).join(' · ');
     });
 }
-setInterval(aoVivo, 5000);
     </script>
 
     <!-- JavaScript 11: Senha, conjurar, dano, mesa e instalação -->
@@ -10102,8 +10461,9 @@ async function mesaPux() {
   if (!c || !c.id) return;
   const r = await sb.rpc('mesa', { p_campanha: c.id }),
     e = $('#mlog');
-  if (e && K.c === c)
-    e.innerHTML = r.error ? `<p class="err">${esc(dica(r.error.message))}</p>` : mesaLog(r.data.rolagens);
+  if (!e || K.c !== c) return;
+  e.innerHTML = r.error ? `<p class="err">${esc(dica(r.error.message))}</p>` : mesaLog(r.data.rolagens);
+  if (!r.error) pedRender(r.data.pedido);
 }
 async function mesaRola() {
   const i = $('#mrd'),
@@ -10117,21 +10477,27 @@ document.addEventListener('keydown', (e) => {
 });
 async function mesaTira() {
   const e = $('#mst'),
-    d = f;
+    d = f,
+    fi = id;
   if (!e || !MES.length) return;
   const L = (await Promise.all(MES.map((c) => sb.rpc('mesa', { p_campanha: c }))))
       .map((r, i) => (r.error ? null : { ...r.data, id: MES[i] }))
       .filter(Boolean),
-    x = L.find((y) => y.ordem) || L[0],
+    x = L.find((y) => y.pedido && !(y.pedido.feitos || []).includes(fi)) || L.find((y) => y.ordem) || L[0],
     el = $('#mst');
   if (!x || !el || f !== d) return;
   const v = mesaVez(x),
-    meu = !!(v && v.meu);
+    meu = !!(v && v.meu),
+    pd = x.pedido && !(x.pedido.feitos || []).includes(fi) ? x.pedido : null,
+    pi = x.pista && x.pista.id,
+    ef = (x.ordem || []).filter((o) => o.meu).flatMap((o) => o.efeitos || []);
   if (meu && !(MST && MST.meu && MST.r == x.rodada)) toast('É a sua vez!');
-  MST = { meu, r: x.rodada };
+  if (pd && !(MST && MST.pd == pd.id)) toast('O mestre pediu um teste de ' + pd.per + '.');
+  if (MST && pi && MST.pi != pi) toast('Nova pista na mesa: ' + (x.pista.titulo || 'sem título') + '.');
+  MST = { meu, r: x.rodada, pd: pd && pd.id, pi };
   el.hidden = false;
-  el.classList.toggle('vez', meu);
-  const h = `<span><b>${esc(x.nome)}</b>${v ? ` · Rodada ${+x.rodada || 1} · ${meu ? '<b>Sua vez!</b>' : 'Turno: ' + esc(v.nome)}` : ''}</span><button type="button" class="chip${mesaPub() ? ' on' : ''}" id="mpb" aria-pressed="${mesaPub()}">Mostrar minhas rolagens à mesa</button><button type="button" data-a="k:mesa:${x.id}:${id}">Ver mesa</button>`;
+  el.classList.toggle('vez', meu || !!pd);
+  const h = `${pd ? `<button type="button" class="pr" data-pdc="${esc(x.id)}" data-pdi="${esc(pd.id)}" data-pdn="${esc(pd.per)}">🎲 Rolar ${esc(pd.per)}${+pd.dt ? ' (DT ' + +pd.dt + ')' : ''}</button>` : ''}<span><b>${esc(x.nome)}</b>${v ? ` · Rodada ${+x.rodada || 1} · ${meu ? '<b>Sua vez!</b>' : 'Turno: ' + esc(v.nome)}` : ''}${ef.length ? `<br><small>Efeitos em você: ${ef.map((o) => esc(o.nome) + ' (' + (+o.rest || 0) + ')').join(', ')}</small>` : ''}</span><button type="button" class="chip${mesaPub() ? ' on' : ''}" id="mpb" aria-pressed="${mesaPub()}">Mostrar minhas rolagens à mesa</button><button type="button" data-a="k:mesa:${x.id}:${fi}">Ver mesa</button>`;
   if (el.dataset.h != h) {
     el.innerHTML = h;
     el.dataset.h = h;
@@ -10166,9 +10532,12 @@ async function kmesa(c, fi) {
         <h2 style="flex:1;margin:0">${esc(r.data.nome)}</h2>
         <button class="pr" data-a="k:pt:open:${esc(fi)}">Abrir minha ficha</button>
       </div>
-      <div id="msa" class="msa"></div>`,
+      <div id="msa" class="msa"></div>
+      <div id="msd" class="msd"></div>`,
   );
   mesaDes(r.data);
+  DIA = '';
+  diario(c);
 }
 function mesaDes(d) {
   const v = mesaVez(d),
@@ -10176,6 +10545,7 @@ function mesaDes(d) {
   if (!e) return;
   e.innerHTML = /* HTML */ `<section>
       <h4 style="margin-top:0">TURNOS</h4>
+      ${d.pedido ? `<p><b>Teste pedido:</b> ${esc(d.pedido.per)}${+d.pedido.dt ? ' (DT ' + +d.pedido.dt + ')' : ''}. ${(d.pedido.feitos || []).includes(MSA.fi) ? 'Você já rolou.' : 'Abra sua ficha para rolar.'}</p>` : ''}
       ${v ? `<p>Rodada <b>${+d.rodada || 1}</b></p><ol class="mso">${d.ordem.map((x) => `<li class="${x === v ? 'on' : ''}" ${x === v ? 'aria-current="true"' : ''}>${esc(x.nome)}${x.meu ? ' <small class="mut">(você)</small>' : ''}</li>`).join('')}</ol>` : '<p class="mut">Nenhum combate acontecendo.</p>'}
     </section>
     <section>
@@ -10186,7 +10556,10 @@ function mesaDes(d) {
 async function mesaPag() {
   const m = MSA,
     r = await sb.rpc('mesa', { p_campanha: m.c });
-  if (!r.error && MSA === m) mesaDes(r.data);
+  if (!r.error && MSA === m) {
+    mesaDes(r.data);
+    diario(m.c);
+  }
 }
 // Manda à mesa as rolagens novas da ficha (espera o fim do clique, porque a DT e o crítico são acrescentados depois)
 let LOGN = LOG.length,
@@ -10200,19 +10573,31 @@ logr = function () {
   mT = setTimeout(() => {
     const n = LOG.length - LOGN;
     LOGN = LOG.length;
-    if (n <= 0 || !U || !MES.length || f !== d || !mesaPub()) return;
+    if (n <= 0 || !U || !MES.length || f !== d || (!PED && !mesaPub())) return;
     LOG.slice(0, n)
       .reverse()
       .forEach((h) => {
         const t = new DOMParser()
           .parseFromString(h, 'text/html')
           .body.textContent.replace(/^\d\d:\d\d\s*/, '');
-        if (/ = |conjurado/.test(t))
-          MES.forEach((c) =>
-            sb
-              .rpc('rolar_mesa', { p_campanha: c, p_ficha: i, p_texto: t })
-              .then((r) => r.error && console.warn(r.error.message)),
-          );
+        if (!/ = |conjurado/.test(t)) return;
+        // teste pedido pelo mestre vai com o total, mesmo com as rolagens desligadas
+        const tt = h.match(/= <b>(-?\d+)<\/b>/),
+          q = tt && PED;
+        if (q) PED = null;
+        MES.forEach((c) => {
+          const meu = q && q.c == c;
+          if (!meu && !mesaPub()) return;
+          sb.rpc('rolar_mesa', {
+            p_campanha: c,
+            p_ficha: i,
+            p_texto: t,
+            ...(meu ? { p_pedido: q.id, p_total: +tt[1] } : {}),
+          }).then((r) => {
+            if (r.error) meu ? aviso(r.error.message) : console.warn(r.error.message);
+            else if (meu) mesaTira();
+          });
+        });
       });
   }, 0);
 };
@@ -10238,6 +10623,988 @@ if (/^http/.test(location.protocol) && 'serviceWorker' in navigator) {
   l.href = 'manifest.json';
   document.head.append(l);
   navigator.serviceWorker.register('sw.js').catch((x) => console.warn('sw.js:', x.message));
+}
+    </script>
+
+    <!-- JavaScript 12: Próximo teste, NEX, descanso, efeitos, sessões, entregas e tempo real -->
+    <script>
+/* ======================================================================
+   12. Próximo teste, NEX, descanso, efeitos, sessões, entregas e tempo real
+   ====================================================================== */
+
+const BX = { n: 0, d: 0 };
+let IMGA = null;
+const fvP = (n) => +(f && Array.isArray(f.fav) && f.fav.includes(n));
+/* ---------- Próximo teste: bônus e dados extras que valem para uma rolagem só ---------- */
+function bxRender() {
+  const e = $('#bxb');
+  if (!e) return;
+  const s = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n),
+    c = (k, l, v) =>
+      /* HTML */ `<span class="bxc"
+        ><small>${l}</small><button type="button" data-bx="${k}:-1" aria-label="${l}: menos">−</button
+        ><b>${v}</b><button type="button" data-bx="${k}:1" aria-label="${l}: mais">+</button></span
+      >`;
+  e.innerHTML = /* HTML */ `<b class="bxt">Próximo teste</b
+    >${c('n', 'Bônus', s(BX.n))}${c('d', 'Dados', s(BX.d) + 'd20')}${BX.n || BX.d ? '<button type="button" data-bx="0:0">Limpar</button>' : ''}<button
+      type="button"
+      class="chip${animOn() ? ' on' : ''}"
+      data-anim
+      aria-pressed="${animOn()}"
+    >
+      Dado animado
+    </button>`;
+  e.classList.toggle('vez', !!(BX.n || BX.d));
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-bx],[data-anim]');
+  if (!b) return;
+  if (b.dataset.anim !== undefined) {
+    try {
+      localStorage.cris_anim = animOn() ? '0' : '1';
+    } catch (x) {}
+    return bxRender();
+  }
+  const [k, v] = b.dataset.bx.split(':');
+  if (k == '0') BX.n = BX.d = 0;
+  else BX[k] = Math.max(-20, Math.min(20, BX[k] + +v));
+  bxRender();
+});
+
+/* ---------- Dado animado e vibração ---------- */
+function animOn() {
+  try {
+    return localStorage.cris_anim != '0';
+  } catch (x) {
+    return true;
+  }
+}
+function dadoAnim(v) {
+  if (!animOn()) return;
+  if (navigator.vibrate) navigator.vibrate(v == 20 ? [40, 40, 90] : v == 1 ? 140 : 25);
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  $$('.d20').forEach((x) => x.remove());
+  const d = document.createElement('div');
+  d.className = 'd20' + (v == 20 ? ' cri' : v == 1 ? ' fal' : '');
+  d.setAttribute('aria-hidden', 'true');
+  d.innerHTML =
+    '<svg viewBox="0 0 100 110"><path d="M50 3 96 29v52L50 107 4 81V29z"/><path d="M50 25 82 78H18zM50 3v22M96 29 82 78M4 29l14 49M50 107 18 78M50 107l32-29M4 29l46-4 46 4"/></svg><b></b>';
+  document.body.append(d);
+  const b = d.querySelector('b');
+  let n = 0;
+  const t = setInterval(() => {
+    b.textContent = ++n < 9 ? 1 + Math.floor(Math.random() * 20) : v;
+    if (n == 9) {
+      clearInterval(t);
+      d.classList.add('fim');
+    }
+  }, 45);
+  setTimeout(() => {
+    clearInterval(t);
+    d.remove();
+  }, 1500);
+}
+
+/* ---------- Favoritos: perícias (f.fav) e ataques (it.fav) sobem para o topo ---------- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-fav],[data-fva]');
+  if (!b || !f) return;
+  e.preventDefault();
+  if (b.dataset.fva !== undefined) {
+    const a = f.atq[+b.dataset.fva];
+    if (!a) return;
+    a.fav = !a.fav;
+    if (!a.fav) delete a.fav;
+    panel();
+    return sv();
+  }
+  const n = b.dataset.fav,
+    on = !f.fav.includes(n);
+  f.fav = on ? [...f.fav, n] : f.fav.filter((x) => x != n);
+  b.setAttribute('aria-pressed', on);
+  const L = $$('.ptb tr[data-d]');
+  [...P]
+    .sort((x, y) => fvP(y[0]) - fvP(x[0]))
+    .forEach(([p]) => {
+      const tr = L.find((x) => x.dataset.d == 'row:' + p);
+      tr.parentNode.append(tr);
+    });
+  b.focus();
+  sv();
+});
+
+/* ---------- Munição: o ataque gasta 1 uso do item do inventário (usos vazio = não conta) ---------- */
+const munDe = (a) =>
+  a && a['munição'] ? (f.inv || []).find((i) => nrm(i && i.item) == nrm(a['munição'])) : null;
+function gastaMun(a) {
+  if (!a['munição']) return true;
+  const m = munDe(a);
+  if (!m) {
+    toast(`“${a['munição']}” não está no inventário: munição não descontada.`);
+    return true;
+  }
+  if (String(m.usos ?? '').trim() === '') return true;
+  const n = Math.trunc(+m.usos || 0);
+  if (n <= 0) {
+    aviso('Sem munição: ' + m.item + '.');
+    return false;
+  }
+  m.usos = String(n - 1);
+  sv();
+  setTimeout(munRot, 0);
+  if (n == 1) toast('Acabou a munição: ' + m.item + '.');
+  return true;
+}
+function munRot() {
+  $$('#pn [data-atk]').forEach((b) => {
+    const m = munDe(f.atq[+b.dataset.atk]);
+    b.textContent =
+      '🎲 Atacar' + (m && String(m.usos ?? '').trim() !== '' ? ` (${Math.trunc(+m.usos || 0)})` : '');
+  });
+}
+const _panel12 = panel;
+panel = function () {
+  _panel12();
+  if (tab == 'atq' && $('#pn')) {
+    $$('#pn [data-k$=".munição"]').forEach((i) => {
+      i.setAttribute('list', 'mnl');
+      i.placeholder = 'item do inventário';
+    });
+    $('#pn').insertAdjacentHTML(
+      'beforeend',
+      `<datalist id="mnl">${(f.inv || []).map((i) => (i && i.item ? `<option value="${esc(i.item)}">` : '')).join('')}</datalist>`,
+    );
+    munRot();
+  }
+  if (tab == 'inv')
+    $$('#pn [data-k$=".usos"]').forEach((i) => {
+      i.inputMode = 'numeric';
+      i.placeholder = 'vazio = não conta';
+    });
+};
+const _sheet12 = sheet;
+sheet = function () {
+  _sheet12();
+  const r = $('#rest');
+  if (r && !$('[data-nexup]'))
+    r.insertAdjacentHTML(
+      'beforeend',
+      '<button type="button" data-nexup>Subir NEX</button><button type="button" data-desc>Descanso</button>',
+    );
+  bxRender();
+};
+
+/* Guarda como a ficha está e devolve uma função que volta para esse ponto */
+function volta() {
+  const ff = f,
+    j = JSON.stringify(f);
+  return () => {
+    if (f !== ff) return toast('Outra ficha está aberta: não deu para desfazer.');
+    const a = JSON.parse(j);
+    Object.keys(f).forEach((k) => delete f[k]);
+    Object.assign(f, a);
+    if ($('.cols')) {
+      OPEN.clear();
+      sheet();
+      auto(false);
+    }
+    sv();
+  };
+}
+
+/* ---------- Descanso ---------- */
+function descanso() {
+  const lim = parseInt(f.pet) || nexN(),
+    dz = (v) => Math.min(v, 99999);
+  const m = modal(
+      /* HTML */ `<h3>Descanso</h3>
+        <label
+          >Conforto<select id="dcc">
+            <option value="0.5">Precário (metade)</option>
+            <option value="1" selected>Normal</option>
+            <option value="2">Confortável (dobro)</option>
+            <option value="3">Luxuoso (triplo)</option>
+          </select></label
+        >
+        <div class="row dnr" style="margin-top:10px">
+          ${[
+            ['pv', 'PV'],
+            ['san', 'SAN'],
+            ['pe', 'PE'],
+          ]
+            .map(([k, l]) => `<label>Recupera de ${l}<input id="dc-${k}" type="number" min="0"></label>`)
+            .join('')}
+        </div>
+        <p class="note">
+          Valores sugeridos a partir do seu limite de PE por turno (${lim}). Confira no livro e mude se
+          precisar; deixe 0 no que não recuperar.
+        </p>
+        <div class="row">
+          <button data-x="1">Cancelar</button><button class="pr" id="dcb">Descansar</button>
+        </div>`,
+    ),
+    poe = () => {
+      const v = Math.max(1, Math.floor(lim * +$('#dcc').value));
+      ['pv', 'san', 'pe'].forEach((k) => ($('#dc-' + k).value = v));
+    };
+  $('#dcc').onchange = poe;
+  poe();
+  $('#dcb').onclick = () => {
+    const des = volta(),
+      g = [];
+    ['pv', 'san', 'pe'].forEach((k) => {
+      const v = dz(Math.max(0, Math.trunc(+$('#dc-' + k).value || 0))),
+        a = +f[k][0] || 0,
+        n = Math.max(a, Math.min(+f[k][1] || 0, a + v));
+      f[k][0] = n;
+      if (n > a) g.push(`+${n - a} ${k.toUpperCase()}`);
+      const i = $(`[data-k="${k}.0"]`);
+      if (i) i.value = n;
+    });
+    m.remove();
+    upd();
+    sv();
+    const t = g.length ? g.join(', ') : 'nada a recuperar';
+    LOG.unshift(`<small>${hm()}</small> <b>Descanso</b>: ${t}`);
+    logr();
+    toastU('Descanso: ' + t, des);
+  };
+}
+
+/* ---------- Subir de NEX guiado: mostra o que a classe ganha e aplica as escolhas ---------- */
+function nexUp() {
+  const c = ((window.CRIS_DADOS || {}).classes || {})[f.classe];
+  if (!CLS[f.classe] || !c)
+    return aviso('Escolha uma classe (Combatente, Especialista ou Ocultista) para subir de NEX.');
+  const i = NEX.indexOf(f.nex) + 1;
+  if (i >= NEX.length) return aviso('Este agente já está em NEX 99%.');
+  const nv = NEX[i],
+    num = parseInt(nv),
+    linha = (c.nex || []).find((r) => r[0] == nv) || [],
+    ganhos = linha
+      .slice(1)
+      .flatMap((x) => String(x).split(/,(?![^(]*\))/))
+      .map((x) => x.trim())
+      .filter(Boolean),
+    tem = (n) => f.hab.some((h) => nrm(h && h.nome) == nrm(n)),
+    pod = (c.poderes || []).filter((p) => !tem(p.nome) && nrm(p.nome) != 'transcender'),
+    par = window.CRIS_DADOS.paranormais || [],
+    tri = c.trilhas || [],
+    limpo = (n) => String(n).replace(/^NEX \d+% - /, ''),
+    atual =
+      tri.find((t) => t.nome == f.trilha) ||
+      tri.find((t) => (t.habilidades || []).some((h) => tem(h.nome) || tem(limpo(h.nome)))),
+    hTri = (t, n) => (t.habilidades || []).find((h) => new RegExp('^NEX ' + n + '%').test(h.nome));
+  const op = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`,
+    sel = (k, o) => `<select data-nu="${k}">${op('', 'Escolher depois')}${o}</select>`,
+    poderes = /* HTML */ `<optgroup label="Poderes de ${esc(f.classe)}">
+        ${pod.map((p, j) => op('p:' + c.poderes.indexOf(p), p.nome)).join('')}
+      </optgroup>
+      ${par.length ? `<optgroup label="Transcender (poder paranormal, sem a Sanidade deste NEX)">${par.map((p, j) => op('x:' + j, p.nome)).join('')}</optgroup>` : ''}`;
+  const bloco = (g, k) => {
+    if (/^poder/i.test(g)) return sel('pod' + k, poderes);
+    if (/habilidade de trilha/i.test(g))
+      return sel(
+        'tri',
+        tri
+          .filter((t) => !atual || t === atual)
+          .map((t) => {
+            const h = hTri(t, num);
+            return h ? op('t:' + tri.indexOf(t), t.nome + ': ' + limpo(h.nome)) : '';
+          })
+          .join(''),
+      );
+    if (/aumento de atributo/i.test(g))
+      return sel(
+        'at',
+        A.map((a) =>
+          +f.attr[a] >= 5 ? '' : op(a, `${a} (${+f.attr[a] || 0} → ${(+f.attr[a] || 0) + 1})`),
+        ).join(''),
+      );
+    if (/versatilidade/i.test(g))
+      return sel(
+        'ver',
+        poderes +
+          `<optgroup label="Primeira habilidade de outra trilha">${tri
+            .filter((t) => t !== atual)
+            .map((t) => {
+              const h = (t.habilidades || [])[0];
+              return h ? op('v:' + tri.indexOf(t), t.nome + ': ' + limpo(h.nome)) : '';
+            })
+            .join('')}</optgroup>`,
+      );
+    if (/grau de treinamento/i.test(g))
+      return '<p class="note">Aumente o treino das perícias escolhidas na aba Perícias.</p>';
+    return '';
+  };
+  const m = modal(
+    /* HTML */ `<h3>NEX ${esc(f.nex)} → ${esc(nv)}</h3>
+      <table class="nct">
+        <tr>
+          <th></th>
+          <th>Agora</th>
+          <th>Depois</th>
+        </tr>
+        <tbody>
+          ${nexCmp(f.nex, nv)}
+        </tbody>
+      </table>
+      <h4>VOCÊ GANHA</h4>
+      <div class="nug">
+        ${ganhos.length ? ganhos.map((g, k) => `<div><b>${esc(g)}</b>${bloco(g, k)}</div>`).join('') : '<p class="mut">Nada listado neste NEX.</p>'}
+      </div>
+      <p id="nux" class="note nux" role="status"></p>
+      <div class="row">
+        <button data-x="1">Cancelar</button><button class="pr" id="nub">Subir para ${esc(nv)}</button>
+      </div>`,
+  );
+  const acha = (v) => {
+    const [k, j] = String(v).split(':');
+    return k == 'p'
+      ? c.poderes[+j]
+      : k == 'x'
+        ? par[+j]
+        : k == 't'
+          ? hTri(tri[+j], num)
+          : k == 'v'
+            ? tri[+j].habilidades[0]
+            : null;
+  };
+  m.addEventListener('change', (e) => {
+    if (e.target.dataset.nu === undefined) return;
+    const h = acha(e.target.value);
+    $('#nux').textContent = h ? h.texto || '' : '';
+  });
+  $('#nub').onclick = () => {
+    const des = volta(),
+      L = $$('[data-nu]')
+        .map((s) => s.value)
+        .filter(Boolean),
+      at = L.find((v) => A.includes(v));
+    if (at) f.attr[at] = (+f.attr[at] || 0) + 1;
+    L.filter((v) => !A.includes(v)).forEach((v) => {
+      const h = acha(v);
+      if (!h) return;
+      if (v[0] == 't') f.trilha = tri[+v.slice(2)].nome;
+      if (v[0] == 'x') f.ex.tr = (+f.ex.tr || 0) + 1;
+      if (!tem(h.nome)) f.hab.push({ nome: limpo(h.nome), descrição: h.texto || '' });
+    });
+    f.nex = nv;
+    m.remove();
+    auto(true);
+    sheet();
+    auto(false);
+    sv();
+    toastU('Agora em NEX ' + nv, des);
+  };
+}
+
+/* ---------- Versões anteriores da ficha (o banco guarda até 20, no máximo uma a cada 10 minutos) ---------- */
+async function versoes() {
+  await flush();
+  const i = id,
+    r = await sb
+      .from('versoes')
+      .select('id,em,nome,nex:data->nex,pv:data->pv')
+      .eq('ficha_id', i)
+      .order('id', { ascending: false });
+  if (id !== i) return;
+  if (r.error) return aviso(r.error.message);
+  const m = modal(
+    /* HTML */ `<h3>Versões anteriores</h3>
+      <p class="mut">
+        Como a ficha estava antes de cada sessão de mudanças. Restaurar troca a ficha inteira, e dá para
+        desfazer logo em seguida.
+      </p>
+      ${r.data.length ? r.data.map((v) => `<div class="vrs"><span><b>${esc(new Date(v.em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }))}</b><small class="mut">${esc(v.nome || 'Sem nome')} · NEX ${esc(v.nex || '?')} · PV ${Array.isArray(v.pv) ? (+v.pv[0] || 0) + '/' + (+v.pv[1] || 0) : '?'}</small></span><button data-vr="${esc(v.id)}">Restaurar</button></div>`).join('') : '<p>Nenhuma versão guardada ainda. A primeira aparece depois da próxima mudança salva.</p>'}
+      <div class="row"><button data-x="1">Fechar</button></div>`,
+  );
+  m.addEventListener('click', async (e) => {
+    const v = e.target.dataset.vr;
+    if (!v) return;
+    e.target.disabled = true;
+    const q = await sb.from('versoes').select('data').eq('id', v).single();
+    if (q.error || id !== i) {
+      e.target.disabled = false;
+      return q.error && aviso(q.error.message);
+    }
+    const des = volta(),
+      n = fixF(q.data.data);
+    Object.keys(f).forEach((k) => delete f[k]);
+    Object.assign(f, n);
+    m.remove();
+    OPEN.clear();
+    sheet();
+    auto(false);
+    sv();
+    toastU('Versão restaurada', des);
+  });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-nexup],[data-desc],[data-vers]');
+  if (!b || !f) return;
+  b.dataset.nexup !== undefined ? nexUp() : b.dataset.desc !== undefined ? descanso() : versoes();
+});
+
+/* ---------- Combate: condições, efeitos com duração, nome oculto ---------- */
+async function kcondSet(p, n, on) {
+  const ag = p.tipo == 'agente' && K.fd[p.ref];
+  if (!ag) {
+    p.cond = (p.cond || []).filter((x) => x != n);
+    if (on) p.cond.push(n);
+    return ksave();
+  }
+  const d = ag.data,
+    velho = Array.isArray(d.cond) ? d.cond : [];
+  d.cond = velho.filter((x) => x != n);
+  if (on) d.cond.push(n);
+  aN++;
+  const r = await sb.rpc('condicao_ficha', { p_ficha: p.ref, p_cond: n, p_on: on });
+  aN--;
+  if (r.error) {
+    d.cond = velho;
+    aviso(r.error.message);
+  } else if (Array.isArray(r.data)) d.cond = r.data;
+}
+const kcondL = (p) => {
+  const ag = p.tipo == 'agente' && K.fd[p.ref],
+    c = ag ? ag.data.cond : p.cond;
+  return Array.isArray(c) ? c : [];
+};
+function kcond(pid) {
+  const p = K.cm.part.find((x) => x.id == pid);
+  if (!p) return;
+  const ag = p.tipo == 'agente' && K.fd[p.ref],
+    m = modal('<div id="cdx"></div>'),
+    des = () => {
+      const c = kcondL(p),
+        ef = (K.cm.ef || []).filter((e) => e.alvo == p.id);
+      $('#cdx').innerHTML = /* HTML */ `<h3>${esc(ag ? ag.nome : p.nome)}</h3>
+        <h4>CONDIÇÕES</h4>
+        <div class="hbch">
+          ${COND.map(([n, t]) => `<button type="button" class="chip${c.includes(n) ? ' on' : ''}" data-kn="${esc(n)}" aria-pressed="${c.includes(n)}" ${t ? `title="${esc(t)}"` : ''}>${esc(n)}</button>`).join('')}
+        </div>
+        ${ag ? '<p class="note">Aparece na ficha do agente e já pesa nas rolagens dele.</p>' : ''}
+        <h4>EFEITOS COM DURAÇÃO</h4>
+        ${ef.map((e) => `<div class="vrs"><span><b>${esc(e.nome)}</b><small class="mut">${+e.rest || 0} rodada(s)</small></span><button data-ke="${esc(e.id)}" aria-label="Tirar efeito">✕</button></div>`).join('')}
+        <div class="row dnr">
+          <label
+            >Efeito ou condição<input
+              id="cdn"
+              list="cdl"
+              placeholder="ex.: nome do ritual"
+              maxlength="40" /></label
+          ><label>Rodadas<input id="cdr" type="number" min="1" value="1" /></label
+          ><button id="cdb2">Adicionar</button>
+        </div>
+        <datalist id="cdl">${COND.map(([n]) => `<option value="${esc(n)}">`).join('')}</datalist>
+        <p class="note">
+          Conta uma rodada a cada volta do turno em que o efeito começou. Se for uma condição, ela sai sozinha
+          no fim.
+        </p>
+        <div class="row"><button data-x="1">Fechar</button></div>`;
+    };
+  des();
+  m.addEventListener('click', async (e) => {
+    const D = e.target.dataset;
+    if (D.kn) {
+      const on = !kcondL(p).includes(D.kn);
+      await kcondSet(p, D.kn, on);
+    } else if (D.ke) ((K.cm.ef = K.cm.ef.filter((x) => x.id != D.ke)), ksave());
+    else if (e.target.id == 'cdb2') {
+      const v = $('#cdn').value.trim(),
+        n = Math.max(1, Math.min(999, Math.trunc(+$('#cdr').value || 1)));
+      if (!v) return aviso('Informe o efeito.');
+      const co = (COND.find(([x]) => nrm(x) == nrm(v)) || [])[0];
+      (K.cm.ef = K.cm.ef || []).push({
+        id: uid(),
+        nome: co || v,
+        alvo: p.id,
+        rest: n,
+        em: (kord()[K.cm.turno] || {}).id,
+        cond: !!co,
+      });
+      ksave();
+      if (co) await kcondSet(p, co, true);
+    } else return;
+    if (!m.isConnected) return;
+    des();
+    kcmv(K.cm.id);
+  });
+}
+// Chamado a cada troca de turno: gasta uma rodada dos efeitos que começaram neste turno
+function efPassa() {
+  const at = kord()[K.cm.turno],
+    fim = [];
+  K.cm.ef = (K.cm.ef || []).filter((e) => {
+    const alvo = K.cm.part.some((p) => p.id == e.alvo),
+      dono = K.cm.part.some((p) => p.id == e.em);
+    if (!alvo) return false;
+    if (dono ? !at || e.em != at.id : K.cm.turno != 0) return true;
+    e.rest = (+e.rest || 1) - 1;
+    if (e.rest > 0) return true;
+    fim.push(e);
+    return false;
+  });
+  fim.forEach((e) => {
+    const p = K.cm.part.find((x) => x.id == e.alvo);
+    if (e.cond) kcondSet(p, e.nome, false).then(() => K.cm && $('.cmr') && !$('#hm') && kcmv(K.cm.id));
+  });
+  if (fim.length)
+    toast(
+      'Acabou: ' +
+        fim
+          .map((e) => {
+            const p = K.cm.part.find((x) => x.id == e.alvo),
+              ag = p.tipo == 'agente' && K.fd[p.ref];
+            return e.nome + ' em ' + (ag ? ag.nome : p.nome);
+          })
+          .join(' · '),
+    );
+}
+function kren() {
+  const m = modal(
+    `<h3>Renomear combate</h3><label>Nome<input id="krn" maxlength="60" value="${esc(K.cm.nome)}"></label><div class="row"><button data-x="1">Cancelar</button><button class="pr" id="krb">Salvar</button></div>`,
+  );
+  $('#krb').onclick = () => {
+    K.cm.nome = $('#krn').value.trim() || K.cm.nome;
+    ksave();
+    m.remove();
+    kcmv(K.cm.id);
+  };
+}
+function kdup(i) {
+  const o = K.c.data.combates.find((x) => x.id == i);
+  if (!o) return;
+  const c = JSON.parse(JSON.stringify(o));
+  Object.assign(c, {
+    id: uid(),
+    nome: (o.nome + ' (cópia)').slice(0, 60),
+    rodada: 1,
+    turno: 0,
+    ef: [],
+    curId: null,
+  });
+  c.part.forEach((p) => {
+    Object.assign(p, { id: uid(), ini: 0, notas: '', cond: [] });
+    if (p.pv) p.pv = [p.pv[1], p.pv[1]];
+  });
+  K.c.data.combates.push(c);
+  ksave();
+  toast('Combate duplicado, com PV cheio.');
+  kview(K.c.id, 'combates');
+}
+
+/* ---------- Pedir teste a todos ---------- */
+function kpedir() {
+  const per = $('#pdp').value,
+    dt = Math.trunc(+$('#pdd').value || 0);
+  K.c.data.pedido = { id: uid() + uid(), per, dt: dt > 0 ? dt : null, ver: $('#pdv').checked };
+  ksave();
+  kfl().then(mesaPux);
+}
+function pedRender(p) {
+  const e = $('#pdr');
+  if (!e) return;
+  if (!p) {
+    e.innerHTML = '';
+    return;
+  }
+  const dt = +p.dt || 0,
+    R = p.resultados || [],
+    L = (K.mb || []).map((i) => K.fd[i]).filter(Boolean);
+  e.innerHTML = /* HTML */ `<div class="vrs">
+      <span
+        ><b>${esc(p.per)}${dt ? ' · DT ' + dt : ''}</b
+        ><small class="mut">${R.length} de ${L.length} já rolaram</small></span
+      ><button data-a="k:enc">Encerrar</button>
+    </div>
+    <ul class="pdl">
+      ${
+        L.length
+          ? L.map((x) => {
+              const r = R.find((y) => y.ficha == x.id);
+              return `<li><span>${esc(x.nome)}</span>${r ? `<b class="${dt ? (+r.total >= dt ? 'up' : 'dn') : ''}">${+r.total}${dt ? (+r.total >= dt ? ' ✔ passou' : ' ✖ falhou') : ''}</b>` : '<span class="mut">aguardando…</span>'}</li>`;
+            }).join('')
+          : '<li class="mut">Nenhum jogador conectado. Use Convidar jogadores.</li>'
+      }
+    </ul>`;
+}
+let PED = null;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-pdi]');
+  if (!b || !f) return;
+  const D = b.dataset,
+    s = P.find((x) => x[0] == D.pdn);
+  if (!s) return aviso('Perícia desconhecida.');
+  if ((s[2] || '').includes('*') && !(+(f.per[s[0]] || {}).t > 0))
+    return aviso(s[0] + ' só pode ser usada por quem tem treino.');
+  PED = { c: D.pdc, id: D.pdi };
+  b.remove();
+  roll(s[0], s[1], bon(s[0]));
+});
+
+/* ---------- Sessões e pistas da campanha ---------- */
+const BLC = {
+  sessoes: ['Sessão', 'ca', 'Nenhuma sessão anotada', 'Use Nova Sessão depois do jogo.'],
+  pistas: ['Pista', 'hb', 'Nenhuma pista ainda', 'Prepare antes do jogo e mostre na hora certa.'],
+};
+function kbl(t) {
+  const L = K.c.data[t] || [],
+    [, ic, a, b] = BLC[t];
+  if (!L.length) return empty(ic, a, b);
+  return L.map(
+    (x) =>
+      /* HTML */ `<section class="blc">
+        <div class="row">
+          <input
+            data-kb="${t}|${x.id}|titulo"
+            value="${esc(x.titulo)}"
+            placeholder="Título"
+            aria-label="Título"
+            maxlength="120"
+            style="flex:1 1 200px"
+          />${t == 'sessoes' ? `<input type="date" data-kb="${t}|${x.id}|d" value="${esc(x.d)}" aria-label="Data" style="width:auto">` : ''}<button
+            class="chip${x.pub ? ' on' : ''}"
+            data-a="k:bl:pub:${t}:${x.id}"
+            aria-pressed="${!!x.pub}"
+          >
+            Jogadores veem</button
+          ><button data-a="k:bl:rm:${t}:${x.id}" aria-label="Apagar">✕</button>
+        </div>
+        <label
+          >${t == 'sessoes' ? 'O que aconteceu' : 'Texto'}<textarea data-kb="${t}|${x.id}|texto" rows="3">
+${esc(x.texto)}</textarea></label
+        >${t == 'sessoes' ? `<label>Só do mestre<textarea data-kb="${t}|${x.id}|priv" rows="2">${esc(x.priv)}</textarea></label>` : `<div class="row">${fotoImg(x.img, 'class="hbfo"')}<label>Imagem<input type="file" accept="image/*" data-kbf="${x.id}"></label>${x.img ? `<button data-a="k:bl:semimg:${t}:${x.id}">Remover imagem</button>` : ''}</div>`}
+      </section>`,
+  ).join('');
+}
+function kblAct(o, t, i) {
+  if (!BLC[t]) return;
+  const L = (K.c.data[t] = K.c.data[t] || []),
+    j = L.findIndex((x) => x.id == i),
+    c = K.c,
+    re = () => kview(c.id, t);
+  if (o == 'add')
+    L.unshift({
+      id: uid(),
+      titulo: '',
+      texto: '',
+      pub: false,
+      ...(t == 'sessoes' ? { d: new Date().toLocaleDateString('sv-SE'), priv: '' } : { img: '' }),
+    });
+  else if (j < 0) return;
+  else if (o == 'pub') L[j].pub = !L[j].pub;
+  else if (o == 'semimg') L[j].img = '';
+  else if (o == 'rm') {
+    const x = L.splice(j, 1)[0];
+    toastU(`“${x.titulo || BLC[t][0]}” apagada`, () => {
+      if (K.c !== c) return toast('Abra a campanha de novo para desfazer.');
+      c.data[t].splice(j, 0, x);
+      ksave();
+      re();
+    });
+  }
+  ksave();
+  re();
+}
+document.addEventListener('input', (e) => {
+  const k = e.target.dataset && e.target.dataset.kb;
+  if (!k || !K.c) return;
+  const [t, i, c] = k.split('|'),
+    x = (K.c.data[t] || []).find((y) => y.id == i);
+  if (x && ['titulo', 'texto', 'priv', 'd'].includes(c)) {
+    x[c] = e.target.value;
+    ksave();
+  }
+});
+document.addEventListener('change', (e) => {
+  const i = e.target.dataset && e.target.dataset.kbf;
+  if (!i || !K.c) return;
+  const c = K.c,
+    x = (c.data.pistas || []).find((y) => y.id == i);
+  if (x)
+    lerFoto(e.target.files[0], 1000, (v) => {
+      x.img = v;
+      if (K.c === c) {
+        ksave();
+        kview(c.id, 'pistas');
+      }
+    });
+});
+let DIA = '';
+async function diario(c) {
+  const r = await sb.rpc('diario_mesa', { p_campanha: c }),
+    e = $('#msd');
+  if (!e || r.error) return;
+  const j = JSON.stringify(r.data);
+  if (j == DIA && e.innerHTML) return;
+  DIA = j;
+  const d = r.data;
+  e.innerHTML = /* HTML */ `${d.pistas.length ? `<section><h4 style="margin-top:0">PISTAS</h4><div class="thr">${d.pistas.map((x) => `<div class="pst">${fotoImg(x.img)}<b>${esc(x.titulo || 'Pista')}</b><p>${esc(x.texto)}</p></div>`).join('')}</div></section>` : ''}${
+    d.sessoes.length
+      ? `<section><h4 style="margin-top:0">DIÁRIO DA CAMPANHA</h4>${d.sessoes
+          .map(
+            (x, i) =>
+              `<details class="acc" ${i ? '' : 'open'}><summary>${esc(x.titulo || 'Sessão')} <small>${esc(
+                String(x.d || '')
+                  .split('-')
+                  .reverse()
+                  .join('/'),
+              )}</small></summary><p class="pre">${esc(x.texto)}</p></details>`,
+          )
+          .join('')}</section>`
+      : ''
+  }`;
+}
+
+/* ---------- Entregar item, habilidade ou ritual a um jogador ---------- */
+async function kdar(i) {
+  const x = K.fd[i];
+  if (!x) return;
+  if (!HB) await loadHB();
+  const it = (window.CRIS_DADOS || {}).itens || [],
+    h = (HB || []).filter((y) => y.tipo != 'ameaca'),
+    m = modal(
+      /* HTML */ `<h3>Entregar a ${esc(x.nome)}</h3>
+        <label
+          >O quê<select id="ens">
+            <option value="">Outro (escrever abaixo)</option>
+            ${h.length ? `<optgroup label="Seu Homebrew">${h.map((y) => `<option value="h:${y.id}">${esc(y.nome)}</option>`).join('')}</optgroup>` : ''}
+            <optgroup label="Itens do catálogo">
+              ${it.map((y, j) => `<option value="i:${j}">${esc(y.nome)}</option>`).join('')}
+            </optgroup>
+          </select></label
+        >
+        <div id="enl">
+          <label style="margin-top:8px">Nome<input id="enn" maxlength="80" /></label>
+          <div class="row dnr">
+            <label
+              >Categoria<select id="enc">
+                ${['0', 'I', 'II', 'III', 'IV'].map((c) => `<option>${c}</option>`).join('')}
+              </select></label
+            ><label>Espaços<input id="ene" type="number" min="0" value="1" /></label>
+          </div>
+          <label>Descrição<textarea id="end" rows="3" maxlength="4000"></textarea></label>
+        </div>
+        <p class="note">O jogador recebe um aviso e escolhe se pega.</p>
+        <div class="row">
+          <button data-x="1">Cancelar</button><button class="pr" id="enb">Entregar</button>
+        </div>`,
+    );
+  $('#ens').onchange = (e) => ($('#enl').hidden = !!e.target.value);
+  $('#enb').onclick = async () => {
+    const v = $('#ens').value,
+      [t, j] = v.split(':');
+    let o;
+    if (t == 'h') {
+      const y = h.find((z) => z.id == v.slice(2));
+      o = { hb: { tipo: y.tipo, nome: y.nome, data: { ...y.data, img: undefined, imgf: undefined } } };
+    } else if (t == 'i') o = catItem(it[+j]);
+    else {
+      const n = $('#enn').value.trim();
+      if (!n) return aviso('Informe o nome.');
+      o = {
+        it: {
+          item: n,
+          categoria: $('#enc').value,
+          espaços: String(+$('#ene').value || 0),
+          descrição: $('#end').value,
+        },
+      };
+    }
+    $('#enb').disabled = true;
+    const r = await sb.from('entregas').insert({ campanha_id: K.c.id, ficha_id: i, item: o });
+    if (r.error) {
+      $('#enb').disabled = false;
+      return aviso(r.error.message);
+    }
+    m.remove();
+    toast('Entregue. ' + x.nome + ' vai receber o aviso.');
+  };
+}
+// Lado do jogador. O conteúdo vem de outra conta: só entram os campos conhecidos, sempre como texto
+const txtDe = (o, L) =>
+  Object.fromEntries(
+    L.filter((k) => o && o[k] != null && typeof o[k] != 'object').map((k) => [
+      k,
+      String(o[k]).slice(0, 8000),
+    ]),
+  );
+let ENT = false;
+const ENX = new Set();
+async function pegaEntregas() {
+  if (ENT || !f || !$('.cols') || $('#hm') || $('dialog')) return;
+  const i = id,
+    d = f;
+  ENT = true;
+  try {
+    const r = await sb.from('entregas').select('id,item').eq('ficha_id', i).order('id', { ascending: true });
+    for (const e of (r.data || []).filter((x) => !ENX.has(x.id))) {
+      const o = e.item || {},
+        n = String((o.hb && o.hb.nome) || (o.it && o.it.item) || 'Item').slice(0, 80);
+      if (f !== d || !$('.cols')) return;
+      const q = await pergunta(`O mestre entregou “${n}” para ${f.nome || 'você'}.`, 'Pegar', 'Recusar');
+      if (q === null) {
+        ENX.add(e.id);
+        continue;
+      }
+      const x = await sb.from('entregas').delete().eq('id', e.id).select('id');
+      if (x.error) {
+        aviso(x.error.message);
+        continue;
+      }
+      if (!q || !(x.data || []).length || f !== d) continue;
+      try {
+        if (o.hb && HBN[o.hb.tipo] && o.hb.tipo != 'ameaca')
+          hbAdd({
+            tipo: o.hb.tipo,
+            nome: n,
+            data: {
+              ...txtDe(o.hb.data, [
+                'circulo',
+                'elem',
+                'exec',
+                'alcance',
+                'area',
+                'alvo',
+                'dur',
+                'resist',
+                'dano',
+                'dano2',
+                'ef',
+                'efeito',
+                'normal',
+                'discente',
+                'verdadeiro',
+                'texto',
+                'cat',
+                'esp',
+                'crit',
+                'mult',
+                'tipo',
+                'defesa',
+              ]),
+            },
+          });
+        else {
+          f.inv.push(txtDe(o.it, TABS.inv[1]));
+          if (o.atq) f.atq.push(txtDe(o.atq, TABS.atq[1]));
+        }
+      } catch (z) {
+        aviso('Não foi possível guardar o item.');
+        continue;
+      }
+      if ($('#pn')) panel();
+      upd();
+      sv();
+      toast(`“${n}” guardado na ficha.`);
+    }
+  } finally {
+    ENT = false;
+  }
+}
+
+/* ---------- Tempo real: o banco avisa quando a mesa muda, e a tela busca de novo ---------- */
+// O aviso não leva dado nenhum. Enquanto nenhum aviso chegar, consulta a cada 5 s; depois, só confere a cada 30 s
+const CN = {};
+let PEND = true,
+  ULT = 0,
+  ticT;
+const quais = () =>
+  $('.cols') && f
+    ? MES
+    : $('#msa') && MSA
+      ? [MSA.c]
+      : K.c && K.c.id && $('[data-vit],.cmr,.tbar')
+        ? [K.c.id]
+        : [];
+async function ouve() {
+  const q = U ? quais() : [];
+  Object.keys(CN)
+    .filter((c) => !q.includes(c))
+    .forEach((c) => {
+      if (CN[c].ch) sb.removeChannel(CN[c].ch);
+      delete CN[c];
+    });
+  for (const c of q) {
+    if (CN[c]) continue;
+    const o = (CN[c] = {}),
+      s = (await sb.auth.getSession()).data.session;
+    if (CN[c] !== o) continue;
+    if (!s) {
+      delete CN[c];
+      continue;
+    }
+    sb.realtime.setAuth(s.access_token);
+    o.ch = sb
+      .channel('mesa:' + c, { config: { private: true } })
+      .on('broadcast', { event: 'mudou' }, () => {
+        o.vivo = true;
+        PEND = true;
+        clearTimeout(ticT);
+        ticT = setTimeout(tic, 150);
+      })
+      .subscribe((st) => {
+        o.ok = st == 'SUBSCRIBED';
+      });
+  }
+}
+async function tic() {
+  ouve().catch((x) => console.warn('tempo real:', x.message));
+  if (document.hidden || !U || $('#hm')) return;
+  const q = quais();
+  if (!PEND && q.length && q.every((c) => CN[c] && CN[c].ok && CN[c].vivo) && Date.now() - ULT < 30000)
+    return;
+  PEND = false;
+  ULT = Date.now();
+  await aoVivo();
+}
+setInterval(tic, 5000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) tic();
+});
+
+/* ---------- Menu e abas pelo teclado ---------- */
+document.addEventListener('keydown', (e) => {
+  if (
+    (e.key != 'Enter' && e.key != ' ') ||
+    !e.target.matches ||
+    !e.target.matches('nav a[data-a],.tabs a[data-tab]')
+  )
+    return;
+  e.preventDefault();
+  const v = e.target,
+    a = v.dataset.a;
+  v.click();
+  if (!a) return;
+  let n = 0;
+  const t = setInterval(() => {
+    const x = $('nav a.on');
+    if (x && x !== v && x.dataset.a == a && document.activeElement === document.body) x.focus();
+    if (++n > 25 || (x && document.activeElement === x)) clearInterval(t);
+  }, 60);
+});
+
+/* ---------- Imagens das ameaças: só pede se a pasta img/ameacas existir ---------- */
+async function probaImg() {
+  if (IMGA !== null) return;
+  IMGA = false;
+  const L = ((window.CRIS_DADOS || {}).ameacas || []).slice(0, 3);
+  for (const x of L) {
+    if (
+      await new Promise((ok) => {
+        const i = new Image();
+        i.onload = () => ok(true);
+        i.onerror = () => ok(false);
+        i.src = `img/ameacas/${x.slug}-profile.webp`;
+      })
+    ) {
+      IMGA = true;
+      if ($('#amr') && !$('#hm')) ame(AMQ.sel);
+      return;
+    }
+  }
 }
     </script>
   </body>
