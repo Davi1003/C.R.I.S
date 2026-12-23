@@ -77,7 +77,6 @@ td input,td select{padding:3px 5px;text-align:center}td button{background:none;c
 .foto{flex:none;width:96px;height:96px;padding:0;overflow:hidden;border-radius:10px;font-size:12px}.foto img,.card .fav{width:100%;height:100%;object-fit:cover;display:block}.card .fav{position:absolute;right:0;top:0;width:88px;-webkit-mask:linear-gradient(90deg,#0000,#000 45%);mask:linear-gradient(90deg,#0000,#000 45%)}.card.cf>h3,.card.cf>small{padding-right:72px}.hbfo{max-width:160px;max-height:160px;border-radius:8px;display:block}.fx-foto{max-width:100%;max-height:420px;border-radius:10px;display:block;margin:0 auto 12px}.tc .ct{padding:11px 14px;flex:1}.tc .nm{font:700 21px var(--hf);letter-spacing:.03em}.tc .vd{color:var(--ow);font-size:13px}
 .cmr{display:grid;grid-template-columns:70px 1.4fr 1.6fr 1fr 1fr 1.2fr auto;gap:8px;align-items:center;padding:9px;border:1px solid var(--g);border-radius:var(--r);margin-bottom:6px;background:var(--dg)}
 .cmr.cur{border-color:var(--p);box-shadow:0 0 0 2px var(--p),0 0 24px #a347ff40}.cmr input{width:100%}.cmr .hp{display:flex;gap:3px;align-items:center}.cmr .hp input{width:46px;text-align:center}
-@media(max-width:900px){.cmr{grid-template-columns:1fr 1fr}}
 .log{max-height:150px;overflow:auto;background:var(--bg);border:1px solid var(--g);border-radius:var(--r);padding:8px;margin-top:8px;font-size:13px}.log div{padding:3px 0;border-bottom:1px solid var(--g)}
 .note{color:var(--ow);font-size:11px;margin-top:8px}
 .mbg{position:fixed;inset:0;background:#05030acc;backdrop-filter:blur(3px);z-index:9;display:flex;justify-content:center;padding:24px;overflow:auto}
@@ -225,8 +224,6 @@ label,th,.note,.cnx-tbl small.g,.vit [data-fm],.fch-box small,.cnx-car dt{font-s
 ::selection{background:#a347ff99}
 .cols{grid-template-columns:minmax(260px,300px) minmax(0,1fr) minmax(0,1.2fr)}
 @media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.cmr>:first-child,.cmr>:last-child{grid-column:1/-1}}
-@media(max-width:480px){.cmr{grid-template-columns:1fr}}
 @media(max-width:1000px){
  :root{--hh:96px}
  header{overflow:visible;flex-wrap:wrap;height:auto;min-height:56px;padding:6px 14px;gap:6px 12px}
@@ -556,15 +553,7 @@ details.ci[data-el="Medo"]{border-left-color:#ddd!important}
 .nct{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.nct th,.nct td{padding:4px 8px;text-align:left;border-bottom:1px solid #ffffff14}
 .nct small.up{color:#58d68d}.nct small.dn{color:#ff7b7b}.nct tr.cur td{background:#a347ff22;font-weight:700}
 .nctw{max-height:40vh;overflow:auto}
-.cb-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:12px 0;padding:10px 14px;border:1px solid #a347ff44;border-radius:10px}
-.cb-top .pr{margin-left:auto}
-.cb-add{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.cb-add input,.cb-add select{min-width:0}
-.cb-l{display:flex;flex-direction:column;gap:8px}
-.cb-r{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #ffffff1a;border-radius:10px;flex-wrap:wrap}
-.cb-r.on{border-color:var(--pl,#a347ff);box-shadow:0 0 0 1px var(--pl,#a347ff) inset;background:#a347ff14}
-.cb-r.out{opacity:.5}
-.cb-i{width:62px;text-align:center;font-weight:700}.cb-n{flex:1;min-width:120px;display:flex;flex-direction:column}.cb-n small{opacity:.7}
-.cb-pv{display:flex;align-items:center;gap:4px}.cb-pv b{min-width:70px;text-align:center}.cb-pv button{padding:2px 8px}
+
 .bhit{display:grid;grid-template-columns:150px 1fr;gap:2px 12px;padding:8px 12px;margin-top:6px;border:1px solid #ffffff14;border-radius:8px;cursor:pointer}
 .bhit:hover{border-color:var(--pl,#a347ff);background:#a347ff12}.bhit small{grid-row:1/3;opacity:.7;align-self:center}.bhit span{opacity:.75;font-size:12px}
 @media(max-width:700px){.bhit{grid-template-columns:1fr}.bhit small{grid-row:auto}}
@@ -635,9 +624,9 @@ button{background:var(--dg);border-color:var(--g2);color:var(--tx);box-shadow:no
 button:hover{background:#2a2438;border-color:var(--p)}
 :root[data-tema="claro"] button:not(.pr):not(.on):hover{background:#e6def4;color:var(--tx)}
 button.pr,:root[data-tema="claro"] button.pr{border-color:transparent;color:#fff}
-button[style*="8b1a1a"],.item .x,.cb-r .x{background:transparent!important;border-color:#8b1a1a;color:#ff8a98}
-button[style*="8b1a1a"]:hover,.item .x:hover,.cb-r .x:hover{background:#8b1a1a!important;color:#fff!important}
-:root[data-tema="claro"] button[style*="8b1a1a"],:root[data-tema="claro"] .item .x,:root[data-tema="claro"] .cb-r .x{color:#a01c2c}
+button[style*="8b1a1a"],.item .x{background:transparent!important;border-color:#8b1a1a;color:#ff8a98}
+button[style*="8b1a1a"]:hover,.item .x:hover{background:#8b1a1a!important;color:#fff!important}
+:root[data-tema="claro"] button[style*="8b1a1a"],:root[data-tema="claro"] .item .x{color:#a01c2c}
 nav a svg{display:none}nav a i{font-style:normal;white-space:pre}
 nav a.on{color:var(--tx)}nav a.on::after{transform:scaleX(1)}
 nav a.sep{margin-left:14px}nav a.sep::before{content:'';position:absolute;left:-7px;top:18px;bottom:18px;width:1px;background:var(--g2)}
@@ -652,12 +641,21 @@ nav a.sep{margin-left:14px}nav a.sep::before{content:'';position:absolute;left:-
 .card.cf .fav{z-index:0}.card>.row{position:relative;z-index:1}
 .tc .ct>div:last-child{display:flex;flex-wrap:wrap;gap:6px}
 .tbar{display:flex;align-items:flex-start;gap:12px;margin-top:16px}.tbar .tabs{flex:1}
-.cb-add{display:grid;grid-template-columns:minmax(160px,2fr) 100px 90px auto minmax(140px,1fr) minmax(140px,1fr);align-items:center}.cb-add input{width:100%!important}
 .am-bar select{width:auto}.am-bar input.search-x{max-width:340px}
 .cols .acc>summary{padding:10px 12px}.cols .acc>summary h4{margin:0!important;flex:1;font-size:15px}
 .vit{gap:6px}.def{margin-top:10px;margin-bottom:8px}.dfb{margin-bottom:12px}.dfb button,#rest button{flex:1}
 .mtb{display:none}
-@media(max-width:1100px){.cb-add{grid-template-columns:1fr 1fr auto}.cb-add #cbn,.cb-add select{grid-column:1/-1}}
+.acc>summary{flex-wrap:wrap}.atr{margin-left:0}.atr>span:not([data-f="Dano"]){color:var(--tx);background:#ffffff0d;border-color:var(--g2)}
+.aed{margin-left:auto;font-size:12px;color:var(--ow);text-decoration:underline}.acc[open] .aed{visibility:hidden}.acc>summary [data-atk]{padding:5px 14px}
+.pfl{margin:0 0 8px}.pfl input{flex:1;width:auto;min-width:120px}
+.toast.und{display:flex;gap:14px;align-items:center;bottom:78px}.toast.und button{padding:4px 12px}
+.cmr{grid-template-columns:70px 1.1fr 2.1fr 1.1fr 1.1fr 1fr auto}.cmr.out{opacity:.55}.cmr .hp{flex-wrap:wrap}.cmr .hp button{padding:4px 8px}.cmr .hp small{width:28px}
+.cmt{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.cmt select{width:auto;max-width:100%}
+.kcc{font:700 34px var(--hf);letter-spacing:.18em;color:var(--pl);user-select:all}
+.ptc{margin:22px 0 10px;font-size:20px}
+main .cmr .hp input{width:58px;padding:6px 2px;-moz-appearance:textfield;appearance:textfield}.cmr .hp input::-webkit-inner-spin-button{display:none}
+@media(max-width:900px){main .cmr{grid-template-columns:62px 1fr auto}main .cmr>span{display:none}main .cmr>.hp,main .cmr>[data-kc^="nt:"]{grid-column:1/-1}main .cmr>button{grid-row:1;grid-column:3}}
+@media print{tr[hidden]{display:table-row!important}.aed,.pfl{display:none!important}}
 @media screen and (max-width:1100px){
  .tabs.mtb{display:flex;position:sticky;top:var(--hh);z-index:4;background:var(--bg);padding:8px 0 0;gap:0;flex-wrap:nowrap}
  .mtb button{flex:1;margin:0 3px 6px}
@@ -676,7 +674,7 @@ nav a.sep{margin-left:14px}nav a.sep::before{content:'';position:absolute;left:-
  nav a svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  nav a i{display:none}nav a.sep{margin-left:0}nav a.sep::before{content:none}
  nav a.on{color:var(--pl)}nav a::after{left:20%;right:20%;top:-1px;bottom:auto}
- main{padding-bottom:90px}.toast{left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom))}
+ main{padding-bottom:90px}.toast.und{bottom:calc(130px + env(safe-area-inset-bottom))}.toast{left:12px;right:12px}.toast:not(.und){bottom:calc(68px + env(safe-area-inset-bottom))}
  main>.row:first-child h2{flex:1 1 100%!important}
  .ptb table{min-width:0;width:100%}.ptb td,.ptb th{padding:3px 2px}.ptb th{font-size:10px;letter-spacing:0}.ptb select{width:58px;padding:3px}.ptb td input{width:42px!important}
  .tbar{flex-direction:column;align-items:stretch;gap:0}.tbar>button{margin-bottom:12px}.tbar .tabs button{padding:6px 11px}
@@ -707,10 +705,14 @@ const txt=(k,x='')=>`<input data-k="${k}" value="${esc(g(f,k))}" ${x}>`;
 const bon=n=>(+f.per[n]?.t||0)+(+f.per[n]?.o||0)+(efx().per[n]||0);
 /* Fotos: só aceita imagem embutida ou http(s); lerFoto reduz o arquivo antes de guardar nos dados */
 const fotoImg=(v,x='')=>/^(data:image\/|https?:\/\/)/i.test(v||'')?`<img src="${esc(v)}" alt="" ${x} onerror="this.remove()">`:'';
-function lerFoto(fl,max,ok){if(!fl)return;const u=URL.createObjectURL(fl),im=new Image();
- im.onerror=()=>{URL.revokeObjectURL(u);alert('Não foi possível abrir essa imagem. Use JPG, PNG ou WebP.')};
- im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#16121f';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.75))};im.src=u}
-function fotoAgente(){const d=f,m=modal(`<h3>Foto do agente</h3><input type="file" id="ff" accept="image/*" aria-label="Escolher foto"><p class="mut">A imagem é reduzida e guardada na própria ficha.</p><div class="row"><button id="fx">Remover foto</button><button data-x="1">Fechar</button></div>`),
+function lerFoto(fl,max,ok,fim=()=>{}){if(!fl)return fim();const u=URL.createObjectURL(fl),im=new Image();
+ im.onerror=()=>{URL.revokeObjectURL(u);fim();alert('Não foi possível abrir essa imagem. Use JPG, PNG ou WebP.')};
+ im.onload=async()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#16121f';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const v=await fotoSobe(c.toDataURL('image/jpeg',.75));ok(v);fim()};im.src=u}
+// Envia a foto ao Storage e devolve o link; sem login ou com erro, a foto continua embutida nos dados
+// shortcut: foto trocada fica no Storage (cópias e backups podem usar o mesmo link); limpar órfãs se o espaço apertar
+async function fotoSobe(v){if(!U||!/^data:image\//.test(v||''))return v;
+ try{const n=`${U.id}/${crypto.randomUUID()}.jpg`,b=await(await fetch(v)).blob(),q=sb.storage.from('fotos'),r=await q.upload(n,b,{contentType:'image/jpeg',cacheControl:'31536000'});if(r.error)throw r.error;return q.getPublicUrl(n).data.publicUrl}catch(x){return v}}
+function fotoAgente(){const d=f,m=modal(`<h3>Foto do agente</h3><input type="file" id="ff" accept="image/*" aria-label="Escolher foto"><p class="mut">A imagem é reduzida antes de enviar. Quem tiver o link da foto consegue abri-la.</p><div class="row"><button id="fx">Remover foto</button><button data-x="1">Fechar</button></div>`),
  fim=v=>{m.remove();if(f!==d)return;f.foto=v;$('#fag').innerHTML=fotoImg(v)||'+ Foto';sv()};
  $('#fx').onclick=()=>fim('');$('#ff').onchange=e=>lerFoto(e.target.files[0],480,fim)}
 /* spinner de navegação: aparece ao clicar em links de página e some quando a página é desenhada */
@@ -741,7 +743,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
 const EMI={ag:'<circle cx="32" cy="22" r="10"/><path d="M12 54c2-14 10-20 20-20s18 6 20 20"/><path d="M28 22h8" opacity=".5"/>',ca:'<path d="M10 14h28a6 6 0 0 1 6 6v30H16a6 6 0 0 1-6-6z"/><path d="M44 24h10v26H44M18 24h18M18 32h18M18 40h12" opacity=".7"/>',cb:'<path d="M12 52L52 12M52 52L12 12"/><circle cx="32" cy="32" r="8" opacity=".6"/>',hb:'<path d="M20 8h24v10l8 30a6 6 0 0 1-6 8H18a6 6 0 0 1-6-8l8-30z"/><path d="M20 18h24M16 40h32" opacity=".6"/>',pt:'<circle cx="32" cy="32" r="20"/><path d="M32 12l12 40-20-26h16L20 52z" opacity=".6"/>'};
 const empty=(k,t,s)=>`<div class="emp-st"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMI[k]||EMI.ag}</svg><b>${t}</b>${s?`<span>${s}</span>`:''}</div>`;
 function auth(){draw(`<div class="auth-wrap"><svg class="auth-sym" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="78" stroke-dasharray="2 5"/><path d="M100 14L168 158 22 70H178L32 158z"/><circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="4" fill="currentColor"/><path d="M100 8v26M100 166v26M8 100h26M166 100h26"/></svg><div class="box auth-box"><div class="auth-logo">C.R.I.S.</div><div class="auth-sub">Ordem Paranormal · Ficha de Agente</div><h2>Acesso ao C.R.I.S.</h2><input id="em" type="email" placeholder="E-mail"><input id="pw" type="password" placeholder="Senha"><button class="pr" data-a="in">Entrar</button><button data-a="up">Criar conta</button></div></div>`)}
-async function list(){await flush();if(U){skel();const r=await sb.from('fichas').select('id,nome,data,updated_at').order('updated_at',{ascending:false});F=r.data||[]}
+async function list(){await flush();if(U){skel();const r=await sb.from('fichas').select('id,nome,data,updated_at').order('updated_at',{ascending:false});F=(r.data||[]).filter(x=>!DEL.has(x.id))}
  draw(`<div class="row"><h2 style="flex:1;margin:0">Agentes</h2><button class="pr" data-a="new">+ Novo agente</button><button data-bkp>Backup de todos</button><label style="cursor:pointer;display:inline"><span class="row"><button as="x" onclick="this.nextElementSibling.click()">Importar JSON</button><input type="file" id="imp" accept=".json" hidden></span></label></div><div class="cards">${F.map(r=>`<div class="card${r.data.foto?' cf':''}" data-c="${esc(r.data.classe||'')}" data-open="${r.id}">${fotoImg(r.data.foto,'class="fav"')}<h3>${esc(r.nome||'Sem nome')}</h3><small>${esc(r.data.classe||'—')} · NEX ${esc(r.data.nex||'')}${r.data.jogador?' · '+esc(r.data.jogador):''}</small><div class="cv">${[['pv','PV'],['san','SAN'],['pe','PE']].map(([k,l])=>{const v=r.data[k];return Array.isArray(v)?`<span>${l} <b>${+v[0]||0}/${+v[1]||0}</b></span>`:''}).join('')}</div><div class="row" style="margin-top:8px"><button data-del="${r.id}" data-hold style="background:#8b1a1a">Excluir</button></div></div>`).join('')||empty('ag','Nenhum agente ainda','Crie sua primeira ficha em + Novo agente.')}</div>`)}
 // Garante tipos certos numa ficha vinda do banco ou de arquivo importado (evita travar com dado incompleto)
 function fixF(d){const b=blank(),o=d&&typeof d=='object'&&!Array.isArray(d)?d:{};d=Object.assign(b,o);
@@ -752,11 +754,20 @@ function fixF(d){const b=blank(),o=d&&typeof d=='object'&&!Array.isArray(d)?d:{}
  d.ex={pv:0,san:0,pe:0,tr:0,...(d.ex&&typeof d.ex=='object'?d.ex:{})};
  if(!NEX.includes(d.nex))d.nex='5%';
  return d}
-function open_(r){MT=0;id=r.id;f=fixF(r.data);tab='atq';OPEN.clear();sheet();const j0=JSON.stringify(f);auto();if(JSON.stringify(f)!==j0)sv()}
+let SB={},SN=0,LIG=false;
+function open_(r){MT=0;PF.q='';id=r.id;f=fixF(r.data);const ff=f;SB={pv:f.pv[0],san:f.san[0],pe:f.pe[0]};LIG=true;
+ sb.from('membros').select('ficha_id').eq('ficha_id',id).then(x=>{if(f===ff)LIG=!!(x.data||[]).length});
+ if(/^data:/.test(f.foto||'')){const v0=f.foto;fotoSobe(v0).then(v=>{if(f===ff&&f.foto===v0&&v!==v0){f.foto=v;sv()}})}
+ tab='atq';OPEN.clear();sheet();const j0=JSON.stringify(f);auto();if(JSON.stringify(f)!==j0)sv()}
 const CLS={Combatente:[20,4,2,2,12,3],Especialista:[16,3,3,3,16,4],Ocultista:[12,2,4,4,20,5]};
 const clsel=()=>`<select data-k="classe">${['','Combatente','Especialista','Ocultista',...(f.classe&&!CLS[f.classe]?[f.classe]:[])].map(o=>`<option value="${esc(o)}" ${o==f.classe?'selected':''}>${o||'Sem classe (mundano)'}</option>`).join('')}</select>`;
 // A classe define os máximos de Vida, Sanidade e Esforço e o PE/turno (a partir de NEX, VIG e PRE)
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tr]');if(!b)return;const m=b.dataset.ex.replace(/\s/g,'').match(/^(\d*)d(\d+)([+-]\d+)?/i);if(!m)return;const n=+m[1]||1,f=+m[2],k=+(m[3]||0),r=Array.from({length:n},()=>1+Math.floor(Math.random()*f)),t=b.dataset.tr=='t',v=t?Math.max(...r):r.reduce((a,c)=>a+c,0),tot=v+k;document.querySelectorAll('.fx-rt').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast fx-rt';d.setAttribute('role','status');d.innerHTML=`<b>${esc(b.dataset.an)}</b> · ${t?'Teste':'Dano'} ${esc(b.dataset.ex)}<br>[${r.join(', ')}]${t&&n>1?' → maior '+v:''}${k?(k<0?' − ':' + ')+Math.abs(k):''} = <b class="fx-rtot">${tot}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),6000)});
+// Apagar com desfazer: some da tela na hora e só é apagado do banco após 7 s (fechar a página antes disso mantém o item)
+const DEL=new Set(),DP={};
+function toastU(m,fn){$$('.toast.und').forEach(x=>x.remove());const d=document.createElement('div'),b=document.createElement('button');d.className='toast und';d.setAttribute('role','status');d.append(m);b.textContent='Desfazer';b.onclick=()=>{d.remove();fn()};d.append(b);document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
+function apagar(tb,i,nome,volta){DEL.add(i);volta();const go=async()=>{if(!DP[i])return;clearTimeout(DP[i].t);delete DP[i];const r=await sb.from(tb).delete().eq('id',i);if(r.error){DEL.delete(i);toast('Não foi possível apagar: '+r.error.message)}};
+ DP[i]={go,t:setTimeout(go,7000)};toastU(`“${nome}” apagado`,()=>{if(!DP[i])return;clearTimeout(DP[i].t);delete DP[i];DEL.delete(i);volta()})}
 function toast(m){const d=document.createElement('div');d.textContent=m;d.className='toast';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
 // Subir de NEX: o máximo cresce pela tabela da classe e o valor atual ganha o mesmo tanto
 function autoH(){const a=+f.pv[1]||0,b=+f.pe[1]||0;auto(false);const d=(+f.pv[1]||0)-a,e=(+f.pe[1]||0)-b,m=[];if(a&&d)m.push(`${d>0?'+':''}${d} PV máx.`);if(b&&e)m.push(`${e>0?'+':''}${e} PE máx.`);if(m.length)toast('Poderes: '+m.join(', '))}
@@ -783,9 +794,13 @@ function sheet(){
  <div class="def"><b data-d="def"></b><div><b style="font-size:14px">DEFESA</b><div class="note" style="margin:0">= 10 + AGI + Equip. + Outros.</div></div><label>Equip.${num('eq')}</label><label>Outros${num('ou')}</label></div><div class="row dfb"><button data-roll="Bloqueio (Fortitude):VIG" data-n="Fortitude">BLOQUEIO</button><button data-roll="Esquiva (Reflexos):AGI" data-n="Reflexos">ESQUIVA</button></div>
  <details class="acc" ${(f.cond||[]).length?'open':''} ontoggle="condRender()"><summary><h4 style="margin:14px 0 8px">CONDIÇÕES<span id="cdc"></span></h4></summary><div style="padding:8px 12px" id="cdb"></div></details>
  <details class="acc" ${f.prot?'open':''}><summary><h4 style="margin:14px 0 8px">PROTEÇÃO</h4></summary><div style="padding:8px 12px"><textarea data-k="prot"></textarea></div></details><details class="acc" ${f.res?'open':''}><summary><h4 style="margin:14px 0 8px">RESISTÊNCIAS</h4></summary><div style="padding:8px 12px"><textarea data-k="res"></textarea></div></details><details class="acc" ${f.prof?'open':''}><summary><h4 style="margin:14px 0 8px">PROFICIÊNCIAS</h4></summary><div style="padding:8px 12px"><textarea data-k="prof"></textarea></div></details><details class="acc" ${f.afin||Object.values(f.ex||{}).some(v=>+v)?'open':''}><summary><h4>BÔNUS E NEX</h4></summary><div style="padding:0 12px 12px"><div style="margin-top:8px"><span style="font-size:11px">Bônus no máximo (poderes, itens):</span><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><label>PV${num('ex.pv')}</label><label>SAN${num('ex.san')}</label><label>PE${num('ex.pe')}</label><label title="Vezes que escolheu o poder Transcender: não ganha Sanidade nesses aumentos de NEX">TRANSC.${num('ex.tr')}</label></div><label style="margin-top:6px" title="Elemento de afinidade: ativa os efeitos de afinidade dos poderes">AFINIDADE<select data-k="afin">${AFINS.map(a=>`<option value="${a}" ${a==(f.afin||'')?'selected':''}>${a||'Nenhuma'}</option>`).join('')}</select></label><button type="button" data-nexcmp style="margin-top:6px">Comparar NEX</button><div id="efx" class="efx"></div></div></div></details></section>
- <section><h4 style="margin-top:0">PERÍCIAS</h4><div class="note">+ Penalidade de carga. * Somente treinada.</div><div class="ptb"><table><tr><th style="text-align:left">PERÍCIA</th><th>DADOS</th><th>BÔNUS</th><th>TREINO</th><th>OUTROS</th></tr>${per}</table></div></section>
+ <section><h4 style="margin-top:0">PERÍCIAS</h4><div class="note">+ Penalidade de carga. * Somente treinada.</div><div class="row pfl"><input id="pfq" type="text" placeholder="Buscar perícia" aria-label="Buscar perícia" value="${esc(PF.q)}"><button type="button" id="pft" class="chip${PF.t?' on':''}" aria-pressed="${PF.t}">Só treinadas</button></div><p id="pfv" class="mut" hidden>Nenhuma perícia com esse filtro.</p><div class="ptb"><table><tr><th style="text-align:left">PERÍCIA</th><th>DADOS</th><th>BÔNUS</th><th>TREINO</th><th>OUTROS</th></tr>${per}</table></div></section>
  <section><div class="row"><input id="fr" placeholder="Rolar dados (ex.: 2d6+3)" style="flex:1"><button class="pr" data-a="fr">Rolar</button></div><div class="log" id="log"></div><div class="tabs ftabs" style="margin-top:12px">${tabs}</div><div id="pn"></div></section></div>`);
- $$('textarea[data-k]').forEach(t=>t.value=g(f,t.dataset.k)||'');panel();condRender();bolRender();upd();logr()}
+ $$('textarea[data-k]').forEach(t=>t.value=g(f,t.dataset.k)||'');panel();condRender();bolRender();upd();logr();pfil()}
+const PF={q:'',t:false};
+function pfil(){let n=0;$$('.ptb tr[data-d]').forEach(tr=>{const p=tr.dataset.d.slice(4),ok=nrm(p).includes(nrm(PF.q))&&(!PF.t||+f.per[p]?.t>0);tr.hidden=!ok;n+=ok});$('#pfv').hidden=n>0}
+document.addEventListener('input',e=>{if(e.target.id=='pfq'){PF.q=e.target.value;pfil()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pft');if(!b)return;PF.t=!PF.t;b.classList.toggle('on',PF.t);b.setAttribute('aria-pressed',PF.t);pfil()});
 
 /* Morrendo (vida) e enlouquecendo (sanidade): 3 bolinhas marcadas a cada rodada; 3 marcas = morre ou enlouquece */
 const BOL={pv:['Morrendo','Morreu'],san:['Enlouquecendo','Enlouqueceu']};
@@ -895,7 +910,7 @@ const HBF={ameaca:[['nome','Nome'],['apelido','Apelido / título'],['vd','VD','n
  item:[['nome','Nome'],['cat','Categoria'],['esp','Espaços','n'],['dano','Dano'],['crit','Crítico'],['tipo','Tipo de dano'],['alcance','Alcance'],['defesa','Defesa'],['texto','Descrição','a']]};
 const HBN={ameaca:'AMEAÇAS',habilidade:'HABILIDADES',ritual:'RITUAIS',item:'ITENS'},HT={hab:'habilidade',rit:'ritual',inv:'item'};
 let HB=null,HBE='';
-async function loadHB(){const r=await sb.from('homebrew').select('id,tipo,nome,data').order('updated_at',{ascending:false});HBE=r.error?r.error.message:'';HB=r.error?[]:(r.data||[]);return HB}
+async function loadHB(){const r=await sb.from('homebrew').select('id,tipo,nome,data').order('updated_at',{ascending:false});HBE=r.error?r.error.message:'';HB=r.error?[]:(r.data||[]).filter(x=>!DEL.has(x.id));return HB}
 const hcard=x=>{const d=x.data||{},b=`<button data-a="${x.tipo=='ameaca'?'hbfic':'hbedit'}:${x.id}">${x.tipo=='ameaca'?'Ficha':'Editar'}</button> <button data-hdup="${x.id}">Duplicar</button> <button data-hexp="${x.id}">Compartilhar</button>`;
  const im=h=>h.replace('</div>',()=>fotoImg(d.img)+'</div>');if(x.tipo=='ameaca')return im(tcard(x.nome,d.vd??'-',[d.tipo,d.tamanho].filter(Boolean).join(' - ')+(d.apelido?' · '+d.apelido:''),d.elem,b));
  return im(tcard(x.nome,'',x.tipo=='ritual'?[d.circulo?d.circulo+'º círculo':'',d.elem].filter(Boolean).join(' · '):d.cat||'',d.elem,b).replace('<div class="vd">VD: </div>',''))};
@@ -911,65 +926,95 @@ function hbAdd(x){const d=x.data||{};if(x.tipo=='habilidade')f.hab.push({nome:x.
 // ---------- Campanhas: lista, página da campanha, combates e escudo do mestre ----------
 let K={list:null,c:null,fd:{},cm:null,tab:'agentes',err:''},kT,fT={};
 const kdate=x=>x?new Date(x).toLocaleDateString('pt-BR'):'',uid=()=>Math.random().toString(36).slice(2,9),bF=(d,n)=>(+d.per?.[n]?.t||0)+(+d.per?.[n]?.o||0),r20=()=>1+Math.floor(Math.random()*20);
-async function kload(){const r=await sb.from('campanhas').select('id,nome,data,created_at').order('created_at',{ascending:false});K.err=r.error?r.error.message:'';K.list=r.error?[]:(r.data||[])}
-async function kfich(){const r=await sb.from('fichas').select('id,nome,data').order('updated_at',{ascending:false});K.fl=r.data||[];K.fd={};K.fl.forEach(x=>K.fd[x.id]=x)}
+async function kload(){const r=await sb.from('campanhas').select('id,nome,data,convite,created_at').order('created_at',{ascending:false});K.err=r.error?r.error.message:'';K.list=r.error?[]:(r.data||[]).filter(x=>!DEL.has(x.id))}
+// K.fl: fichas da conta. K.mb: fichas que jogadores trouxeram pelo convite (K.fd[id].m), passadas pelo fixF por virem de outra conta
+async function kfich(){await flush();const r=await sb.from('fichas').select('id,nome,data').order('updated_at',{ascending:false});K.fl=(r.data||[]).filter(x=>!DEL.has(x.id));K.fd={};K.mb=[];K.fl.forEach(x=>K.fd[x.id]=x);
+ if(K.c&&K.c.id){const m=await sb.rpc('fichas_da_campanha',{p_campanha:K.c.id});(m.data||[]).forEach(x=>{K.mb.push(x.id);if(!K.fd[x.id])K.fd[x.id]={...x,data:fixF(x.data),m:true}})}}
+const kag=()=>[...new Set([...K.c.data.agentes,...(K.mb||[])])].map(i=>K.fd[i]).filter(Boolean),kdef=d=>Object.assign({desc:'',capa:'',agentes:[],combates:[],notas:''},d);
 let kP=null;
-function ksave(){clearTimeout(kT);const c=K.c;kP=()=>sb.from('campanhas').update({nome:c.nome,data:c.data}).eq('id',c.id);kT=setTimeout(kfl,600)}
-async function kfl(){clearTimeout(kT);if(kP){const f=kP;kP=null;await f()}}
-function fsave(id){clearTimeout(fT[id]);fT[id]=setTimeout(()=>sb.from('fichas').update({data:K.fd[id].data,updated_at:new Date().toISOString()}).eq('id',id),600)}
-async function klist(){await kfl();skel();await kload();draw(`<div class="row" style="margin-bottom:10px"><h2 style="flex:1;margin:0">Campanhas <small class="mut">${K.list.length}/6</small></h2><button class="pr n" data-a="k:new">Nova Campanha</button></div>${K.err?`<p class="err">${esc(K.err)} (rode o schema.sql novo no Supabase)</p>`:''}${K.list.length?'':empty('ca','Nenhuma campanha ainda','Crie a primeira em Nova Campanha.')}<div class="thr">${K.list.map(c=>`<div class="tc" style="--ec:var(--p)"><div class="im">${(c.data.agentes||[]).length}${fotoImg(c.data.capa)}</div><div class="ct"><div class="nm">${esc(c.nome)}</div><small>Iniciada em: ${kdate(c.created_at)} | DM</small><div style="margin-top:6px"><button data-a="k:open:${c.id}">Acessar</button></div></div></div>`).join('')}</div>`)}
+function ksave(){const c=K.c;if(!c.id){try{localStorage.cris_avulso=JSON.stringify(c.data.combates[0])}catch(x){}return}clearTimeout(kT);kP=()=>sb.from('campanhas').update({nome:c.nome,data:c.data}).eq('id',c.id);kT=setTimeout(kfl,600)}
+async function kfl(){await kadjGo();clearTimeout(kT);if(kP){const f=kP;kP=null;await f()}}
+// PV, SAN e PE das fichas mudam por soma no banco: mestre e jogador podem mexer ao mesmo tempo
+const AD={};let aT,aN=0,aP=Promise.resolve();
+function kadj(id,k,d){if(!d)return;const q=id+'|'+k;AD[q]=(AD[q]||0)+d;clearTimeout(aT);aT=setTimeout(kadjGo,500)}
+function kadjGo(){clearTimeout(aT);return aP=aP.then(async()=>{for(const q of Object.keys(AD)){const d=AD[q],[i,k]=q.split('|');delete AD[q];if(!d)continue;aN++;const r=await sb.rpc('ajustar_ficha',{p_ficha:i,p_campo:k,p_delta:d});aN--;const a=K.fd[i]&&K.fd[i].data[k];
+ if(r.error){if(a)a[0]-=d;toast('PV, SAN ou PE não foi salvo: '+r.error.message)}else if(a&&!AD[q])a[0]=+r.data[0]||0}})}
+async function klist(){await kfl();skel();K.cm=null;await kload();const pt=U?(await sb.rpc('minhas_participacoes')).data||[]:[];draw(`<div class="row" style="margin-bottom:10px"><h2 style="flex:1;margin:0">Campanhas <small class="mut">${K.list.length}/6</small></h2><button data-a="k:entrar">Entrar com convite</button><button class="pr n" data-a="k:new">Nova Campanha</button></div>${K.err?`<p class="err">${esc(K.err)} (rode o schema.sql novo no Supabase)</p>`:''}${K.list.length?'':empty('ca','Nenhuma campanha ainda','Crie a primeira em Nova Campanha.')}<div class="thr">${K.list.map(c=>`<div class="tc" style="--ec:var(--p)"><div class="im">${(c.data.agentes||[]).length}${fotoImg(c.data.capa)}</div><div class="ct"><div class="nm">${esc(c.nome)}</div><small>Iniciada em: ${kdate(c.created_at)} | DM</small><div style="margin-top:6px"><button data-a="k:open:${c.id}">Acessar</button></div></div></div>`).join('')}</div>${pt.length?`<h3 class="ptc">Campanhas em que jogo</h3><div class="thr">${pt.map(c=>`<div class="tc" style="--ec:var(--s)"><div class="im">${esc((c.nome||'?')[0])}${fotoImg(c.capa)}</div><div class="ct"><div class="nm">${esc(c.nome)}</div><small>Jogando com ${esc(c.ficha)}</small><div><button data-a="k:pt:open:${c.ficha_id}">Abrir ficha</button> <button data-a="k:pt:sair:${c.campanha_id}:${c.ficha_id}" data-hold>Sair</button></div></div></div>`).join('')}</div>`:''}`)}
 function knew(){if((K.list||[]).length>=6)return alert('Limite de 6 campanhas atingido.');const m=modal(`<h3>Nova Campanha</h3><label>Nome<input id="kn" style="width:100%"></label><label>Descrição<textarea id="kd" style="min-height:90px"></textarea></label><label>Foto de capa (opcional)<input type="file" id="kf" accept="image/*"></label><div class="row" style="margin-top:12px"><button class="pr" id="ks">Criar</button><button data-x="1">Cancelar</button></div>`);
- let capa='';$('#kf').onchange=e=>{capa='';lerFoto(e.target.files[0],900,v=>capa=v)};
+ let capa='';$('#kf').onchange=e=>{capa='';$('#ks').disabled=true;lerFoto(e.target.files[0],900,v=>capa=v,()=>{const b=$('#ks');if(b)b.disabled=false})};
  $('#ks').onclick=async()=>{const nome=$('#kn').value.trim();if(!nome)return alert('Informe o nome.');const r=await sb.from('campanhas').insert({nome,data:{desc:$('#kd').value,capa,agentes:[],combates:[],notas:''}}).select().single();if(r.error)return alert(r.error.message+' (rode o schema.sql novo no Supabase)');m.remove();await kload();kview(r.data.id)}}
-async function kview(id,tab){await kfl();if(!K.list)await kload();K.c=K.list.find(x=>x.id==id);if(!K.c)return klist();K.tab=tab||K.tab||'agentes';K.cm=null;await kfich();const d=K.c.data=Object.assign({desc:'',capa:'',agentes:[],combates:[],notas:''},K.c.data),ag=d.agentes.map(i=>K.fd[i]).filter(Boolean),st=a=>a?`${a[0]}/${a[1]}`:'-';
- const body=K.tab=='agentes'?(ag.length?`<div class="thr">${ag.map(x=>`<div class="tc" style="--ec:var(--p)"><div class="im">${esc((x.nome||'?')[0])}${fotoImg(x.data.foto)}</div><div class="ct"><div class="nm">${esc(x.nome)}</div><small>${esc(x.data.classe||'sem classe')} · NEX ${esc(x.data.nex||'')}</small><div class="vd">PV ${st(x.data.pv)} · SAN ${st(x.data.san)} · PE ${st(x.data.pe)}</div><div style="margin-top:6px"><button data-a="k:ag:open:${x.id}">Abrir ficha</button> <button data-a="k:ag:rm:${x.id}">Remover</button></div></div></div>`).join('')}</div>`:empty('ag','Nenhum agente na campanha','Use Adicionar Agentes.'))
- :K.tab=='jogadores'?(()=>{const g={};ag.forEach(x=>(g[x.data.jogador||'Sem jogador informado']=g[x.data.jogador||'Sem jogador informado']||[]).push(x.nome));const k=Object.keys(g);return k.length?k.map(j=>`<div class="card" style="cursor:default;margin-bottom:8px"><b>${esc(j)}</b><br><small>${g[j].map(esc).join(', ')}</small></div>`).join('')+'<p class="mut">Os jogadores vêm do campo JOGADOR de cada ficha.</p>':empty('ag','Nenhum jogador ainda','Adicione agentes para ver os jogadores.')})()
+async function kview(id,tab){await kfl();if(!K.list)await kload();K.c=K.list.find(x=>x.id==id);if(!K.c)return klist();K.tab=tab||K.tab||'agentes';K.cm=null;const d=K.c.data=kdef(K.c.data),ag=(await kfich(),kag()),st=a=>Array.isArray(a)?`${+a[0]||0}/${+a[1]||0}`:'-';
+ if(/^data:/.test(d.capa)){const c=K.c;fotoSobe(d.capa).then(v=>{if(K.c===c&&v!==c.data.capa){c.data.capa=v;ksave()}})}
+ const body=K.tab=='agentes'?(ag.length?`<div class="thr">${ag.map(x=>`<div class="tc" style="--ec:var(--p)"><div class="im">${esc((x.nome||'?')[0])}${fotoImg(x.data.foto)}</div><div class="ct"><div class="nm">${esc(x.nome)}</div><small>${esc(x.data.classe||'sem classe')} · NEX ${esc(x.data.nex||'')}</small><div class="vd" data-vit="${x.id}">PV ${st(x.data.pv)} · SAN ${st(x.data.san)} · PE ${st(x.data.pe)}</div><div style="margin-top:6px"><button data-a="k:ag:open:${x.id}">${x.m?'Ver ficha':'Abrir ficha'}</button> <button data-a="k:ag:rm:${x.id}">Remover</button></div></div></div>`).join('')}</div>`:empty('ag','Nenhum agente na campanha','Use Adicionar Agentes.'))
+ :K.tab=='jogadores'?(()=>{const g={};ag.forEach(x=>(g[x.data.jogador||'Sem jogador informado']=g[x.data.jogador||'Sem jogador informado']||[]).push(x.nome+(x.m?' (conta conectada)':'')));const k=Object.keys(g);return k.length?k.map(j=>`<div class="card" style="cursor:default;margin-bottom:8px"><b>${esc(j)}</b><br><small>${g[j].map(esc).join(', ')}</small></div>`).join('')+'<p class="mut">O nome vem do campo JOGADOR de cada ficha. Quem entra pelo convite aparece como conta conectada, com PV, SAN e PE ao vivo.</p>':empty('ag','Nenhum jogador ainda','Adicione agentes para ver os jogadores.')})()
  :(d.combates.length?`<div class="thr">${d.combates.map(c=>`<div class="tc" style="--ec:#b22222"><div class="im">${c.part.length}</div><div class="ct"><div class="nm">${esc(c.nome)}</div><small>Rodada ${c.rodada}</small><div style="margin-top:6px"><button data-a="k:cm:open:${c.id}">Abrir</button> <button data-a="k:cm:del:${c.id}" data-hold>Apagar</button></div></div></div>`).join('')}</div>`:empty('cb','Nenhum combate','Use Criar Combate.'));
- const ac={agentes:['add','+ Adicionar Agentes'],combates:['cmb','+ Criar Combate']}[K.tab];
+ const ac={agentes:['add','+ Adicionar Agentes'],jogadores:['conv','Convidar jogadores'],combates:['cmb','+ Criar Combate']}[K.tab];
  draw(`<div class="row" style="margin-bottom:10px;flex-wrap:wrap"><button data-a="campanhas" class="n">← Campanhas</button><h2 style="flex:1;margin:0">${esc(K.c.nome)}</h2>${[['edit','Editar'],['capa','Foto de Capa'],['esc','Escudo do Mestre']].map(([k,l])=>`<button data-a="k:${k}">${l}</button>`).join('')}</div>${d.capa?`<img src="${esc(d.capa)}" alt="" style="width:100%;max-height:240px;object-fit:cover;border-radius:8px;margin-bottom:10px">`:''}${d.desc?`<p style="white-space:pre-wrap">${esc(d.desc)}</p>`:''}<div class="tbar"><div class="tabs">${[['agentes','Agentes',ag.length],['jogadores','Jogadores',new Set(ag.map(x=>x.data.jogador||'')).size],['combates','Combates',d.combates.length]].map(([k,l,n])=>`<button data-a="k:tab:${k}" class="${k==K.tab?'on':''}">${l} (${n})</button>`).join('')}</div>${ac?`<button class="pr" data-a="k:${ac[0]}">${ac[1]}</button>`:''}</div>${body}`)}
-function kcapa(){const m=modal(`<h3>Foto de Capa</h3><input type="file" id="kf" accept="image/*"><p class="mut">A imagem é reduzida e guardada na própria campanha.</p><div class="row"><button id="kx">Remover foto</button><button data-x="1">Fechar</button></div>`);
+function kcapa(){const m=modal(`<h3>Foto de Capa</h3><input type="file" id="kf" accept="image/*"><p class="mut">A imagem é reduzida antes de enviar. Quem tiver o link da foto consegue abri-la.</p><div class="row"><button id="kx">Remover foto</button><button data-x="1">Fechar</button></div>`);
  $('#kx').onclick=()=>{K.c.data.capa='';ksave();m.remove();kview(K.c.id)};
  $('#kf').onchange=e=>lerFoto(e.target.files[0],900,v=>{K.c.data.capa=v;ksave();m.remove();kview(K.c.id)})}
+function kconv(){const c=K.c,m=modal(`<h3>Convidar jogadores</h3>${c.convite?`<div class="row" style="justify-content:flex-start;margin:0"><b class="kcc">${esc(c.convite)}</b><button class="pr" id="kcp">Copiar</button></div>`:'<p>Esta campanha ainda não tem código de convite.</p>'}<p class="mut">O jogador entra com a própria conta, abre Campanhas, toca em Entrar com convite e escolhe a ficha. Você vê a ficha dele e pode mudar só PV, SAN e PE.</p><div class="row"><button id="kcn" ${c.convite?'':'class="pr"'}>${c.convite?'Trocar código':'Criar código'}</button>${c.convite?'<button id="kcd">Desativar convite</button>':''}<button data-x="1">Fechar</button></div>`),
+ grava=async v=>{const r=await sb.from('campanhas').update({convite:v}).eq('id',c.id);if(r.error)return alert(r.error.message);c.convite=v;kconv()};
+ $('#kcn').onclick=()=>grava(Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join(''));
+ if(c.convite){$('#kcd').onclick=()=>grava(null);$('#kcp').onclick=()=>navigator.clipboard.writeText(c.convite).then(()=>toast('Código copiado'),()=>toast('Copie o código à mão: '+c.convite))}}
+async function kentrar(){K.c=null;await kfich();const m=modal(`<h3>Entrar com convite</h3>${K.fl.length?`<label>Código<input id="kec" maxlength="12" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"></label><label style="margin-top:10px">Sua ficha<select id="kef">${K.fl.map(x=>`<option value="${x.id}">${esc(x.nome||'Sem nome')}</option>`).join('')}</select></label><p class="mut">O mestre vai ver essa ficha inteira e poder mudar PV, SAN e PE. Você pode sair quando quiser.</p>`:'<p>Crie uma ficha antes de entrar numa campanha.</p>'}<div class="row">${K.fl.length?'<button class="pr" id="keb">Entrar</button>':''}<button data-x="1">Cancelar</button></div>`);
+ const b=$('#keb');if(b)b.onclick=async()=>{b.disabled=true;const r=await sb.rpc('entrar_campanha',{p_codigo:$('#kec').value,p_ficha:$('#kef').value});b.disabled=false;if(r.error)return alert(r.error.message);m.remove();toast('Você entrou em '+r.data);klist()}}
+// Ficha de jogador vista pelo mestre: só leitura
+function kver(x){const d=x.data,a=d.attr||{},v=k=>`${d[k][0]}/${d[k][1]}`,l=(t,h)=>h?`<h4>${t}</h4>${h}`:'',nm=(L,k)=>L.map(i=>esc(i&&i[k]||'')).filter(Boolean).join(', ');
+ modal(`<h3>${esc(x.nome)}</h3>${fotoImg(d.foto,'class="hbfo"')}<p>${[d.classe,d.origem,'NEX '+d.nex,d.jogador&&'Jogador: '+d.jogador].filter(Boolean).map(esc).join(' · ')}</p><p><b>PV ${v('pv')} · SAN ${v('san')} · PE ${v('pe')} · Defesa ${kdf(d)}</b></p><p>${A.map(k=>`${k} ${+a[k]||0}`).join(' · ')}</p>${l('Perícias treinadas',P.filter(([n])=>+(d.per[n]||{}).t>0).map(([n])=>`${n} +${bF(d,n)}`).join(', '))}${l('Ataques',d.atq.map(i=>i?`<div>${[i.nome,i.teste,i.dano].filter(Boolean).map(esc).join(' · ')}</div>`:'').join(''))}${l('Habilidades',nm(d.hab,'nome'))}${l('Rituais',nm(d.rit,'nome'))}${l('Inventário',nm(d.inv,'item'))}<div class="row"><button data-x="1">Fechar</button></div>`)}
 function kadd(){const ja=K.c.data.agentes,op=K.fl.filter(x=>!ja.includes(x.id));const m=modal(`<h3>Adicionar Agentes</h3>${op.length?op.map(x=>`<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" data-ck="${x.id}" style="width:auto"> <b>${esc(x.nome)}</b> <small class="mut">${esc(x.data.classe||'')} · NEX ${esc(x.data.nex||'')}${x.data.jogador?' · '+esc(x.data.jogador):''}</small></label>`).join(''):'<p class="mut">Todas as suas fichas já estão na campanha (ou você ainda não tem fichas).</p>'}<div class="row" style="margin-top:12px"><button class="pr" id="ka">Adicionar selecionados</button><button data-x="1">Cancelar</button></div>`);
  $('#ka').onclick=()=>{m.querySelectorAll('[data-ck]:checked').forEach(e=>K.c.data.agentes.push(e.dataset.ck));ksave();m.remove();kview(K.c.id)}}
 function kedit(){const m=modal(`<h3>Editar Campanha</h3><label>Nome<input id="kn" style="width:100%" value="${esc(K.c.nome)}"></label><label>Descrição<textarea id="kd" style="min-height:110px">${esc(K.c.data.desc)}</textarea></label><div class="row" style="margin-top:12px"><button class="pr" id="ks">Salvar</button><button data-x="1">Cancelar</button><button id="kdl" data-hold style="background:#8b1a1a">Apagar campanha</button></div>`);
  $('#ks').onclick=()=>{K.c.nome=$('#kn').value.trim()||K.c.nome;K.c.data.desc=$('#kd').value;ksave();m.remove();kview(K.c.id)};
- $('#kdl').onclick=async()=>{await sb.from('campanhas').delete().eq('id',K.c.id);m.remove();klist()}}
+ $('#kdl').onclick=()=>{m.remove();apagar('campanhas',K.c.id,K.c.nome,klist)}}
 // --- combate ---
 const kord=()=>[...K.cm.part].sort((a,b)=>(+b.ini||0)-(+a.ini||0));
-function kcmv(id){K.cm=K.c.data.combates.find(x=>x.id==id);if(!K.cm)return;if(K.cm.curId){const j=kord().findIndex(p=>p.id==K.cm.curId);if(j>=0)K.cm.turno=j;K.cm.curId=null}const o=kord(),n=o.length;if(K.cm.turno>=n)K.cm.turno=0;
+const kdf=d=>10+(+(d.attr||{}).AGI||0)+(+d.eq||0)+(+d.ou||0),kmark=()=>{K.cm.curId=(kord()[K.cm.turno]||{}).id};
+function kcmv(id){K.cm=K.c.data.combates.find(x=>x.id==id);if(!K.cm)return;try{localStorage.cris_cbx=K.c.id?K.c.id+'|'+id:''}catch(x){}if(K.cm.curId){const j=kord().findIndex(p=>p.id==K.cm.curId);if(j>=0)K.cm.turno=j;K.cm.curId=null}const o=kord(),n=o.length;if(K.cm.turno>=n)K.cm.turno=0;
  const row=(p,i)=>{const ag=p.tipo=='agente'?K.fd[p.ref]?.data:null,V=k=>ag?(ag[k]||[0,0]):(p[k]||[0,0]),c=i==K.cm.turno?' cur':'';
-  const hp=(k,l,mx)=>`<div class="hp"><small>${l}</small><button data-a="k:cm:hp:${p.id}:${k}:-1">−</button><input type="number" data-kc="${k}:${p.id}" value="${V(k)[0]}">/${mx?`<input type="number" data-kc="${k}m:${p.id}" value="${V(k)[1]}">`:V(k)[1]}<button data-a="k:cm:hp:${p.id}:${k}:1">+</button></div>`;
-  return `<div class="cmr${c}"><input type="number" data-kc="ini:${p.id}" value="${p.ini||0}" title="Iniciativa"><div><b>${esc(p.nome)}</b><br><small class="mut">${p.tipo=='agente'?'agente':p.tipo=='ameaca'?'ameaça':'outro'}${i==K.cm.turno?' · TURNO':''}</small></div>${hp('pv','PV',!ag)}${ag?hp('san','SAN'):'<span></span>'}${ag?hp('pe','PE'):'<span></span>'}<input data-kc="nt:${p.id}" placeholder="condições / notas" value="${esc(p.notas||'')}"><button data-a="k:cm:rm:${p.id}">✕</button></div>`};
- draw(`<div class="row" style="margin-bottom:10px;flex-wrap:wrap"><button data-a="k:open:${K.c.id}:combates" class="n">← ${esc(K.c.nome)}</button><h2 style="flex:1;margin:0">${esc(K.cm.nome)} <small class="mut">Rodada ${K.cm.rodada}</small></h2><button data-a="k:cm:add">+ Participante</button><button data-a="k:cm:roll">🎲 Rolar iniciativa</button><button class="pr" data-a="k:cm:next">Próximo turno →</button></div>${n?o.map(row).join(''):'<p class="mut">Sem participantes. Use + Participante para adicionar agentes, ameaças ou outros.</p>'}`)}
+  const hp=(k,l,mx)=>{const b=n=>`<button data-a="k:cm:hp:${p.id}:${k}:${n}" aria-label="${l} ${n}">${n>0?'+':'−'}${Math.abs(n)}</button>`,N=i=>+V(k)[i]||0;return`<div class="hp"><small>${l}</small>${k=='pv'?b(-5):''}${b(-1)}<input type="number" data-kc="${k}:${p.id}" value="${N(0)}" aria-label="${l} atual">/${mx?`<input type="number" data-kc="${k}m:${p.id}" value="${N(1)}" aria-label="${l} máximo">`:N(1)}${b(1)}${k=='pv'?b(5):''}</div>`},df=ag?kdf(ag):p.df;
+  return `<div class="cmr${c}${+V('pv')[1]>0&&+V('pv')[0]<=0?' out':''}"><input type="number" data-kc="ini:${p.id}" value="${p.ini||0}" title="Iniciativa"><div><b>${esc(ag?K.fd[p.ref].nome:p.nome)}</b><br><small class="mut">${p.tipo=='agente'?(ag?'agente':'agente fora da campanha'):p.tipo=='ameaca'?'ameaça':'outro'}${df!=null&&df!==''?' · Defesa '+esc(df):''}${i==K.cm.turno?' · TURNO':''}</small></div>${hp('pv','PV',!ag)}${ag?hp('san','SAN'):'<span></span>'}${ag?hp('pe','PE'):'<span></span>'}<input data-kc="nt:${p.id}" placeholder="condições / notas" value="${esc(p.notas||'')}"><button data-a="k:cm:rm:${p.id}">✕</button></div>`};
+ const op=(v,l,on)=>`<option value="${v}" ${on?'selected':''}>${esc(l)}</option>`;
+ draw(`<div class="row" style="margin-bottom:10px;flex-wrap:wrap"><h2 style="flex:1;margin:0">Combate</h2><button data-a="k:cm:add">+ Participante</button><button data-a="k:cm:roll">🎲 Rolar iniciativa</button><button data-a="k:cm:zero" data-hold style="background:#8b1a1a">Zerar</button></div><div class="cmt"><select id="kcx" aria-label="Escolher combate">${op('','Combate avulso',!K.c.id)}${(K.list||[]).filter(c=>(c.data.combates||[]).length).map(c=>`<optgroup label="${esc(c.nome)}">${c.data.combates.map(x=>op(c.id+'|'+x.id,c.nome+' · '+x.nome,K.c.id==c.id&&x.id==K.cm.id)).join('')}</optgroup>`).join('')}</select>${K.c.id?`<button data-a="k:open:${K.c.id}:combates" class="n">Abrir campanha</button>`:''}<span style="flex:1">Rodada <b>${+K.cm.rodada||1}</b></span><button class="pr" data-a="k:cm:next" ${n?'':'disabled'}>Próximo turno →</button></div>${n?o.map(row).join(''):empty('cb','Combate vazio','Use + Participante para adicionar agentes, ameaças ou outros.')}${U?'<p class="note">PV, SAN e PE dos agentes mudam direto na ficha.</p>':''}`)}
+// Menu Combate: abre o último combate usado (de uma campanha ou o avulso, guardado neste navegador)
+function avulso(){let c;try{c=JSON.parse(localStorage.cris_avulso)}catch(x){}if(c&&Array.isArray(c.part))return c;
+ let o={};try{o=JSON.parse(localStorage.cris_cbt||'{}')||{}}catch(x){} // combate do formato antigo
+ return{id:'av',nome:'Combate avulso',rodada:o.rd||1,turno:o.t||0,part:(o.l||[]).map(e=>({id:uid(),tipo:e.aid?'agente':/^amea/.test(e.tp||'')?'ameaca':'livre',ref:e.aid,nome:e.n||'?',ini:+e.i||0,pv:[+e.pv||0,+e.mx||0],df:e.df,pi:e.ag!=null?[e.ag,e.bi||0]:e.pi,notas:''}))}}
+async function combate(alvo){await kfl();if(U){skel();await kload()}else K.list=[];if(alvo===undefined)try{alvo=localStorage.cris_cbx}catch(x){}
+ const[c,m]=String(alvo||'').split('|'),x=K.list.find(y=>y.id==c&&(y.data.combates||[]).some(z=>z.id==m));
+ if(x){K.c=x;x.data=kdef(x.data);await kfich();return kcmv(m)}
+ const a=avulso();K.c={nome:a.nome,data:kdef({combates:[a]})};if(U)await kfich();else{K.fl=[];K.fd={};K.mb=[]}K.c.data.agentes=K.fl.map(y=>y.id);kcmv(a.id)}
+document.addEventListener('change',e=>{if(e.target.id=='kcx')combate(e.target.value)});
 function kcmadd(){const ja=K.cm.part.filter(p=>p.tipo=='agente').map(p=>p.ref),hb=(HB||[]).filter(x=>x.tipo=='ameaca');
- const m=modal(`<h3>Adicionar ao combate</h3><label>Quem<select id="cs" style="width:100%"><optgroup label="Agentes da campanha">${K.c.data.agentes.filter(i=>K.fd[i]&&!ja.includes(i)).map(i=>`<option value="a:${i}">${esc(K.fd[i].nome)}</option>`).join('')}</optgroup><optgroup label="Ameaças">${CRIS_DADOS.ameacas.map((x,i)=>`<option value="t:${i}">${esc(x.nome)} (${x.elem}, VD ${x.vd})</option>`).join('')}</optgroup><optgroup label="Seu Homebrew">${hb.map(x=>`<option value="h:${x.id}">${esc(x.nome)}</option>`).join('')}</optgroup></select></label><label>Ou um nome livre<input id="cn" style="width:100%" placeholder="ex.: Cultista"></label><div class="row"><label>Quantidade<input id="cq" type="number" value="1" min="1"></label><label>PV máx. (ameaças/outros)<input id="cv" type="number" value="" placeholder="padrão: ficha"></label></div><div class="row" style="margin-top:12px"><button class="pr" id="cadd">Adicionar</button><button data-x="1">Fechar</button></div>`);
- $('#cadd').onclick=()=>{const [t,v]=$('#cs').value.split(':'),free=$('#cn').value.trim(),q=Math.min(50,Math.max(1,+$('#cq').value||1)),pvIn=$('#cv').value.trim();
+ const m=modal(`<h3>Adicionar ao combate</h3><label>Quem<select id="cs" style="width:100%"><optgroup label="${K.c.id?'Agentes da campanha':'Seus agentes'}">${kag().filter(x=>!ja.includes(x.id)).map(x=>`<option value="a:${x.id}">${esc(x.nome)}</option>`).join('')}</optgroup><optgroup label="Ameaças">${((window.CRIS_DADOS||{}).ameacas||[]).map((x,i)=>`<option value="t:${i}">${esc(x.nome)} (${x.elem}, VD ${x.vd})</option>`).join('')}</optgroup><optgroup label="Seu Homebrew">${hb.map(x=>`<option value="h:${x.id}">${esc(x.nome)}</option>`).join('')}</optgroup></select></label><label>Ou um nome livre<input id="cn" style="width:100%" placeholder="ex.: Cultista"></label><div class="row"><label>Quantidade<input id="cq" type="number" value="1" min="1"></label><label>PV máx. (ameaças/outros)<input id="cv" type="number" value="" placeholder="padrão: ficha"></label></div><div class="row" style="margin-top:12px"><button class="pr" id="cadd">Adicionar</button><button data-x="1">Fechar</button></div>`);
+ $('#cadd').onclick=()=>{const [t,v]=$('#cs').value.split(':'),free=$('#cn').value.trim(),q=Math.min(50,Math.max(1,+$('#cq').value||1)),pvIn=$('#cv').value.trim();if(!v&&!free)return;kmark();
   if(t=='a'&&!free){K.cm.part.push({id:uid(),tipo:'agente',ref:v,nome:K.fd[v].nome,ini:0,notas:''})}
-  else for(let i=1;i<=q;i++){let nome=free,tp='livre';if(!free){tp='ameaca';nome=t=='t'?CRIS_DADOS.ameacas[+v].nome:(HB.find(x=>x.id==v)||{}).nome||'Ameaça'}if(q>1)nome+=' '+i;const fp=t=='t'&&!free?(window.CRIS_FICHAS||{})[CRIS_DADOS.ameacas[+v].slug]:null,pv=pvIn!==''?+pvIn:(fp&&typeof fp.pv=='number'?fp.pv:0);K.cm.part.push({id:uid(),tipo:tp,nome,ini:0,pv:[pv,pv],notas:''})}
+  else for(let i=1;i<=q;i++){let nome=free,tp='livre';if(!free){tp='ameaca';nome=t=='t'?CRIS_DADOS.ameacas[+v].nome:(HB.find(x=>x.id==v)||{}).nome||'Ameaça'}if(q>1)nome+=' '+i;const fp=t=='t'&&!free?(window.CRIS_FICHAS||{})[CRIS_DADOS.ameacas[+v].slug]:null,hd=t=='h'&&!free?(HB.find(x=>x.id==v)||{}).data||{}:null,mi=fp&&/Iniciativa\s+(\d+)d20\s*([+-]\d+)?/.exec(fp.per||''),pv=pvIn!==''?+pvIn:fp&&typeof fp.pv=='number'?fp.pv:hd?+hd.pv||0:0;K.cm.part.push({id:uid(),tipo:tp,nome,ini:0,pv:[pv,pv],df:fp?fp.def:hd?hd.defesa:undefined,pi:mi?[+mi[1],+(mi[2]||0)]:hd?[+(hd.pd||{}).Iniciativa||1,+(hd.pb||{}).Iniciativa||0]:undefined,notas:''})}
   ksave();m.remove();kcmv(K.cm.id)}}
-function kroll(){K.cm.part.forEach(p=>{if(p.tipo=='agente'&&K.fd[p.ref]){const d=K.fd[p.ref].data,n=+d.attr.AGI||0,rs=[...Array(n>0?n:2)].map(r20);p.ini=(n>0?Math.max(...rs):Math.min(...rs))+bF(d,'Iniciativa')}else p.ini=r20()});K.cm.turno=0;K.cm.rodada=1;ksave();kcmv(K.cm.id);toast('Iniciativa rolada')}
-function kesc(){const ag=K.c.data.agentes.map(i=>K.fd[i]).filter(Boolean),P=['Percepção','Intuição','Vontade','Fortitude','Reflexos'],s=a=>a?`${a[0]}/${a[1]}`:'-';
+function kroll(){K.cm.part.forEach(p=>{const d=p.tipo=='agente'&&K.fd[p.ref]?K.fd[p.ref].data:null,[n,b]=d?[+(d.attr||{}).AGI||0,bF(d,'Iniciativa')]:p.pi||[1,0];p.ini=d20s(Math.min(20,+n||0),+b||0)});K.cm.turno=0;K.cm.rodada=1;ksave();kcmv(K.cm.id);toast('Iniciativa rolada')}
+function kesc(){const ag=kag(),P=['Percepção','Intuição','Vontade','Fortitude','Reflexos'],s=a=>Array.isArray(a)?`${+a[0]||0}/${+a[1]||0}`:'-';
  const m=modal(`<h3>Escudo do Mestre</h3><div style="overflow:auto"><table><tr><th style="text-align:left">Agente<th>PV<th>SAN<th>PE<th>Defesa${P.map(x=>'<th>'+x).join('')}</tr>${ag.map(x=>{const d=x.data,a=d.attr||{};return `<tr><td>${esc(x.nome)}<td>${s(d.pv)}<td>${s(d.san)}<td>${s(d.pe)}<td>${10+(+a.AGI||0)+(+d.eq||0)+(+d.ou||0)}${P.map(n=>`<td>+${bF(d,n)}`).join('')}</tr>`}).join('')}</table></div>${ag.length?'':'<p class="mut">Adicione agentes à campanha.</p>'}<p class="mut">As perícias mostram o bônus (treino + outros); os dados vêm do atributo.</p><div class="row"><input id="ed" value="1d20" style="max-width:120px"><button id="er">Rolar</button><span id="eo" style="flex:2"></span></div><h4 style="text-align:left">ANOTAÇÕES DO MESTRE</h4><textarea id="en" style="min-height:140px">${esc(K.c.data.notas)}</textarea><div class="row" style="margin-top:10px"><button data-x="1">Fechar</button></div>`);
  $('#en').oninput=e=>{K.c.data.notas=e.target.value;ksave()};
  $('#er').onclick=()=>{const q=$('#ed').value.replace(/\s/g,'').match(/^(\d*)d(\d+)([+-]\d+)?$/i);if(!q)return $('#eo').textContent='Use 2d6+3';const n=Math.min(100,+q[1]||1),f=+q[2],b=+q[3]||0,rs=[...Array(n)].map(()=>1+Math.floor(Math.random()*f));$('#eo').textContent=`[${rs}] ${b?(b>0?'+':'−')+Math.abs(b):''} = ${rs.reduce((x,y)=>x+y,0)+b}`}}
 async function kact(a){const p=a.split(':'),k=p[1];
  if(k=='new')return knew();if(k=='open')return kview(p[2],p[3]);if(k=='tab'){K.tab=p[2];return kview(K.c.id,p[2])}
- if(k=='capa')return kcapa();if(k=='add')return kadd();if(k=='edit')return kedit();if(k=='esc')return kesc();
- if(k=='cmb'){const c={id:uid(),nome:'Combate '+(K.c.data.combates.length+1),rodada:1,turno:0,part:[]};K.c.data.combates.push(c);ksave();return kcmv(c.id)}
- if(k=='ag'){if(p[2]=='open'){const r=K.fd[p[3]];return r&&open_(r)}K.c.data.agentes=K.c.data.agentes.filter(i=>i!=p[3]);ksave();return kview(K.c.id)}
+ if(k=='capa')return kcapa();if(k=='add')return kadd();if(k=='edit')return kedit();if(k=='esc')return kesc();if(k=='conv')return kconv();if(k=='entrar')return kentrar();
+ if(k=='pt'){if(p[2]=='sair'){const r=await sb.from('membros').delete().eq('campanha_id',p[3]).eq('ficha_id',p[4]);if(r.error)return alert(r.error.message);return klist()}const r=await sb.from('fichas').select('id,nome,data').eq('id',p[3]).single();return r.error?alert(r.error.message):open_(r.data)}
+ if(k=='cmb'){const c={id:uid(),nome:'Combate '+(K.c.data.combates.length+1),rodada:1,turno:0,part:kag().map(x=>({id:uid(),tipo:'agente',ref:x.id,nome:x.nome,ini:0,notas:''}))};K.c.data.combates.push(c);ksave();return kcmv(c.id)}
+ if(k=='ag'){const r=K.fd[p[3]];if(p[2]=='open'){if(!r)return;if(r.m)return kver(r);await kfl();return open_(r)}if(K.mb.includes(p[3])){if(!confirm('Remover da campanha a ficha que o jogador trouxe? Para voltar, ele precisa do convite.'))return;const x=await sb.from('membros').delete().eq('campanha_id',K.c.id).eq('ficha_id',p[3]);if(x.error)return alert(x.error.message)}K.c.data.agentes=K.c.data.agentes.filter(i=>i!=p[3]);ksave();return kview(K.c.id)}
  if(k=='cm'){const o=p[2];
   if(o=='open')return kcmv(p[3]);if(o=='del'){K.c.data.combates=K.c.data.combates.filter(x=>x.id!=p[3]);ksave();return kview(K.c.id,'combates')}
   if(o=='add'){if(!HB)await loadHB();return kcmadd()}if(o=='roll')return kroll();
   if(o=='next'){const n=K.cm.part.length;if(!n)return;K.cm.turno=(K.cm.turno+1)%n;if(!K.cm.turno)K.cm.rodada++;ksave();return kcmv(K.cm.id)}
-  if(o=='rm'){K.cm.part=K.cm.part.filter(x=>x.id!=p[3]);ksave();return kcmv(K.cm.id)}
-  if(o=='hp'){const pt=K.cm.part.find(x=>x.id==p[3]),ag=pt.tipo=='agente'?K.fd[pt.ref]?.data:null,arr=ag?ag[p[4]]:pt[p[4]];if(!arr)return;arr[0]=(+arr[0]||0)+ +p[5];if(ag)fsave(pt.ref);ksave();return kcmv(K.cm.id)}}}
+  if(o=='zero'){K.cm.part=[];K.cm.rodada=1;K.cm.turno=0;ksave();return kcmv(K.cm.id)}
+  if(o=='rm'){kmark();K.cm.part=K.cm.part.filter(x=>x.id!=p[3]);ksave();return kcmv(K.cm.id)}
+  if(o=='hp'){const pt=K.cm.part.find(x=>x.id==p[3]),ag=pt.tipo=='agente'?K.fd[pt.ref]?.data:null,arr=ag?ag[p[4]]:pt[p[4]];if(!arr)return;arr[0]=(+arr[0]||0)+ +p[5];if(ag)kadj(pt.ref,p[4],+p[5]);else ksave();return kcmv(K.cm.id)}}}
 document.addEventListener('input',e=>{const kc=e.target.dataset?.kc;if(!kc||!K.cm)return;const [f,id]=kc.split(':'),pt=K.cm.part.find(x=>x.id==id);if(!pt)return;const v=e.target.value,n=+v||0,ag=pt.tipo=='agente'?K.fd[pt.ref]?.data:null;
- if(f=='ini'){if(!K.cm.curId)K.cm.curId=kord()[K.cm.turno]?.id;pt.ini=n}else if(f=='nt')pt.notas=v;else if(f=='pvm')pt.pv[1]=n;else{(ag?ag[f]:pt[f])[0]=n;if(ag)fsave(pt.ref)}ksave()});
+ if(f=='ini'){if(!K.cm.curId)K.cm.curId=kord()[K.cm.turno]?.id;pt.ini=n}else if(f=='nt')pt.notas=v;else if(f=='pvm')(pt.pv=pt.pv||[0,0])[1]=n;else if(ag){const m=Math.trunc(n);kadj(pt.ref,f,m-(+ag[f][0]||0));ag[f][0]=m;return}else(pt[f]=pt[f]||[0,0])[0]=n;ksave()});
 document.addEventListener('change',e=>{if(e.target.dataset?.kc?.startsWith('ini:')&&K.cm)kcmv(K.cm.id)});
 const OPEN=new Set();
-function panel(){const[,fl]=TABS[tab],A=tab=='hab'||tab=='rit'||tab=='inv',NK=tab=='inv'?'item':'nome';
- $('#pn').innerHTML=tab=='desc'?[['aparencia','APARÊNCIA'],['personalidade','PERSONALIDADE'],['historico','HISTÓRICO'],['objetivo','OBJETIVO'],['desc','ANOTAÇÕES']].map(([k,l])=>`<h4 style="text-align:left;margin:10px 0 2px">${l}</h4><textarea data-k="${k}" style="min-height:110px"></textarea>`).join(''):`${A&&f[tab].length>1?'<button data-a="xall">Expandir todos</button> <button data-a="call">Recolher todos</button> ':''}${tab=='rit'?`<label>DT DE RITUAIS<input data-k="dt" value="${esc(f.dt||'')}" style="width:90px"></label>`:''}${f[tab].map((it,i)=>`${A?`<details class="acc" data-ok="${tab}.${i}" ${OPEN.has(tab+'.'+i)?'open':''}><summary><span data-sum="${tab}.${i}.${NK}">${esc(it[NK])||'(sem nome)'}</span>${tab=='inv'&&(it.categoria||it['espaços'])?` <small>${it.categoria?'Cat. '+esc(it.categoria):''} ${it['espaços']?esc(it['espaços'])+' esp.':''}</small>`:''}${tab=='rit'&&(it['círculo']||it.elemento)?` <small>${it['círculo']?esc(it['círculo'])+'º círculo':''} ${esc(it.elemento||'')}</small>`:''}${tab=='rit'?`<span class="rdc">${[['normal','Normal'],['discente','Disc.'],['verdadeiro','Verd.']].map(([c,l])=>`<span data-f="${l}" data-sum="rit.${i}.${c}">${esc(it[c]||'')}</span>`).join('')}</span>`:''}</summary>`:''}<div class="item">${fl.map(c=>`<label class="${/descr|efeito/.test(c)?'w':''}">${c.toUpperCase()}${/descr|efeito/.test(c)?`<textarea data-k="${tab}.${i}.${c}">${esc(it[c])}</textarea>`:`<input data-k="${tab}.${i}.${c}" value="${esc(it[c])}">${/^(normal|discente|verdadeiro)$/.test(c)?`<button data-rd="${tab}.${i}.${c}" style="margin-top:4px">🎲 Rolar</button>`:''}`}</label>`).join('')}<button class="x w" data-rm="${tab}.${i}">Remover</button></div>${A?'</details>':''}`).join('')}<button data-add="${tab}">+ Adicionar</button>${tab=='hab'?' <button data-a="cat">📖 Catálogo (classes, poderes, trilhas, origens, paranormais)</button>':''}${tab=='rit'?' <button data-a="cat">📖 Catálogo de rituais</button>':''}${tab=='inv'?' <button data-a="cat">📖 Catálogo de itens</button>':''}`;
+function panel(){const[,fl]=TABS[tab],A=tab!='desc',NK=tab=='inv'?'item':'nome';
+ $('#pn').innerHTML=tab=='desc'?[['aparencia','APARÊNCIA'],['personalidade','PERSONALIDADE'],['historico','HISTÓRICO'],['objetivo','OBJETIVO'],['desc','ANOTAÇÕES']].map(([k,l])=>`<h4 style="text-align:left;margin:10px 0 2px">${l}</h4><textarea data-k="${k}" style="min-height:110px"></textarea>`).join(''):`${A&&f[tab].length>1?'<button data-a="xall">Expandir todos</button> <button data-a="call">Recolher todos</button> ':''}${tab=='rit'?`<label>DT DE RITUAIS<input data-k="dt" value="${esc(f.dt||'')}" style="width:90px"></label>`:''}${f[tab].map((it,i)=>`${A?`<details class="acc" data-ok="${tab}.${i}" ${OPEN.has(tab+'.'+i)?'open':''}><summary><span data-sum="${tab}.${i}.${NK}">${esc(it[NK])||'(sem nome)'}</span>${tab=='inv'&&(it.categoria||it['espaços'])?` <small>${it.categoria?'Cat. '+esc(it.categoria):''} ${it['espaços']?esc(it['espaços'])+' esp.':''}</small>`:''}${tab=='rit'&&(it['círculo']||it.elemento)?` <small>${it['círculo']?esc(it['círculo'])+'º círculo':''} ${esc(it.elemento||'')}</small>`:''}${tab=='rit'?`<span class="rdc">${[['normal','Normal'],['discente','Disc.'],['verdadeiro','Verd.']].map(([c,l])=>`<span data-f="${l}" data-sum="rit.${i}.${c}">${esc(it[c]||'')}</span>`).join('')}</span>`:''}${tab=='atq'?`<span class="rdc atr">${[['teste',''],['dano','Dano'],['crítico','Crít.'],['multiplicador','Mult.'],['alcance','']].map(([c,l])=>`<span data-f="${l}" data-sum="atq.${i}.${c}">${esc(it[c]||'')}</span>`).join('')}</span><span class="aed">Editar</span>`:''}</summary>`:''}<div class="item">${fl.map(c=>`<label class="${/descr|efeito/.test(c)?'w':''}">${c.toUpperCase()}${/descr|efeito/.test(c)?`<textarea data-k="${tab}.${i}.${c}">${esc(it[c])}</textarea>`:`<input data-k="${tab}.${i}.${c}" value="${esc(it[c])}">${/^(normal|discente|verdadeiro)$/.test(c)?`<button data-rd="${tab}.${i}.${c}" style="margin-top:4px">🎲 Rolar</button>`:''}`}</label>`).join('')}<button class="x w" data-rm="${tab}.${i}">Remover</button></div>${A?'</details>':''}`).join('')}<button data-add="${tab}">+ Adicionar</button>${tab=='hab'?' <button data-a="cat">📖 Catálogo (classes, poderes, trilhas, origens, paranormais)</button>':''}${tab=='rit'?' <button data-a="cat">📖 Catálogo de rituais</button>':''}${tab=='inv'?' <button data-a="cat">📖 Catálogo de itens</button>':''}`;
  if(tab=='desc')$$('#pn textarea').forEach(t=>t.value=f[t.dataset.k]||'')}
 function upd(){$$('[data-d]').forEach(e=>{const[k,a]=e.dataset.d.split(':');
  if(k=='b')e.textContent='( '+bon(a)+' )';
@@ -982,8 +1027,13 @@ function roll(label,at,b){const pen=condPen(at),n=(+f.attr[at]||0)-pen,c=n>0?n:2
  LOG.unshift(`<small>${hm()}</small> <b>${esc(label)}</b>${pen?` <em>(−${pen}d20 condições)</em>`:''}: [${r}] → ${d} ${b<0?'−':'+'} ${Math.abs(b)} = <b>${d+b}</b>${d==20?' <span class="crt">✦ 20 natural</span>':d==1?' <span class="crt f">✖ 1 natural</span>':''}`);logr()}
 function free(s){const m=s.replace(/\s/g,'').match(/^(\d*)d(\d+)([+-]\d+)?$/i);if(!m)return alert('Use o formato 2d6+3');
  const n=+m[1]||1,k=+m[3]||0;if(n>100||+m[2]>1000||+m[2]<1)return alert('Máximo de 100 dados e 1000 lados.');const r=Array.from({length:n},()=>1+Math.floor(Math.random()*m[2]));LOG.unshift(`<small>${hm()}</small> <b>${s}</b>: [${r}] ${k?(k>0?'+':'−')+Math.abs(k):''} = <b>${r.reduce((a,b)=>a+b,0)+k}</b>`);logr()}
-async function save(){dirty=false;const{error}=await sb.from('fichas').update({nome:f.nome,data:f,updated_at:new Date().toISOString()}).eq('id',id);const s=$('#st');if(error){dirty=true;clearTimeout(T);T=setTimeout(save,8000)}if(s)s.textContent=error?'erro ao salvar, tentando de novo…':'salvo ✓'}
-addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+// Soma ao valor da tela o que mudou no banco desde a última leitura (dano aplicado pelo mestre)
+// shortcut: resta uma janela de milissegundos entre ler e gravar; trocar por função no banco se algum dano se perder
+async function syncV(){const d=f,b=SB,n=SN,r=await sb.from('fichas').select('pv:data->pv,san:data->san,pe:data->pe').eq('id',id).single();if(r.error||n!==SN)return;const m=[];
+ ['pv','san','pe'].forEach(k=>{const v=+(r.data[k]||[])[0]||0,x=v-(+b[k]||0);if(!x)return;b[k]=v;d[k][0]=(+d[k][0]||0)+x;m.push(`${k.toUpperCase()} ${x>0?'+':''}${x}`);const i=f===d&&$(`[data-k="${k}.0"]`);if(i)i.value=d[k][0]});
+ if(m.length&&f===d&&$('.cols')){upd();toast('Mudança na campanha: '+m.join(', '))}}
+async function save(){dirty=false;const i=id,d=f,b=SB;if(LIG)await syncV();const v={pv:d.pv[0],san:d.san[0],pe:d.pe[0]};SN++;const{error}=await sb.from('fichas').update({nome:d.nome,data:d,updated_at:new Date().toISOString()}).eq('id',i);SN++;if(!error)Object.assign(b,v);const s=$('#st');if(error){dirty=true;clearTimeout(T);T=setTimeout(save,8000)}if(s)s.textContent=error?'erro ao salvar, tentando de novo…':'salvo ✓'}
+addEventListener('beforeunload',e=>{if(dirty||kP||Object.keys(AD).length){e.preventDefault();e.returnValue=''}});
 function sv(){dirty=true;$('#st').textContent='salvando…';clearTimeout(T);T=setTimeout(save,700)}
 async function flush(){if(dirty){clearTimeout(T);await save()}}
 const download=(n,o)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download=n;a.click()};
@@ -1014,17 +1064,17 @@ const onIn=e=>{const k=e.target.dataset?.k;if(!k||!f)return;const sm=document.qu
 document.addEventListener('input',onIn);document.addEventListener('change',e=>{if(e.target.tagName=='SELECT')onIn(e)});
 document.addEventListener('change',async e=>{if(e.target.id!='imp')return;try{const o=JSON.parse(await e.target.files[0].text());const r=await sb.from('fichas').insert({nome:o.nome||'Importado',data:o}).select().single();if(r.error)throw r.error;list()}catch(x){alert('Falha ao importar: '+(x.message||x))}});
 document.addEventListener('click',async e=>{const d=e.target.closest('[data-a],[data-open],[data-del],[data-tab],[data-b],[data-add],[data-rm],[data-roll],[data-rd]');if(!d)return;const D=d.dataset;
- if(D.del){e.stopPropagation();await sb.from('fichas').delete().eq('id',D.del);list();return}
+ if(D.del){e.stopPropagation();const x=F.find(r=>r.id==D.del);apagar('fichas',D.del,x&&x.nome||'Agente',list);return}
  if(D.open)return open_(F.find(r=>r.id==D.open));
  if(D.tab){tab=D.tab;$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab==tab));return panel()}
  if(D.b){const[k,n]=D.b.split(':');f[k][0]=(+f[k][0]||0)+ +n;$$(`[data-k="${k}.0"]`)[0].value=f[k][0];upd();return sv()}
  if(D.rd){const v=D.rd.split('.').reduce((o,x)=>o?.[x],f);const ms=v&&String(v).split('·')[0].match(/\d*d\d+(?:\s*[+-]\s*\d+)?/gi);return ms?ms.forEach(x=>free(x)):alert('Preencha o dano no formato 2d6+3')}
  if(D.add){f[D.add].push({});OPEN.add(D.add+'.'+(f[D.add].length-1));panel();return sv()}
- if(D.rm){OPEN.clear();const[k,i]=D.rm.split('.');f[k].splice(+i,1);panel();if(k=='hab')autoH();return sv()}
+ if(D.rm){OPEN.clear();const[k,i]=D.rm.split('.');const ff=f,it=f[k].splice(+i,1)[0]||{};panel();if(k=='hab')autoH();toastU(`“${it.nome||it.item||'Item'}” removido`,()=>{if(f!==ff)return toast('Outra ficha está aberta: não deu para desfazer.');f[k].splice(+i,0,it);if($('#pn')){OPEN.clear();panel();if(k=='hab')autoH()}sv()});return sv()}
  if(D.roll){const[l,a]=D.roll.split(':');const nm=l.split(' (')[0],sk=P.find(x=>x[0]==nm);if(sk&&(sk[2]||'').includes('*')&&!(+f.per[nm]?.t||0)){LOG.unshift(`<b>${esc(nm)}</b>: somente treinada`);return logr()}return roll(nm,a,bon(D.n||l))}
  const a=D.a;
  if(a=='list')return U?list():auth();
- if(a=='out'){await flush();await sb.auth.signOut();U=null;return auth()}
+ if(a=='out'){await flush();await kfl();await Promise.all(Object.values(DP).map(x=>x.go()));await sb.auth.signOut();U=null;return auth()}
  if(a=='in'||a=='up'){const c={email:$('#em').value,password:$('#pw').value};const r=a=='in'?await sb.auth.signInWithPassword(c):await sb.auth.signUp(c);if(r.error)return alert(r.error.message);U=r.data.user;if(a=='up'&&!r.data.session)return alert('Conta criada. Confirme o e-mail e entre.');return list()}
  if(a&&a.startsWith('w:'))return wact(a);
  if(a=='classes')return cls('Combatente');
@@ -1093,27 +1143,7 @@ function nexModal(){if(!CLS[f.classe])return alert('Escolha uma classe (Combaten
 /* Backup de todos os agentes */
 async function backupTodos(){await flush();const r=await sb.from('fichas').select('nome,data');if(r.error)return alert(r.error.message);download('cris-backup-'+new Date().toISOString().slice(0,10)+'.json',{cris:'backup',agentes:(r.data||[]).map(x=>x.data)})}
 /* Combate */
-let CB={rd:1,t:0,l:[]};try{CB=Object.assign(CB,JSON.parse(localStorage.cris_cbt||'{}'))}catch(x){}
-const cbSave=()=>{try{localStorage.cris_cbt=JSON.stringify(CB)}catch(x){}};
 const d20s=(n,b)=>{const c=n>0?n:2,r=Array.from({length:c},()=>1+Math.floor(Math.random()*20));return(n>0?Math.max(...r):Math.min(...r))+b};
-function cbIni(e){let n=1,b=0;if(e.ag!=null){n=e.ag;b=e.bi||0}else if(e.pi){n=e.pi[0];b=e.pi[1]}e.i=d20s(n,b)}
-function cbSort(){const cur=CB.l[CB.t];CB.l.sort((a,b)=>(b.i||0)-(a.i||0));CB.t=Math.max(0,CB.l.indexOf(cur))}
-function combate(){const D=CRIS_DADOS||{},cur=CB.l[CB.t];
- draw(`<div class="row"><h2 style="flex:1;margin:0">Combate</h2><button data-cb="rolar">🎲 Rolar iniciativas</button><button data-cb="reset" style="background:#8b1a1a">Zerar</button></div>
- <div class="cb-top"><span>Rodada <b>${CB.rd}</b></span><span>Turno: <b>${cur?esc(cur.n):'—'}</b></span><button class="pr" data-cb="prox" ${CB.l.length?'':'disabled'}>Próximo turno ▶</button></div>
- <div class="cb-add"><input id="cbn" placeholder="Nome"><input id="cbi" type="number" placeholder="Iniciativa" style="width:100px"><input id="cbp" type="number" placeholder="PV" style="width:90px"><button data-cb="add">+ Adicionar</button>
- <select id="cba"><option value="">+ Meus agentes…</option></select><select id="cbm"><option value="">+ Ameaça…</option>${(D.ameacas||[]).map((a,i)=>`<option value="${i}">${esc(a.nome)} (VD ${a.vd??'?'})</option>`).join('')}</select></div>
- <div class="cb-l">${CB.l.map((e,i)=>`<div class="cb-r ${i==CB.t?'on':''} ${e.pv<=0&&e.mx?'out':''}"><input class="cb-i" type="number" data-cbi="${i}" value="${e.i??''}" title="Iniciativa"><div class="cb-n"><b>${esc(e.n)}</b><small>${esc(e.tp||'')}${e.df?' · Defesa '+e.df:''}</small></div><div class="cb-pv"><button data-cb="pv:${i}:-5">−5</button><button data-cb="pv:${i}:-1">−</button><b>${e.pv??'—'}${e.mx?' / '+e.mx:''}</b><button data-cb="pv:${i}:1">+</button><button data-cb="pv:${i}:5">+5</button></div><button class="x" data-cb="rm:${i}" title="Remover">✕</button></div>`).join('')||empty('ag','Combate vazio','Adicione agentes, ameaças ou nomes livres acima.')}</div>
- <p class="note">Não altera as fichas: os PV aqui são só do combate.</p>`);
- if(U)(async()=>{if(!F.length){const r=await sb.from('fichas').select('id,nome,data,updated_at');F=r.data||[]}const s=$('#cba');if(s)s.innerHTML='<option value="">+ Meus agentes…</option>'+F.map((r,i)=>`<option value="${i}">${esc(r.nome||'Sem nome')}</option>`).join('')})()}
-function cbAct(a){const p=a.split(':'),k=p[0];
- if(k=='add'){const n=$('#cbn').value.trim();if(!n)return;const pv=$('#cbp').value;CB.l.push({n,i:+$('#cbi').value||0,pv:pv===''?null:+pv,mx:pv===''?null:+pv,tp:'livre'});cbSort()}
- else if(k=='prox'){if(!CB.l.length)return;CB.t++;if(CB.t>=CB.l.length){CB.t=0;CB.rd++}}
- else if(k=='rolar'){CB.l.forEach(cbIni);CB.t=0;cbSort()}
- else if(k=='reset'){if(!confirm('Zerar o combate?'))return;CB={rd:1,t:0,l:[]}}
- else if(k=='pv'){const e=CB.l[+p[1]];if(e&&e.pv!=null)e.pv+=+p[2]}
- else if(k=='rm'){CB.l.splice(+p[1],1);if(CB.t>=CB.l.length)CB.t=0}
- cbSave();combate()}
 /* Busca global */
 let BQ=null;
 function bIndex(){if(BQ)return BQ;const D=CRIS_DADOS||{},o=[],ad=(t,n,x,a)=>o.push({t,n,x:x||'',a,k:nrm(n+' '+(x||''))});
@@ -1130,14 +1160,10 @@ function buscaRes(q){const r=$('#bres');if(!r)return;const w=nrm(q).split(/\s+/)
  const hit=bIndex().map(e=>{if(!w.every(x=>e.k.includes(x)))return null;const nn=nrm(e.n);return{e,s:(nn==w.join(' ')?0:w.every(x=>nn.includes(x))?1:2)}}).filter(Boolean).sort((a,b)=>a.s-b.s||a.e.n.localeCompare(b.e.n,'pt'));
  r.innerHTML=`<p class="note">${hit.length} resultado(s)${hit.length>60?' — mostrando 60':''}</p>`+hit.slice(0,60).map(({e})=>{const i=bIndex().indexOf(e);return`<div class="bhit" data-bi="${i}"><small>${esc(e.t)}</small><b>${esc(e.n)}</b><span>${esc(e.x.replace(/\n/g,' ').slice(0,140))}</span></div>`}).join('')}
 document.addEventListener('input',e=>{if(e.target.id=='bq')buscaRes(e.target.value)});
-document.addEventListener('change',e=>{if(e.target.id=='nc1'||e.target.id=='nc2'){const t=$('#ncr');if(t)t.innerHTML=nexCmp($('#nc1').value,$('#nc2').value)}
- if(e.target.id=='cba'&&e.target.value!==''){const r=F[+e.target.value],d=r&&r.data;if(d){const ag=+d.attr?.AGI||0;CB.l.push({n:r.nome||'Agente',i:0,pv:+d.pv?.[0]||0,mx:+d.pv?.[1]||0,tp:'agente',ag,bi:(+d.per?.Iniciativa?.t||0)+(+d.per?.Iniciativa?.o||0)});cbSave();combate()}}
- if(e.target.id=='cbm'&&e.target.value!==''){const a=(CRIS_DADOS.ameacas||[])[+e.target.value],fc=a&&(window.CRIS_FICHAS||{})[a.slug]||{},m=/Iniciativa\s+(\d+)d20\s*([+-]\d+)?/.exec(fc.per||'');if(a){CB.l.push({n:a.nome,i:0,pv:typeof fc.pv=='number'?fc.pv:null,mx:typeof fc.pv=='number'?fc.pv:null,df:fc.def,tp:'ameaça · VD '+(a.vd??'?'),pi:m?[+m[1],+(m[2]||0)]:null});cbSave();combate()}}
- if(e.target.dataset&&e.target.dataset.cbi!==undefined){const x=CB.l[+e.target.dataset.cbi];if(x){x.i=+e.target.value||0;cbSave();cbSort();combate()}}});
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a="combate"],[data-a="busca"],[data-cb],[data-cd],[data-logall],[data-logclr],[data-nexcmp],[data-bkp],[data-bi]');if(!t)return;const D=t.dataset;
- if(D.a=='combate'){F=[];return combate()}
+document.addEventListener('change',e=>{if(e.target.id=='nc1'||e.target.id=='nc2'){const t=$('#ncr');if(t)t.innerHTML=nexCmp($('#nc1').value,$('#nc2').value)}});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a="combate"],[data-a="busca"],[data-cd],[data-logall],[data-logclr],[data-nexcmp],[data-bkp],[data-bi]');if(!t)return;const D=t.dataset;
+ if(D.a=='combate')return combate();
  if(D.a=='busca')return busca();
- if(D.cb)return cbAct(D.cb);
  if(D.cd){f.cond=f.cond||[];const i=f.cond.indexOf(D.cd);i<0?f.cond.push(D.cd):f.cond.splice(i,1);condRender();sv();return}
  if(D.logall)return modal(`<h3>Histórico de rolagens</h3><div class="log" style="max-height:60vh;overflow:auto">${LOG.map(x=>`<div>${x}</div>`).join('')}</div><div class="row"><button data-x="1">Fechar</button></div>`);
  if(D.logclr){LOG=[];return logr()}
@@ -1191,18 +1217,19 @@ function hbFld(x){const v=g(HF,x.k),c='hbw-'+(x.w||'m'),t=x.t||'t';
  if(t=='s'){const o=x.o.includes(v)||v==null||v===''?x.o:[...x.o,v];return`<label class="hbc ${c}"><span class="hbl">${x.l}</span><select data-hk="${x.k}">${o.map(z=>`<option value="${esc(z)}" ${z==(v??'')?'selected':''}>${esc(z===''?'nenhum':z)}</option>`).join('')}</select></label>`}
  return`<label class="hbc ${c}"><span class="hbl">${x.l}</span><input ${t=='n'?'type="number"':''} data-hk="${x.k}" value="${esc(v??'')}"></label>`}
 function hbFoto(k,v){HF[k]=v;const e=$('#hi-'+k);if(e)e.outerHTML=hbFld(hfSpec().flatMap(s=>s[1]).find(y=>y.k==k))}
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.hfo;if(!k)return;const d=HF;lerFoto(e.target.files[0],k=='imgf'?900:480,v=>{if(HF===d)hbFoto(k,v)})});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.hfo;if(!k)return;const d=HF,b=$('#hbsv');b.disabled=true;lerFoto(e.target.files[0],k=='imgf'?900:480,v=>{if(HF===d)hbFoto(k,v)},()=>b.disabled=false)});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-hfx]');if(t)hbFoto(t.dataset.hfx,'')});
 function hbForm(){const tabs=`<div class="tabs">${Object.entries(HBN).map(([k,l])=>`<button data-a="hb:${k}" class="${k==HFt?'on':''}">${l}</button>`).join('')}</div>`;
  const sub=HFt=='item'?`<div class="tabs">${Object.entries(ISUB).map(([k,l])=>`<button type="button" class="${k==HFs?'on':''}" ${HFr?'disabled':`data-hfs="${k}"`}>${l}</button>`).join('')}</div>`:'';
  draw(`<div class="hbpg">${tabs}${sub}<form class="hbf" onsubmit="return false"><h3>${HFr?'Editar':'Novo'}: ${HFt=='item'?ISG[HFs]:HBN[HFt].replace(/S$/,'').toLowerCase().replace(/^./,c=>c.toUpperCase())}</h3>${hfSpec().map(([t,fl])=>`<fieldset><legend>${t}</legend><div class="hbg">${fl.map(hbFld).join('')}</div></fieldset>`).join('')}${HFt=='ameaca'&&(HF.pericias||HF.resist)?`<fieldset><legend>Texto antigo</legend><div class="hbg"><label class="hbc hbw-f"><span class="hbl">Perícias (texto)</span><textarea data-hk="pericias" rows="2">${esc(HF.pericias)}</textarea></label><label class="hbc hbw-f"><span class="hbl">Resistências / vulnerabilidades (texto)</span><textarea data-hk="resist" rows="2">${esc(HF.resist)}</textarea></label></div></fieldset>`:''}<div class="hbft"><button type="button" data-a="hb:${HFt}">Cancelar</button>${HFr?'<button type="button" id="hbdl" data-hold style="background:#8b1a1a">Apagar</button>':''}<button type="button" class="pr" id="hbsv">${HFr?'Salvar':'Adicionar'}</button></div></form></div>`);
- const dl=$('#hbdl');if(dl)dl.onclick=async()=>{await sb.from('homebrew').delete().eq('id',HFr.id);hb(HFt)}}
+ const dl=$('#hbdl');if(dl)dl.onclick=()=>{const t=HFt;apagar('homebrew',HFr.id,HFr.nome,()=>hb(t))}}
 hbEdit=function(tipo,row,sub){HFt=tipo;HFr=row||null;HFs=tipo=='item'?(row?itSub(row):(sub||window.hsub||'arma')):'';HF=Object.assign(hfDef(),JSON.parse(JSON.stringify(row?row.data||{}:{})));if(HFt=='item')HF.sub=HFs;hbForm();window.scrollTo(0,0)};
 async function hbSave(){const data=JSON.parse(JSON.stringify(HF));if(!String(data.nome||'').trim())return alert('Informe o nome.');
  ['desl2','peradd','melh'].forEach(k=>{if(Array.isArray(data[k]))data[k]=data[k].filter(r=>r&&Object.values(r).some(v=>v!==''&&v!=null))});
  if(HFt=='item'){data.sub=HFs;data.crit=data.crit===''?'':data.crit}
  if(!HFr&&HB&&HB.length>=50)return alert('Limite de 50 itens de homebrew atingido.');
  const b=$('#hbsv');if(b)b.disabled=true;
+ for(const k of['img','imgf'])if(data[k])data[k]=await fotoSobe(data[k]);
  const r=HFr?await sb.from('homebrew').update({nome:data.nome,data,updated_at:new Date().toISOString()}).eq('id',HFr.id):await sb.from('homebrew').insert({tipo:HFt,nome:data.nome,data});
  if(r.error){if(b)b.disabled=false;return alert(r.error.message+' (rode o schema.sql novo no Supabase)')}
  hb(HFt)}
@@ -1252,13 +1279,10 @@ const _panel2=panel;panel=function(){_panel2();dtNote();diarioRender()};
 /* Homebrew: importar */
 const _hb=hb;hb=async function(t){await _hb(t);const h=document.querySelector('main .row');if(h&&!$('#hbimpb'))h.insertAdjacentHTML('beforeend','<button type="button" id="hbimpb">Importar</button><input type="file" id="hbimp" accept=".json" hidden>')};
 document.addEventListener('change',async e=>{if(e.target.id!='hbimp'||!e.target.files[0])return;try{const o=JSON.parse(await e.target.files[0].text()),a=(Array.isArray(o)?o:[o]).filter(x=>x&&HBN[x.tipo]&&x.data&&typeof x.data=='object'&&String(x.nome||x.data.nome||'').trim());if(!a.length)throw new Error('arquivo não é um homebrew do C.R.I.S.');if(a.some(x=>JSON.stringify(x.data).length>1500000))throw new Error('arquivo grande demais');if((HB||[]).length+a.length>50)throw new Error('passaria do limite de 50 itens');const r=await sb.from('homebrew').insert(a.map(x=>({tipo:x.tipo,nome:String(x.nome||x.data.nome).slice(0,80),data:x.data})));if(r.error)throw r.error;toast(a.length+' item(ns) importado(s)');hb(a[0].tipo)}catch(x){alert('Falha ao importar: '+(x.message||x))}e.target.value=''});
-/* Campanha: abrir no Modo Combate */
-const _kview=kview;kview=async function(...a){await _kview(...a);const h=document.querySelector('main .row');if(h&&K.c&&!$('#kcbb'))h.insertAdjacentHTML('beforeend','<button type="button" id="kcbb" data-kcb>⚔ Modo Combate</button>')};
-document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-hdup],[data-hexp],#hbimpb,[data-kcb],[data-rest],[data-fimc],[data-dadd],[data-drm]');if(!t)return;const D=t.dataset;
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-hdup],[data-hexp],#hbimpb,[data-rest],[data-fimc],[data-dadd],[data-drm]');if(!t)return;const D=t.dataset;
  if(t.id=='hbimpb')return $('#hbimp').click();
  if(D.hexp!==undefined){const r=(HB||[]).find(x=>x.id==D.hexp);return r&&download((r.nome||'homebrew').replace(/[^\w\- ]+/g,'')+'.cris-homebrew.json',{cris:'homebrew',tipo:r.tipo,nome:r.nome,data:r.data})}
  if(D.hdup!==undefined){const r=(HB||[]).find(x=>x.id==D.hdup);if(!r)return;if(HB.length>=50)return alert('Limite de 50 itens de homebrew atingido.');const nome=(r.nome+' (cópia)').slice(0,80),s=await sb.from('homebrew').insert({tipo:r.tipo,nome,data:{...r.data,nome}});if(s.error)return alert(s.error.message);toast('Duplicado: '+nome);return hb(r.tipo)}
- if(D.kcb!==undefined){let n=0;(K.c.data.agentes||[]).forEach(id=>{const x=K.fd&&K.fd[id];if(!x||CB.l.some(c=>c.aid==id))return;const d=x.data||{};CB.l.push({n:x.nome||'Agente',aid:id,i:0,pv:+(d.pv||[])[0]||0,mx:+(d.pv||[])[1]||0,tp:'agente',ag:+(d.attr||{}).AGI||0,bi:(+((d.per||{}).Iniciativa||{}).t||0)+(+((d.per||{}).Iniciativa||{}).o||0)});n++});cbSave();toast(n+' agente(s) da campanha no combate');return combate()}
  if(!f)return;
  if(D.rest!==undefined){if(!confirm('Restaurar PV, SAN e PE atuais para os máximos?'))return;['pv','san','pe'].forEach(k=>{f[k][0]=f[k][1];const i=$(`[data-k="${k}.0"]`);if(i)i.value=f[k][0]});f.bol={pv:0,san:0};bolRender();upd();sv();return toast('PV, SAN e PE restaurados')}
  if(D.fimc!==undefined){const c=f.cond||[];if(!c.length)return toast('Nenhuma condição marcada.');if(!confirm('Fim de cena: remover as condições marcadas ('+c.join(', ')+')?'))return;f.cond=[];condRender();sv();return toast('Condições removidas')}
@@ -1323,7 +1347,7 @@ upd=function(){const r=_upd.apply(this,arguments);
 (()=>{
 const _panel=panel;
 panel=function(){const r=_panel.apply(this,arguments);
- if(tab=='atq'&&Array.isArray(f.atq))document.querySelectorAll('#pn .item').forEach(it=>{const x=it.querySelector('[data-rm^="atq."]');if(!x||it.querySelector('[data-atk]'))return;const i=x.dataset.rm.split('.')[1];x.insertAdjacentHTML('beforebegin',`<button type="button" class="w pr" data-atk="${esc(i)}">🎲 Atacar</button>`)});
+ if(tab=='atq'&&Array.isArray(f.atq))document.querySelectorAll('#pn details').forEach(it=>{const x=it.querySelector('[data-rm^="atq."]');if(!x||it.querySelector('[data-atk]'))return;const i=x.dataset.rm.split('.')[1];it.querySelector('summary').insertAdjacentHTML('beforeend',`<button type="button" class="pr" data-atk="${esc(i)}">🎲 Atacar</button>`)});
  return r};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-atk]');if(!b)return;e.stopImmediatePropagation();
  const a=(f.atq||[])[+b.dataset.atk];if(!a)return;
@@ -1427,9 +1451,20 @@ addEventListener('resize',()=>setTimeout(tabsSlideAll,0));
 </script>
 <script>
 // ---------- Organização: página atual no menu, seções da ficha no celular, resultado da rolagem quando o histórico está fora da tela ----------
-Object.entries({auth:'',list:'list',wiz:'list',sheet:'list',klist:'campanhas',kview:'campanhas',kcmv:'campanhas',kesc:'campanhas',combate:'combate',ame:'ameacas',amf:'ameacas',hb:'homebrew',hbForm:'homebrew',cls:'classes',busca:'busca'}).forEach(([n,k])=>{const o=window[n];window[n]=function(...a){NV=n=='amf'&&a[1]?'homebrew':k;return o.apply(this,a)}});
+Object.entries({auth:'',list:'list',wiz:'list',sheet:'list',klist:'campanhas',kview:'campanhas',kcmv:'combate',kesc:'campanhas',combate:'combate',ame:'ameacas',amf:'ameacas',hb:'homebrew',hbForm:'homebrew',cls:'classes',busca:'busca'}).forEach(([n,k])=>{const o=window[n];window[n]=function(...a){NV=n=='amf'&&a[1]?'homebrew':k;return o.apply(this,a)}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mtb [data-mt]');if(!b)return;MT=+b.dataset.mt;$('.cols').dataset.mt=MT;$$('.mtb button').forEach(x=>x.classList.toggle('on',x==b));const c=$('.cols').getBoundingClientRect().top,t=$('.mtb').getBoundingClientRect().bottom;if(c<t)scrollBy(0,c-t-8)});
 window.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[data-roll],[data-atk],[data-rd]')))return;const n=LOG.length;setTimeout(()=>{const l=$('#log');if(!l||LOG.length<=n)return;const r=l.getBoundingClientRect();if(l.offsetParent&&r.bottom>60&&r.top<innerHeight-60)return;
- $$('.toast').forEach(x=>x.remove());toast(LOG.slice(0,LOG.length-n).map(h=>new DOMParser().parseFromString(h,'text/html').body.textContent).join(' | '))},0)},true);
+ $$('.toast:not(.und)').forEach(x=>x.remove());toast(LOG.slice(0,LOG.length-n).map(h=>new DOMParser().parseFromString(h,'text/html').body.textContent).join(' | '))},0)},true);
+// ---------- Campanha ao vivo: a cada 5 s busca PV, SAN e PE (ficha do jogador ou tela do mestre) ----------
+// shortcut: consulta periódica em vez de Realtime; trocar se houver muitas mesas ao mesmo tempo
+async function aoVivo(){if(document.hidden||!U||$('#hm'))return;
+ if($('.cols')&&f){if(LIG&&!dirty)await syncV();return}
+ const c=K.c,ocup=()=>aN||Object.keys(AD).length;if(!c||!c.id||!(c.convite||(K.mb||[]).length)||!$('[data-vit],.cmr,.tbar')||ocup())return;
+ const r=await sb.rpc('fichas_da_campanha',{p_campanha:c.id}).select('id,pv:data->pv,san:data->san,pe:data->pe');if(r.error||K.c!==c||ocup()||!$('[data-vit],.cmr,.tbar'))return;
+ const foco=/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName),L=r.data||[];
+ if(L.map(x=>x.id).join()!=K.mb.join()){if(foco)return;if(!K.cm)return kview(c.id);await kfich();return kcmv(K.cm.id)}
+ let mu=false;L.forEach(x=>{const y=K.fd[x.id];if(!y||!y.m)return;['pv','san','pe'].forEach(k=>{const v=[+(x[k]||[])[0]||0,+(x[k]||[])[1]||0];if(v.join()!=y.data[k].join()){y.data[k]=v;mu=true}})});
+ if(!mu)return;if(K.cm){if(!foco)kcmv(K.cm.id)}else $$('[data-vit]').forEach(e=>{const d=(K.fd[e.dataset.vit]||{}).data;if(d&&K.fd[e.dataset.vit].m)e.textContent=['pv','san','pe'].map(k=>k.toUpperCase()+' '+d[k].join('/')).join(' · ')})}
+setInterval(aoVivo,5000);
 </script>
 </body></html>
