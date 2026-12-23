@@ -32,6 +32,7 @@
       - Animação de janelas e progresso da rolagem
       - Luz nos cartões e destaque da última rolagem
       - Organização das telas: destaque único, menu e celular
+      - Avisos, dano, mesa e senha
     JavaScript (a ordem importa: os blocos de baixo estendem funções dos de cima)
        1. Núcleo: conexão, menu, agentes, ficha e campanhas
        2. Efeitos de poderes, condições, carga, histórico, busca e backup
@@ -43,6 +44,7 @@
        8. Patente, prestígio e limite de itens (Tabela 3.1)
        9. Efeitos de interface: botão, segurar, abas e cartões
       10. Menu, seções no celular e campanha ao vivo
+      11. Senha, conjurar, dano, mesa e instalação
 -->
 <html lang="pt-BR">
   <head>
@@ -50,6 +52,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>C.R.I.S. - Ordem Paranormal</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0a11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23a347ff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23c98bff'/%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="icone-192.png" />
+    <meta name="theme-color" content="#0c0a11" />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <!-- Aplica o tema salvo antes de desenhar a página -->
@@ -4349,6 +4353,120 @@ main .cmr .hp input {
     gap: 8px;
   }
 }
+
+/* ======================================================================
+   Avisos, dano, mesa e senha
+   ====================================================================== */
+.toast.avs {
+  border-color: #d6334a;
+  border-left-color: #d6334a;
+}
+.perg {
+  background: var(--lb);
+  color: var(--tx);
+  border: 1px solid var(--g2);
+  border-top: 2px solid var(--p);
+  border-radius: 10px;
+  max-width: 440px;
+  width: calc(100% - 32px);
+  padding: 22px;
+}
+.perg::backdrop {
+  background: #06040ad9;
+}
+.perg .row {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.perg p {
+  margin: 0;
+  font-size: 15px;
+}
+.lnk {
+  background: none;
+  border: 0;
+  color: var(--pl);
+  text-decoration: underline;
+}
+.dnr label {
+  flex: 1 1 130px;
+}
+.cmx {
+  display: flex;
+  gap: 6px;
+}
+main .cmr > .cmx {
+  display: flex;
+}
+.mst {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  background: var(--lb);
+  border: 1px solid var(--g);
+  border-radius: 10px;
+}
+.mst[hidden] {
+  display: none;
+}
+.mst > span {
+  flex: 1 1 200px;
+}
+.mst.vez {
+  border-color: var(--p);
+  box-shadow: 0 0 0 1px var(--p);
+}
+.msa {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2fr;
+  gap: 16px;
+  align-items: start;
+}
+.mso {
+  margin: 0;
+  padding-left: 26px;
+}
+.mso li {
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.mso li.on {
+  background: #a347ff26;
+  font-weight: 700;
+}
+.mlog {
+  margin-top: 8px;
+}
+.mlog > div {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--g);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  main .cmr > .cmx {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}
+@media (max-width: 700px) {
+  .msa {
+    grid-template-columns: 1fr;
+  }
+}
+@media screen and (max-width: 1100px) {
+  .ftabs {
+    position: relative;
+    top: 0;
+  }
+}
+@media print {
+  .mst {
+    display: none !important;
+  }
+}
     </style>
   </head>
 
@@ -4475,7 +4593,7 @@ function lerFoto(fl, max, ok, fim = () => {}) {
   im.onerror = () => {
     URL.revokeObjectURL(u);
     fim();
-    alert('Não foi possível abrir essa imagem. Use JPG, PNG ou WebP.');
+    aviso('Não foi possível abrir essa imagem. Use JPG, PNG ou WebP.');
   };
   im.onload = async () => {
     const k = Math.min(1, max / Math.max(im.width, im.height)),
@@ -4721,11 +4839,35 @@ function auth() {
           id="pw"
           type="password"
           placeholder="Senha"
-        /><button class="pr" data-a="in">Entrar</button><button data-a="up">Criar conta</button>
+        /><button class="pr" data-a="in">Entrar</button><button data-a="up">Criar conta</button
+        ><button type="button" class="lnk" data-a="esq">Esqueci a senha</button>
       </div>
     </div>`,
   );
 }
+// Cópia das fichas neste aparelho, para abrir sem internet (apagada ao sair da conta)
+let OFF = false,
+  OFB = null;
+const copiaLe = () => {
+  try {
+    const c = JSON.parse(localStorage.cris_copia);
+    return c && Array.isArray(c.f) && (!U || c.u == U.id) ? c : null;
+  } catch (x) {
+    return null;
+  }
+};
+const copiaGrava = () => {
+  try {
+    localStorage.cris_copia = JSON.stringify({ u: U.id, f: F });
+  } catch (x) {
+    copiaApaga();
+  }
+};
+const copiaApaga = () => {
+  try {
+    localStorage.removeItem('cris_copia');
+  } catch (x) {}
+};
 async function list() {
   await flush();
   if (U) {
@@ -4734,7 +4876,12 @@ async function list() {
       .from('fichas')
       .select('id,nome,data,updated_at')
       .order('updated_at', { ascending: false });
-    F = (r.data || []).filter((x) => !DEL.has(x.id));
+    OFF = !!r.error;
+    if (OFF) F = copiaLe()?.f || [];
+    else {
+      F = (r.data || []).filter((x) => !DEL.has(x.id));
+      copiaGrava();
+    }
   }
   draw(
     /* HTML */ `<div class="row">
@@ -4746,6 +4893,7 @@ async function list() {
             ><input type="file" id="imp" accept=".json" hidden /></span
         ></label>
       </div>
+      ${OFF ? `<div class="note bkpw" role="status"><b>Sem conexão.</b> ${F.length ? 'Estas são as últimas fichas salvas neste aparelho. O que você mudar só é salvo quando a internet voltar, com a página aberta.' : 'Não foi possível buscar suas fichas.'}</div>` : ''}
       <div class="cards">
         ${
           F.map(
@@ -4810,12 +4958,18 @@ function open_(r) {
   f = fixF(r.data);
   const ff = f;
   SB = { pv: f.pv[0], san: f.san[0], pe: f.pe[0] };
+  OFB = OFF ? { id, em: r.updated_at } : null;
+  MES = [];
+  MST = null;
   LIG = true;
   sb.from('membros')
-    .select('ficha_id')
+    .select('campanha_id')
     .eq('ficha_id', id)
     .then((x) => {
-      if (f === ff) LIG = !!(x.data || []).length;
+      if (f !== ff) return;
+      MES = (x.data || []).map((m) => m.campanha_id);
+      LIG = !!MES.length;
+      mesaTira();
     });
   if (/^data:/.test(f.foto || '')) {
     const v0 = f.foto;
@@ -4903,6 +5057,65 @@ function apagar(tb, i, nome, volta) {
     delete DP[i];
     DEL.delete(i);
     volta();
+  });
+}
+// Erros mais comuns do Supabase em português
+const ERROS = [
+  [/invalid login credentials/i, 'E-mail ou senha incorretos.'],
+  [
+    /failed to fetch|networkerror|load failed/i,
+    'Sem conexão com o servidor. Confira a internet e tente de novo.',
+  ],
+  [/email not confirmed/i, 'Confirme o e-mail antes de entrar.'],
+  [/already registered/i, 'Esse e-mail já tem conta. Use Entrar ou Esqueci a senha.'],
+  [/password should be|weak password/i, 'Senha fraca demais. Use pelo menos 6 caracteres.'],
+  [/different from the old/i, 'A senha nova precisa ser diferente da atual.'],
+  [
+    /token has expired|otp_expired|invalid or has expired/i,
+    'Link ou código vencido ou já usado. Peça outro e-mail.',
+  ],
+  [
+    /not authorized/i,
+    'O Supabase não envia e-mail para esse endereço. Quem administra o site precisa configurar um SMTP próprio.',
+  ],
+  [/rate limit|security purposes/i, 'Muitos pedidos seguidos. Espere um pouco e tente de novo.'],
+  [/valid email|validate email/i, 'Informe um e-mail válido.'],
+];
+const emPt = (m) => {
+  const e = ERROS.find(([re]) => re.test(m));
+  return e ? e[1] : String(m);
+};
+const dica = (m) =>
+  /column|relation|function|schema cache/i.test(m) ? m + ' (rode o schema.sql no Supabase)' : emPt(m);
+function aviso(m) {
+  $$('.toast.avs').forEach((x) => x.remove());
+  const d = document.createElement('div');
+  d.className = 'toast avs';
+  d.setAttribute('role', 'alert');
+  d.textContent = emPt(m);
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 7000);
+}
+// Pergunta de sim ou não; usa <dialog> para ficar por cima de qualquer janela aberta
+function pergunta(m, sim = 'Confirmar') {
+  return new Promise((ok) => {
+    const d = document.createElement('dialog');
+    d.className = 'perg';
+    d.innerHTML = `<p>${esc(m)}</p><div class="row"><button data-r="">Cancelar</button><button class="pr" data-r="1">${esc(sim)}</button></div>`;
+    const fim = (v) => {
+      d.remove();
+      ok(v);
+    };
+    d.onclick = (e) => {
+      if (e.target.dataset.r !== undefined) fim(e.target.dataset.r == '1');
+    };
+    d.oncancel = (e) => {
+      e.preventDefault();
+      fim(false);
+    };
+    d.onkeydown = (e) => e.stopPropagation();
+    document.body.appendChild(d);
+    d.showModal();
   });
 }
 function toast(m) {
@@ -5039,6 +5252,7 @@ function sheet() {
           ><button type="button" class="btn-print" data-print>Imprimir / PDF</button>
         </div>
       </div>
+      <div id="mst" class="mst" hidden></div>
       <div class="tabs mtb">
         ${['Status', 'Perícias', 'Ações'].map((l, i) => `<button type="button" data-mt="${i}" class="${i == MT ? 'on' : ''}">${l}</button>`).join('')}
       </div>
@@ -5415,7 +5629,7 @@ async function wact(a) {
       .insert({ nome: 'Novo agente', data: { ...blank(), nome: 'Novo agente' } })
       .select()
       .single();
-    return r.error ? alert(r.error.message) : open_(r.data);
+    return r.error ? aviso(r.error.message) : open_(r.data);
   }
   if (k == 'a') W.attr[p[2]] += +p[3];
   else if (k == 'o') {
@@ -5461,7 +5675,7 @@ async function wfinish() {
     ...c.habilidades.map((h) => ({ nome: h.nome, descrição: h.texto })),
   ];
   const r = await sb.from('fichas').insert({ nome: d.nome, data: d }).select().single();
-  if (r.error) return alert(r.error.message);
+  if (r.error) return aviso(r.error.message);
   W = null;
   open_(r.data);
 }
@@ -5488,7 +5702,7 @@ const accL = (l) =>
     .join('');
 function cls(sel) {
   const D = window.CRIS_DADOS;
-  if (!D) return alert('dados.js não encontrado (deve ficar na mesma pasta do index.html).');
+  if (!D) return aviso('dados.js não encontrado (deve ficar na mesma pasta do index.html).');
   window.csel2 = sel;
   const c = D.classes[sel];
   draw(
@@ -5882,14 +6096,12 @@ function amf(i, ov) {
   );
   if (ov) return;
   $('#amc').onclick = async () => {
-    const r = await sb
-      .from('homebrew')
-      .insert({
-        tipo: 'ameaca',
-        nome: x.nome,
-        data: { nome: x.nome, vd: x.vd, tipo: x.tipo, tamanho: x.tam, elem: x.elem },
-      });
-    if (r.error) return alert(r.error.message + ' (rode o schema.sql novo no Supabase)');
+    const r = await sb.from('homebrew').insert({
+      tipo: 'ameaca',
+      nome: x.nome,
+      data: { nome: x.nome, vd: x.vd, tipo: x.tipo, tamanho: x.tam, elem: x.elem },
+    });
+    if (r.error) return aviso(dica(r.error.message));
     hb('ameaca');
   };
 }
@@ -6045,7 +6257,7 @@ async function klist() {
         <button data-a="k:entrar">Entrar com convite</button
         ><button class="pr n" data-a="k:new">Nova Campanha</button>
       </div>
-      ${K.err ? `<p class="err">${esc(K.err)} (rode o schema.sql novo no Supabase)</p>` : ''}${K.list.length ? '' : empty('ca', 'Nenhuma campanha ainda', 'Crie a primeira em Nova Campanha.')}
+      ${K.err ? `<p class="err">${esc(dica(K.err))}</p>` : ''}${K.list.length ? '' : empty('ca', 'Nenhuma campanha ainda', 'Crie a primeira em Nova Campanha.')}
       <div class="thr">
         ${K.list
           .map(
@@ -6074,6 +6286,7 @@ async function klist() {
                           <div class="nm">${esc(c.nome)}</div>
                           <small>Jogando com ${esc(c.ficha)}</small>
                           <div>
+                            <button class="pr" data-a="k:mesa:${c.campanha_id}:${c.ficha_id}">Mesa</button>
                             <button data-a="k:pt:open:${c.ficha_id}">Abrir ficha</button>
                             <button data-a="k:pt:sair:${c.campanha_id}:${c.ficha_id}" data-hold>Sair</button>
                           </div>
@@ -6087,7 +6300,7 @@ async function klist() {
   );
 }
 function knew() {
-  if ((K.list || []).length >= 6) return alert('Limite de 6 campanhas atingido.');
+  if ((K.list || []).length >= 6) return aviso('Limite de 6 campanhas atingido.');
   const m = modal(
     /* HTML */ `<h3>Nova Campanha</h3>
       <label>Nome<input id="kn" style="width:100%" /></label
@@ -6113,13 +6326,13 @@ function knew() {
   };
   $('#ks').onclick = async () => {
     const nome = $('#kn').value.trim();
-    if (!nome) return alert('Informe o nome.');
+    if (!nome) return aviso('Informe o nome.');
     const r = await sb
       .from('campanhas')
       .insert({ nome, data: { desc: $('#kd').value, capa, agentes: [], combates: [], notas: '' } })
       .select()
       .single();
-    if (r.error) return alert(r.error.message + ' (rode o schema.sql novo no Supabase)');
+    if (r.error) return aviso(dica(r.error.message));
     m.remove();
     await kload();
     kview(r.data.id);
@@ -6191,31 +6404,34 @@ async function kview(id, tab) {
                   '<p class="mut">O nome vem do campo JOGADOR de cada ficha. Quem entra pelo convite aparece como conta conectada, com PV, SAN e PE ao vivo.</p>'
               : empty('ag', 'Nenhum jogador ainda', 'Adicione agentes para ver os jogadores.');
           })()
-        : d.combates.length
-          ? /* HTML */ `<div class="thr">
-              ${d.combates
-                .map(
-                  (c) =>
-                    /* HTML */ `<div class="tc" style="--ec:#b22222">
-                      <div class="im">${c.part.length}</div>
-                      <div class="ct">
-                        <div class="nm">${esc(c.nome)}</div>
-                        <small>Rodada ${c.rodada}</small>
-                        <div style="margin-top:6px">
-                          <button data-a="k:cm:open:${c.id}">Abrir</button>
-                          <button data-a="k:cm:del:${c.id}" data-hold>Apagar</button>
+        : K.tab == 'mesa'
+          ? '<div class="row"><input id="mrd" placeholder="Rolar para a mesa (ex.: 2d6+3)" aria-label="Dados" style="flex:1"><button class="pr" data-a="k:rolar">Rolar</button></div><p class="note">Todos na campanha veem estas rolagens. As do Escudo do Mestre continuam só suas.</p><div id="mlog" class="mlog"></div>'
+          : d.combates.length
+            ? /* HTML */ `<div class="thr">
+                ${d.combates
+                  .map(
+                    (c) =>
+                      /* HTML */ `<div class="tc" style="--ec:#b22222">
+                        <div class="im">${c.part.length}</div>
+                        <div class="ct">
+                          <div class="nm">${esc(c.nome)}</div>
+                          <small>Rodada ${c.rodada}</small>
+                          <div style="margin-top:6px">
+                            <button data-a="k:cm:open:${c.id}">Abrir</button>
+                            <button data-a="k:cm:del:${c.id}" data-hold>Apagar</button>
+                          </div>
                         </div>
-                      </div>
-                    </div>`,
-                )
-                .join('')}
-            </div>`
-          : empty('cb', 'Nenhum combate', 'Use Criar Combate.');
+                      </div>`,
+                  )
+                  .join('')}
+              </div>`
+            : empty('cb', 'Nenhum combate', 'Use Criar Combate.');
   const ac = {
     agentes: ['add', '+ Adicionar Agentes'],
     jogadores: ['conv', 'Convidar jogadores'],
     combates: ['cmb', '+ Criar Combate'],
   }[K.tab];
+  if (K.tab == 'mesa') setTimeout(mesaPux, 0);
   draw(
     /* HTML */ `<div class="row" style="margin-bottom:10px;flex-wrap:wrap">
         <button data-a="campanhas" class="n">← Campanhas</button>
@@ -6235,10 +6451,11 @@ async function kview(id, tab) {
             ['agentes', 'Agentes', ag.length],
             ['jogadores', 'Jogadores', new Set(ag.map((x) => x.data.jogador || '')).size],
             ['combates', 'Combates', d.combates.length],
+            ['mesa', 'Rolagens'],
           ]
             .map(
               ([k, l, n]) =>
-                `<button data-a="k:tab:${k}" class="${k == K.tab ? 'on' : ''}">${l} (${n})</button>`,
+                `<button data-a="k:tab:${k}" class="${k == K.tab ? 'on' : ''}">${l}${n == null ? '' : ` (${n})`}</button>`,
             )
             .join('')}
         </div>
@@ -6285,7 +6502,7 @@ function kconv() {
     ),
     grava = async (v) => {
       const r = await sb.from('campanhas').update({ convite: v }).eq('id', c.id);
-      if (r.error) return alert(r.error.message);
+      if (r.error) return aviso(r.error.message);
       c.convite = v;
       kconv();
     };
@@ -6341,7 +6558,7 @@ async function kentrar() {
       b.disabled = true;
       const r = await sb.rpc('entrar_campanha', { p_codigo: $('#kec').value, p_ficha: $('#kef').value });
       b.disabled = false;
-      if (r.error) return alert(r.error.message);
+      if (r.error) return aviso(r.error.message);
       m.remove();
       toast('Você entrou em ' + r.data);
       klist();
@@ -6464,7 +6681,10 @@ function kcmv(id) {
         data-kc="nt:${p.id}"
         placeholder="condições / notas"
         value="${esc(p.notas || '')}"
-      /><button data-a="k:cm:rm:${p.id}">✕</button>
+      /><span class="cmx"
+        ><button data-a="k:cm:dano:${p.id}">Dano</button
+        ><button data-a="k:cm:rm:${p.id}" aria-label="Remover">✕</button></span
+      >
     </div>`;
   };
   const op = (v, l, on) => `<option value="${v}" ${on ? 'selected' : ''}>${esc(l)}</option>`;
@@ -6486,7 +6706,7 @@ function kcmv(id) {
                 </optgroup>`,
             )
             .join('')}</select
-        >${K.c.id ? `<button data-a="k:open:${K.c.id}:combates" class="n">Abrir campanha</button>` : ''}<span
+        >${K.c.id ? `<button data-a="k:open:${K.c.id}:combates" class="n">Abrir campanha</button><button class="chip${K.c.data.ativo == K.cm.id ? ' on' : ''}" data-a="k:cm:ver" aria-pressed="${K.c.data.ativo == K.cm.id}" title="Os jogadores veem rodada, ordem e nomes; nunca o PV das ameaças">Jogadores veem os turnos</button>` : ''}<span
           style="flex:1"
           >Rodada <b>${+K.cm.rodada || 1}</b></span
         ><button class="pr" data-a="k:cm:next" ${n ? '' : 'disabled'}>Próximo turno →</button>
@@ -6620,6 +6840,7 @@ function kcmadd() {
             : hd
               ? [+(hd.pd || {}).Iniciativa || 1, +(hd.pb || {}).Iniciativa || 0]
               : undefined,
+          rs: rsDe(fp, hd),
           notas: '',
         });
       }
@@ -6713,15 +6934,17 @@ async function kact(a) {
   if (k == 'edit') return kedit();
   if (k == 'esc') return kesc();
   if (k == 'conv') return kconv();
+  if (k == 'rolar') return mesaRola();
+  if (k == 'mesa') return kmesa(p[2], p[3]);
   if (k == 'entrar') return kentrar();
   if (k == 'pt') {
     if (p[2] == 'sair') {
       const r = await sb.from('membros').delete().eq('campanha_id', p[3]).eq('ficha_id', p[4]);
-      if (r.error) return alert(r.error.message);
+      if (r.error) return aviso(r.error.message);
       return klist();
     }
     const r = await sb.from('fichas').select('id,nome,data').eq('id', p[3]).single();
-    return r.error ? alert(r.error.message) : open_(r.data);
+    return r.error ? aviso(r.error.message) : open_(r.data);
   }
   if (k == 'cmb') {
     const c = {
@@ -6732,6 +6955,7 @@ async function kact(a) {
       part: kag().map((x) => ({ id: uid(), tipo: 'agente', ref: x.id, nome: x.nome, ini: 0, notas: '' })),
     };
     K.c.data.combates.push(c);
+    K.c.data.ativo = c.id;
     ksave();
     return kcmv(c.id);
   }
@@ -6744,10 +6968,14 @@ async function kact(a) {
       return open_(r);
     }
     if (K.mb.includes(p[3])) {
-      if (!confirm('Remover da campanha a ficha que o jogador trouxe? Para voltar, ele precisa do convite.'))
+      if (
+        !(await pergunta(
+          'Remover da campanha a ficha que o jogador trouxe? Para voltar, ele precisa do convite.',
+        ))
+      )
         return;
       const x = await sb.from('membros').delete().eq('campanha_id', K.c.id).eq('ficha_id', p[3]);
-      if (x.error) return alert(x.error.message);
+      if (x.error) return aviso(x.error.message);
     }
     K.c.data.agentes = K.c.data.agentes.filter((i) => i != p[3]);
     ksave();
@@ -6761,6 +6989,12 @@ async function kact(a) {
       ksave();
       return kview(K.c.id, 'combates');
     }
+    if (o == 'ver') {
+      K.c.data.ativo = K.c.data.ativo == K.cm.id ? '' : K.cm.id;
+      ksave();
+      return kcmv(K.cm.id);
+    }
+    if (o == 'dano') return kdano(p[3]);
     if (o == 'add') {
       if (!HB) await loadHB();
       return kcmadd();
@@ -6918,10 +7152,10 @@ function roll(label, at, b) {
 }
 function free(s) {
   const m = s.replace(/\s/g, '').match(/^(\d*)d(\d+)([+-]\d+)?$/i);
-  if (!m) return alert('Use o formato 2d6+3');
+  if (!m) return aviso('Use o formato 2d6+3');
   const n = +m[1] || 1,
     k = +m[3] || 0;
-  if (n > 100 || +m[2] > 1000 || +m[2] < 1) return alert('Máximo de 100 dados e 1000 lados.');
+  if (n > 100 || +m[2] > 1000 || +m[2] < 1) return aviso('Máximo de 100 dados e 1000 lados.');
   const r = Array.from({ length: n }, () => 1 + Math.floor(Math.random() * m[2]));
   LOG.unshift(
     `<small>${hm()}</small> <b>${s}</b>: [${r}] ${k ? (k > 0 ? '+' : '−') + Math.abs(k) : ''} = <b>${r.reduce((a, b) => a + b, 0) + k}</b>`,
@@ -6957,6 +7191,30 @@ async function save() {
   const i = id,
     d = f,
     b = SB;
+  // ficha aberta da cópia sem internet: confere se ela mudou em outro aparelho antes de gravar por cima
+  if (OFB && OFB.id == i) {
+    const o = OFB,
+      q = await sb.from('fichas').select('updated_at').eq('id', i).single();
+    if (q.error) {
+      dirty = true;
+      clearTimeout(T);
+      T = setTimeout(save, 8000);
+      if ($('#st')) $('#st').textContent = 'sem conexão: ainda não salvo';
+      return;
+    }
+    if (
+      q.data.updated_at != o.em &&
+      !(await pergunta(
+        'Esta ficha mudou em outro aparelho enquanto você estava sem internet. Gravar a versão desta tela por cima?',
+        'Gravar por cima',
+      ))
+    ) {
+      OFB = null;
+      dirty = false;
+      return list();
+    }
+    OFB = null;
+  }
   if (LIG) await syncV();
   const v = { pv: d.pv[0], san: d.san[0], pe: d.pe[0] };
   SN++;
@@ -7021,7 +7279,7 @@ async function cat(sel) {
           ? 'Combatente'
           : csel);
   const D = window.CRIS_DADOS;
-  if (!D) return alert('dados.js não encontrado (deve ficar na mesma pasta do index.html).');
+  if (!D) return aviso('dados.js não encontrado (deve ficar na mesma pasta do index.html).');
   let m = $('#md');
   if (!m) {
     m = document.createElement('div');
@@ -7337,7 +7595,7 @@ document.addEventListener('click', async (e) => {
       String(v)
         .split('·')[0]
         .match(/\d*d\d+(?:\s*[+-]\s*\d+)?/gi);
-    return ms ? ms.forEach((x) => free(x)) : alert('Preencha o dano no formato 2d6+3');
+    return ms ? ms.forEach((x) => free(x)) : aviso('Preencha o dano no formato 2d6+3');
   }
   if (D.add) {
     f[D.add].push({});
@@ -7376,20 +7634,22 @@ document.addEventListener('click', async (e) => {
   }
   const a = D.a;
   if (a == 'list') return U ? list() : auth();
+  if (a == 'esq') return esqueci();
   if (a == 'out') {
     await flush();
     await kfl();
     await Promise.all(Object.values(DP).map((x) => x.go()));
     await sb.auth.signOut();
+    copiaApaga();
     U = null;
     return auth();
   }
   if (a == 'in' || a == 'up') {
     const c = { email: $('#em').value, password: $('#pw').value };
     const r = a == 'in' ? await sb.auth.signInWithPassword(c) : await sb.auth.signUp(c);
-    if (r.error) return alert(r.error.message);
+    if (r.error) return aviso(r.error.message);
     U = r.data.user;
-    if (a == 'up' && !r.data.session) return alert('Conta criada. Confirme o e-mail e entre.');
+    if (a == 'up' && !r.data.session) return aviso('Conta criada. Confirme o e-mail e entre.');
     return list();
   }
   if (a && a.startsWith('w:')) return wact(a);
@@ -7403,7 +7663,7 @@ document.addEventListener('click', async (e) => {
   if (a && a.startsWith('hb:')) return hb(a.slice(3));
   if (a == 'hbnew')
     return HB.length >= 50
-      ? alert('Limite de 50 itens de homebrew atingido.')
+      ? aviso('Limite de 50 itens de homebrew atingido.')
       : hbEdit(window.htab || 'ameaca');
   if (a && a.startsWith('hbedit:')) {
     const r = HB.find((x) => x.id == a.slice(7));
@@ -7428,8 +7688,8 @@ document.addEventListener('keydown', (e) => {
   if (e.key == 'Enter' && e.target.id == 'fr') free(e.target.value);
 });
 (async () => {
-  const { data } = await sb.auth.getSession();
-  U = data.session?.user;
+  const c = navigator.onLine ? null : copiaLe();
+  U = c ? { id: c.u } : (await sb.auth.getSession()).data.session?.user;
   U ? list() : auth();
 })();
     </script>
@@ -7689,7 +7949,7 @@ function nexCmp(a, b) {
 }
 function nexModal() {
   if (!CLS[f.classe])
-    return alert('Escolha uma classe (Combatente, Especialista ou Ocultista) para comparar.');
+    return aviso('Escolha uma classe (Combatente, Especialista ou Ocultista) para comparar.');
   const sel = (id, v) =>
     `<select id="${id}">${NEX.map((n) => `<option ${n == v ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
   const rows = NEX.map((n) => {
@@ -7738,7 +7998,7 @@ function nexModal() {
 async function backupTodos() {
   await flush();
   const r = await sb.from('fichas').select('nome,data');
-  if (r.error) return alert(r.error.message);
+  if (r.error) return aviso(r.error.message);
   download('cris-backup-' + new Date().toISOString().slice(0, 10) + '.json', {
     cris: 'backup',
     agentes: (r.data || []).map((x) => x.data),
@@ -7932,7 +8192,7 @@ document.addEventListener(
         );
       if (!arr.length) throw new Error('o arquivo não tem nenhuma ficha válida');
       if (arr.length > 60) throw new Error('o arquivo tem ' + arr.length + ' fichas (máximo 60)');
-      if (arr.length > 1 && !confirm('Importar ' + arr.length + ' agentes como novas fichas?')) {
+      if (arr.length > 1 && !(await pergunta('Importar ' + arr.length + ' agentes como novas fichas?'))) {
         e.target.value = '';
         return;
       }
@@ -7949,7 +8209,7 @@ document.addEventListener(
       e.target.value = '';
       list();
     } catch (x) {
-      alert('Falha ao importar: ' + (x.message || x));
+      aviso('Falha ao importar: ' + (x.message || x));
     }
   },
   true,
@@ -8433,7 +8693,7 @@ function hbEdit(tipo, row, sub) {
 }
 async function hbSave() {
   const data = JSON.parse(JSON.stringify(HF));
-  if (!String(data.nome || '').trim()) return alert('Informe o nome.');
+  if (!String(data.nome || '').trim()) return aviso('Informe o nome.');
   ['desl2', 'peradd', 'melh'].forEach((k) => {
     if (Array.isArray(data[k]))
       data[k] = data[k].filter((r) => r && Object.values(r).some((v) => v !== '' && v != null));
@@ -8442,7 +8702,7 @@ async function hbSave() {
     data.sub = HFs;
     data.crit = data.crit === '' ? '' : data.crit;
   }
-  if (!HFr && HB && HB.length >= 50) return alert('Limite de 50 itens de homebrew atingido.');
+  if (!HFr && HB && HB.length >= 50) return aviso('Limite de 50 itens de homebrew atingido.');
   const b = $('#hbsv');
   if (b) b.disabled = true;
   for (const k of ['img', 'imgf']) if (data[k]) data[k] = await fotoSobe(data[k]);
@@ -8454,7 +8714,7 @@ async function hbSave() {
     : await sb.from('homebrew').insert({ tipo: HFt, nome: data.nome, data });
   if (r.error) {
     if (b) b.disabled = false;
-    return alert(r.error.message + ' (rode o schema.sql novo no Supabase)');
+    return aviso(dica(r.error.message));
   }
   hb(HFt);
 }
@@ -8532,7 +8792,7 @@ async function hb(tipo = 'ameaca') {
         <h2 style="flex:1;margin:0">Homebrew <small class="mut">${HB.length}/50</small></h2>
         <button class="pr n" data-a="hbnew">${tipo == 'item' ? 'Adicionar ' + ISG[sub] : 'Adicionar'}</button>
       </div>
-      ${HBE ? `<p class="err">${esc(HBE)} (rode o schema.sql novo no Supabase)</p>` : ''}
+      ${HBE ? `<p class="err">${esc(dica(HBE))}</p>` : ''}
       <div class="tabs">
         ${Object.entries(HBN)
           .map(([k, l]) => `<button data-a="hb:${k}" class="${k == tipo ? 'on' : ''}">${l}</button>`)
@@ -8772,7 +9032,7 @@ document.addEventListener('change', async (e) => {
     toast(a.length + ' item(ns) importado(s)');
     hb(a[0].tipo);
   } catch (x) {
-    alert('Falha ao importar: ' + (x.message || x));
+    aviso('Falha ao importar: ' + (x.message || x));
   }
   e.target.value = '';
 });
@@ -8798,16 +9058,16 @@ document.addEventListener('click', async (e) => {
   if (D.hdup !== undefined) {
     const r = (HB || []).find((x) => x.id == D.hdup);
     if (!r) return;
-    if (HB.length >= 50) return alert('Limite de 50 itens de homebrew atingido.');
+    if (HB.length >= 50) return aviso('Limite de 50 itens de homebrew atingido.');
     const nome = (r.nome + ' (cópia)').slice(0, 80),
       s = await sb.from('homebrew').insert({ tipo: r.tipo, nome, data: { ...r.data, nome } });
-    if (s.error) return alert(s.error.message);
+    if (s.error) return aviso(s.error.message);
     toast('Duplicado: ' + nome);
     return hb(r.tipo);
   }
   if (!f) return;
   if (D.rest !== undefined) {
-    if (!confirm('Restaurar PV, SAN e PE atuais para os máximos?')) return;
+    if (!(await pergunta('Restaurar PV, SAN e PE atuais para os máximos?'))) return;
     ['pv', 'san', 'pe'].forEach((k) => {
       f[k][0] = f[k][1];
       const i = $(`[data-k="${k}.0"]`);
@@ -8822,7 +9082,7 @@ document.addEventListener('click', async (e) => {
   if (D.fimc !== undefined) {
     const c = f.cond || [];
     if (!c.length) return toast('Nenhuma condição marcada.');
-    if (!confirm('Fim de cena: remover as condições marcadas (' + c.join(', ') + ')?')) return;
+    if (!(await pergunta('Fim de cena: remover as condições marcadas (' + c.join(', ') + ')?'))) return;
     f.cond = [];
     condRender();
     sv();
@@ -8966,7 +9226,7 @@ modal = function (h) {
         e.preventDefault();
         const r = F.find((x) => x.id == b.dataset.dup);
         if (!r) return;
-        if (F.length >= 60) return alert('Muitas fichas: apague algumas antes de duplicar.');
+        if (F.length >= 60) return aviso('Muitas fichas: apague algumas antes de duplicar.');
         b.disabled = true;
         const nome = ((r.nome || 'Sem nome') + ' (cópia)').slice(0, 80),
           d = JSON.parse(JSON.stringify(r.data || {}));
@@ -8974,7 +9234,7 @@ modal = function (h) {
         const x = await sb.from('fichas').insert({ nome, data: d }).select().single();
         if (x.error) {
           b.disabled = false;
-          return alert(x.error.message);
+          return aviso(x.error.message);
         }
         toast('Ficha duplicada');
         return list();
@@ -9052,6 +9312,15 @@ modal = function (h) {
           'beforeend',
           `<button type="button" class="pr" data-atk="${esc(i)}">🎲 Atacar</button>`,
         );
+      });
+    if (tab == 'rit')
+      document.querySelectorAll('#pn details').forEach((it) => {
+        const x = it.querySelector('[data-rm^="rit."]');
+        if (x)
+          it.querySelector('summary').insertAdjacentHTML(
+            'beforeend',
+            `<button type="button" class="pr" data-conj="${esc(x.dataset.rm.split('.')[1])}">Conjurar</button>`,
+          );
       });
     return r;
   };
@@ -9459,8 +9728,11 @@ async function aoVivo() {
   if (document.hidden || !U || $('#hm')) return;
   if ($('.cols') && f) {
     if (LIG && !dirty) await syncV();
+    if (MES.length) await mesaTira();
     return;
   }
+  if ($('#msa')) return mesaPag();
+  if ($('#mlog')) await mesaPux();
   const c = K.c,
     ocup = () => aN || Object.keys(AD).length;
   if (!c || !c.id || !(c.convite || (K.mb || []).length) || !$('[data-vit],.cmr,.tbar') || ocup()) return;
@@ -9499,6 +9771,474 @@ async function aoVivo() {
     });
 }
 setInterval(aoVivo, 5000);
+    </script>
+
+    <!-- JavaScript 11: Senha, conjurar, dano, mesa e instalação -->
+    <script>
+/* ======================================================================
+   11. Senha, conjurar, dano, mesa e instalação
+   ====================================================================== */
+
+/* Esqueci a senha: o e-mail traz um link. Colar o link aqui funciona até com o index.html aberto direto do computador */
+function esqueci() {
+  const m = modal(
+      /* HTML */ `<h3>Esqueci a senha</h3>
+        <label
+          >E-mail<input
+            id="ese"
+            type="email"
+            autocomplete="email"
+            value="${esc($('#em') ? $('#em').value : '')}"
+        /></label>
+        <div class="row"><button class="pr" id="esb">Enviar e-mail</button></div>
+        <h4>JÁ RECEBI O E-MAIL</h4>
+        <p class="mut">
+          Copie o endereço do link do e-mail, sem abrir, e cole abaixo. Se vier um código, cole o código.
+        </p>
+        <label>Link ou código<input id="esl" autocomplete="one-time-code" /></label
+        ><label style="margin-top:8px"
+          >Nova senha<input id="esn" type="password" autocomplete="new-password" minlength="6"
+        /></label>
+        <div class="row"><button data-x="1">Fechar</button><button id="ess">Trocar senha</button></div>`,
+    ),
+    em = () => $('#ese').value.trim();
+  $('#esb').onclick = async () => {
+    if (!em()) return aviso('Informe o e-mail.');
+    const b = $('#esb');
+    b.disabled = true;
+    const r = await sb.auth.resetPasswordForEmail(
+      em(),
+      /^http/.test(location.protocol) ? { redirectTo: location.origin + location.pathname } : {},
+    );
+    b.disabled = false;
+    r.error ? aviso(r.error.message) : toast('Se esse e-mail tiver conta, a mensagem chega em instantes.');
+  };
+  $('#ess').onclick = async () => {
+    const v = $('#esl').value.trim(),
+      s = $('#esn').value;
+    if (!v) return aviso('Cole o link ou o código do e-mail.');
+    if (s.length < 6) return aviso('A senha precisa de pelo menos 6 caracteres.');
+    const t = tokenDe(v);
+    if (!t && !em()) return aviso('Informe o e-mail da conta.');
+    const b = $('#ess');
+    b.disabled = true;
+    const r = await sb.auth.verifyOtp(
+      t ? { token_hash: t, type: 'recovery' } : { email: em(), token: v, type: 'recovery' },
+    );
+    if (r.error) {
+      b.disabled = false;
+      return aviso(r.error.message);
+    }
+    U = r.data.user;
+    m.remove();
+    await trocaSenha(s);
+  };
+}
+function tokenDe(v) {
+  try {
+    let u = new URL(v);
+    if (/(^|\.)google\./.test(u.hostname) && u.searchParams.get('q')) u = new URL(u.searchParams.get('q'));
+    return u.searchParams.get('token_hash') || u.searchParams.get('token');
+  } catch (x) {
+    return null;
+  }
+}
+async function trocaSenha(s) {
+  const r = await sb.auth.updateUser({ password: s });
+  if (r.error) {
+    aviso(r.error.message);
+    return novaSenha();
+  }
+  toast('Senha trocada.');
+  list();
+}
+function novaSenha() {
+  const m = modal(
+    `<h3>Nova senha</h3><label>Nova senha<input id="nsn" type="password" autocomplete="new-password" minlength="6"></label><div class="row"><button class="pr" id="nsb">Salvar senha</button></div>`,
+  );
+  $('#nsb').onclick = () => {
+    const s = $('#nsn').value;
+    if (s.length < 6) return aviso('A senha precisa de pelo menos 6 caracteres.');
+    m.remove();
+    trocaSenha(s);
+  };
+}
+sb.auth.onAuthStateChange((ev, s) => {
+  if (ev == 'PASSWORD_RECOVERY')
+    setTimeout(() => {
+      U = s.user;
+      novaSenha();
+    }, 0);
+});
+
+/* Rola "2d6+3" e devolve o texto e o total */
+function dado(s) {
+  const m = String(s || '')
+    .replace(/\s/g, '')
+    .match(/^(\d*)d(\d+)([+-]\d+)?$/i);
+  if (!m) return null;
+  const n = +m[1] || 1,
+    l = +m[2],
+    b = +m[3] || 0;
+  if (n > 100 || l > 1000 || l < 1) return null;
+  const q = Array.from({ length: n }, () => 1 + Math.floor(Math.random() * l)),
+    t = q.reduce((a, x) => a + x, 0) + b;
+  return {
+    t,
+    txt: `${n}d${l}${b ? (b > 0 ? '+' : '−') + Math.abs(b) : ''}: [${q}]${b ? (b > 0 ? ' + ' : ' − ') + Math.abs(b) : ''} = ${t}`,
+  };
+}
+
+/* Conjurar ritual. Custo pelo círculo (1, 3, 6 e 10 PE) mais o extra escrito no texto do ritual; editável, porque poderes e itens mudam o custo */
+const PEC = [0, 1, 3, 6, 10];
+function conjurar(i) {
+  const it = f.rit[i];
+  if (!it) return;
+  const ct = ((window.CRIS_DADOS || {}).rituais || []).find((x) => nrm(x.nome) == nrm(it.nome)),
+    tx = (it.efeito || '') + '\n' + (ct ? ct.efeito || '' : ''),
+    base = PEC[parseInt(it['círculo'])] || 0,
+    ex = (n) => {
+      const m = tx.match(new RegExp(n + '\\s*\\(\\+\\s*(\\d+)\\s*PE', 'i'));
+      return m ? +m[1] : null;
+    },
+    V = [
+      ['normal', 'Normal', 0],
+      ['discente', 'Discente', ex('Discente')],
+      ['verdadeiro', 'Verdadeiro', ex('Verdadeiro')],
+    ].filter(([k, , e]) => k == 'normal' || e != null || it[k]);
+  const m = modal(
+      /* HTML */ `<h3>${esc(it.nome || 'Ritual')}</h3>
+        <label
+          >Versão<select id="cjv">
+            ${V.map(([k, l, e]) => `<option value="${k}">${l}${e ? ` (+${e} PE)` : ''}${it[k] ? ' · ' + esc(it[k]) : ''}</option>`).join('')}
+          </select></label
+        ><label style="margin-top:8px">Custo em PE<input id="cjc" type="number" min="0" /></label>
+        <p id="cjn" class="note" role="status"></p>
+        <div class="row">
+          <button data-x="1">Cancelar</button><button class="pr" id="cjb">Conjurar</button>
+        </div>`,
+    ),
+    cu = () => Math.max(0, Math.trunc(+$('#cjc').value || 0)),
+    nota = () => {
+      const c = cu(),
+        tem = +f.pe[0] || 0,
+        lim = parseInt(f.pet) || 0;
+      $('#cjn').textContent =
+        `Você tem ${tem} PE${c <= tem ? ', fica com ' + (tem - c) : ': faltam ' + (c - tem)}.${lim && c > lim ? ` Passa do seu limite de ${lim} PE por turno.` : ''}`;
+      $('#cjb').disabled = c > tem;
+    },
+    muda = () => {
+      $('#cjc').value = base + (V.find((x) => x[0] == $('#cjv').value)[2] || 0);
+      nota();
+    };
+  $('#cjv').onchange = muda;
+  $('#cjc').oninput = nota;
+  muda();
+  $('#cjb').onclick = () => {
+    const c = cu(),
+      [k, l] = V.find((x) => x[0] == $('#cjv').value);
+    if (c > (+f.pe[0] || 0)) return;
+    m.remove();
+    f.pe[0] = (+f.pe[0] || 0) - c;
+    const inp = $('[data-k="pe.0"]');
+    if (inp) inp.value = f.pe[0];
+    upd();
+    sv();
+    (String(it[k] || '').match(/\d*d\d+(?:\s*[+-]\s*\d+)?/gi) || []).forEach((x) => free(x));
+    LOG.unshift(
+      `<small>${hm()}</small> <b>${esc(it.nome || 'Ritual')}</b>${k == 'normal' ? '' : ' (' + l + ')'}: conjurado por ${c} PE${f.dt ? ' · DT ' + esc(f.dt) : ''}`,
+    );
+    logr();
+  };
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-conj]');
+  if (b) conjurar(+b.dataset.conj);
+});
+
+/* Dano no combate, com resistências (subtrai), vulnerabilidades (dobra) e imunidades (zera). O valor final é editável */
+function rsDe(fp, hd) {
+  const l = (a) => (Array.isArray(a) ? a : [a]).filter(Boolean).join('; ');
+  if (fp) return { res: fp.res, vuln: fp.vuln, imun: fp.imun };
+  if (hd)
+    return {
+      res: l([
+        Object.entries(hd.res || {})
+          .filter(([, v]) => +v > 0)
+          .map(([k, v]) => k + ' ' + v)
+          .join('; '),
+        hd.resist,
+      ]),
+      vuln: l(hd.vuln),
+      imun: l([l(hd.imun), hd.imunx]),
+    };
+}
+function rsPart(p) {
+  if (p.tipo == 'agente') return { res: (K.fd[p.ref] || { data: {} }).data.res };
+  if (p.rs) return p.rs;
+  const n = nrm(p.nome).replace(/ \d+$/, ''),
+    a = p.tipo == 'ameaca' && ((window.CRIS_DADOS || {}).ameacas || []).find((x) => nrm(x.nome) == n);
+  return a ? rsDe((window.CRIS_FICHAS || {})[a.slug] || {}) : {};
+}
+function danoFinal(v, tipo, rs) {
+  const t = nrm(tipo),
+    it = (s) =>
+      String(s || '')
+        .split(/[;,\n]| e /)
+        .map((x) =>
+          nrm(x)
+            .replace(/^(resistencia|vulnerabilidade|imunidade) (a|ao) /, '')
+            .replace(/^dano de /, ''),
+        )
+        .filter(Boolean),
+    bate = (x) => x == 'dano' || (t && x == t);
+  if (it(rs.imun).some(bate)) return { v: 0, txt: 'imune' };
+  const vu = it(rs.vuln).some(bate),
+    rd = Math.max(
+      0,
+      ...it(rs.res).map((x) => {
+        const m = x.match(/^(.*?)\s*:?\s*(\d+)$/);
+        return m && (!m[1] || bate(m[1])) ? +m[2] : 0;
+      }),
+    ),
+    b = vu ? v * 2 : v;
+  return {
+    v: Math.max(0, b - rd),
+    txt: [vu && `vulnerável: ${v} × 2`, rd && 'resistência ' + rd].filter(Boolean).join(' · '),
+  };
+}
+function kdano(pid) {
+  const p = K.cm.part.find((x) => x.id == pid);
+  if (!p) return;
+  const rs = rsPart(p),
+    ag = p.tipo == 'agente' ? K.fd[p.ref] : null,
+    limpo = (s) => (s && !/^[—?]$/.test(String(s).trim()) ? s : '');
+  const m = modal(
+    /* HTML */ `<h3>Dano em ${esc(ag ? ag.nome : p.nome)}</h3>
+      <div class="row dnr">
+        <label>Dano ou dados<input id="dnv" placeholder="12 ou 2d8+5" /></label
+        ><label
+          >Tipo<select id="dnt">
+            <option value="">sem tipo</option>
+            ${DMGT.map((t) => `<option>${t}</option>`).join('')}
+          </select></label
+        ><label>Perde de PV<input id="dnf" type="number" min="0" /></label>
+      </div>
+      <p id="dnn" class="note" role="status"></p>
+      ${[
+        ['Resistências', rs.res],
+        ['Vulnerabilidades', rs.vuln],
+        ['Imunidades', rs.imun],
+      ]
+        .filter((x) => limpo(x[1]))
+        .map(([l, s]) => `<p class="mut" style="margin:4px 0">${l}: ${esc(s)}</p>`)
+        .join('')}
+      <div class="row">
+        <button data-x="1">Cancelar</button><button class="pr" id="dnb">Aplicar</button>
+      </div>`,
+  );
+  let rol = null;
+  const calc = () => {
+      const s = $('#dnv').value.trim(),
+        nu = /^\d+$/.test(s);
+      if (!s || (!nu && !(rol && rol.s == s))) {
+        $('#dnf').value = '';
+        $('#dnn').textContent = s && !nu ? 'Saia do campo para rolar os dados.' : '';
+        return;
+      }
+      const v = nu ? +s : rol.d.t,
+        x = danoFinal(v, $('#dnt').value, rs);
+      $('#dnf').value = x.v;
+      $('#dnn').textContent = [nu ? '' : rol.d.txt, x.txt].filter(Boolean).join(' · ');
+    },
+    rola = () => {
+      const s = $('#dnv').value.trim();
+      if (s && !/^\d+$/.test(s) && !(rol && rol.s == s)) {
+        const d = dado(s);
+        if (!d) return aviso('Use um número ou dados no formato 2d6+3.');
+        rol = { s, d };
+      }
+      calc();
+    };
+  $('#dnv').oninput = calc;
+  $('#dnv').onchange = rola;
+  $('#dnt').onchange = rola;
+  $('#dnb').onclick = () => {
+    if ($('#dnf').value === '') {
+      rola();
+      if ($('#dnf').value === '') return;
+      if (!/^\d+$/.test($('#dnv').value.trim())) return;
+    }
+    const n = Math.max(0, Math.trunc(+$('#dnf').value || 0));
+    m.remove();
+    if (n) kact('k:cm:hp:' + p.id + ':pv:-' + n);
+    toast((ag ? ag.nome : p.nome) + ': −' + n + ' PV');
+  };
+}
+
+/* Mesa: turnos e rolagens que todos na campanha veem */
+var MES = [],
+  MST = null;
+const mesaLog = (L) =>
+  L.length
+    ? L.map(
+        (x) =>
+          `<div><small>${esc(new Date(x.em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }))}</small> <b>${esc(x.quem)}</b> ${esc(x.texto)}</div>`,
+      ).join('')
+    : '<p class="mut">Nenhuma rolagem ainda.</p>';
+const mesaVez = (d) => {
+  const o = (d && d.ordem) || [];
+  return o.length ? o[Math.min(Math.max(0, Math.trunc(+d.turno || 0)), o.length - 1)] : null;
+};
+const mesaPub = () => {
+  try {
+    return localStorage.cris_mesa != '0';
+  } catch (x) {
+    return true;
+  }
+};
+async function mesaPux() {
+  const c = K.c;
+  if (!c || !c.id) return;
+  const r = await sb.rpc('mesa', { p_campanha: c.id }),
+    e = $('#mlog');
+  if (e && K.c === c)
+    e.innerHTML = r.error ? `<p class="err">${esc(dica(r.error.message))}</p>` : mesaLog(r.data.rolagens);
+}
+async function mesaRola() {
+  const i = $('#mrd'),
+    d = dado(i.value);
+  if (!d) return aviso('Use o formato 2d6+3');
+  const r = await sb.rpc('rolar_mesa', { p_campanha: K.c.id, p_ficha: null, p_texto: d.txt });
+  r.error ? aviso(r.error.message) : mesaPux();
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key == 'Enter' && e.target.id == 'mrd') mesaRola();
+});
+async function mesaTira() {
+  const e = $('#mst'),
+    d = f;
+  if (!e || !MES.length) return;
+  const L = (await Promise.all(MES.map((c) => sb.rpc('mesa', { p_campanha: c }))))
+      .map((r, i) => (r.error ? null : { ...r.data, id: MES[i] }))
+      .filter(Boolean),
+    x = L.find((y) => y.ordem) || L[0],
+    el = $('#mst');
+  if (!x || !el || f !== d) return;
+  const v = mesaVez(x),
+    meu = !!(v && v.meu);
+  if (meu && !(MST && MST.meu && MST.r == x.rodada)) toast('É a sua vez!');
+  MST = { meu, r: x.rodada };
+  el.hidden = false;
+  el.classList.toggle('vez', meu);
+  const h = `<span><b>${esc(x.nome)}</b>${v ? ` · Rodada ${+x.rodada || 1} · ${meu ? '<b>Sua vez!</b>' : 'Turno: ' + esc(v.nome)}` : ''}</span><button type="button" class="chip${mesaPub() ? ' on' : ''}" id="mpb" aria-pressed="${mesaPub()}">Mostrar minhas rolagens à mesa</button><button type="button" data-a="k:mesa:${x.id}:${id}">Ver mesa</button>`;
+  if (el.dataset.h != h) {
+    el.innerHTML = h;
+    el.dataset.h = h;
+  }
+}
+document.addEventListener('click', (e) => {
+  if (e.target.id != 'mpb') return;
+  const on = !mesaPub();
+  try {
+    localStorage.cris_mesa = on ? '1' : '0';
+  } catch (x) {}
+  e.target.classList.toggle('on', on);
+  e.target.setAttribute('aria-pressed', on);
+  $('#mst').dataset.h = '';
+});
+let MSA = null;
+async function kmesa(c, fi) {
+  await flush();
+  NV = 'campanhas';
+  MSA = { c, fi };
+  K.c = null;
+  K.cm = null;
+  skel();
+  const r = await sb.rpc('mesa', { p_campanha: c });
+  if (r.error) {
+    aviso(r.error.message);
+    return klist();
+  }
+  draw(
+    /* HTML */ `<div class="row">
+        <button data-a="campanhas" class="n">← Campanhas</button>
+        <h2 style="flex:1;margin:0">${esc(r.data.nome)}</h2>
+        <button class="pr" data-a="k:pt:open:${esc(fi)}">Abrir minha ficha</button>
+      </div>
+      <div id="msa" class="msa"></div>`,
+  );
+  mesaDes(r.data);
+}
+function mesaDes(d) {
+  const v = mesaVez(d),
+    e = $('#msa');
+  if (!e) return;
+  e.innerHTML = /* HTML */ `<section>
+      <h4 style="margin-top:0">TURNOS</h4>
+      ${v ? `<p>Rodada <b>${+d.rodada || 1}</b></p><ol class="mso">${d.ordem.map((x) => `<li class="${x === v ? 'on' : ''}" ${x === v ? 'aria-current="true"' : ''}>${esc(x.nome)}${x.meu ? ' <small class="mut">(você)</small>' : ''}</li>`).join('')}</ol>` : '<p class="mut">Nenhum combate acontecendo.</p>'}
+    </section>
+    <section>
+      <h4 style="margin-top:0">ROLAGENS DA MESA</h4>
+      <div class="mlog">${mesaLog(d.rolagens)}</div>
+    </section>`;
+}
+async function mesaPag() {
+  const m = MSA,
+    r = await sb.rpc('mesa', { p_campanha: m.c });
+  if (!r.error && MSA === m) mesaDes(r.data);
+}
+// Manda à mesa as rolagens novas da ficha (espera o fim do clique, porque a DT e o crítico são acrescentados depois)
+let LOGN = LOG.length,
+  mT;
+const _logr = logr;
+logr = function () {
+  _logr();
+  clearTimeout(mT);
+  const d = f,
+    i = id;
+  mT = setTimeout(() => {
+    const n = LOG.length - LOGN;
+    LOGN = LOG.length;
+    if (n <= 0 || !U || !MES.length || f !== d || !mesaPub()) return;
+    LOG.slice(0, n)
+      .reverse()
+      .forEach((h) => {
+        const t = new DOMParser()
+          .parseFromString(h, 'text/html')
+          .body.textContent.replace(/^\d\d:\d\d\s*/, '');
+        if (/ = |conjurado/.test(t))
+          MES.forEach((c) =>
+            sb
+              .rpc('rolar_mesa', { p_campanha: c, p_ficha: i, p_texto: t })
+              .then((r) => r.error && console.warn(r.error.message)),
+          );
+      });
+  }, 0);
+};
+
+/* Quando a internet volta: recupera a sessão e salva o que ficou pendente */
+addEventListener('online', async () => {
+  if (!OFF) return;
+  const s = (await sb.auth.getSession()).data.session;
+  if (!s) return aviso('A internet voltou, mas a sessão venceu. Entre de novo para salvar.');
+  U = s.user;
+  OFF = false;
+  if (dirty) {
+    clearTimeout(T);
+    await save();
+  }
+  toast('Conexão de volta.');
+  if ($('.cards')) list();
+});
+/* Instalar no celular e abrir sem internet: só em site publicado (http/https), não com o arquivo aberto do computador */
+if (/^http/.test(location.protocol) && 'serviceWorker' in navigator) {
+  const l = document.createElement('link');
+  l.rel = 'manifest';
+  l.href = 'manifest.json';
+  document.head.append(l);
+  navigator.serviceWorker.register('sw.js').catch((x) => console.warn('sw.js:', x.message));
+}
     </script>
   </body>
 </html>

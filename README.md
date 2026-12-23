@@ -9,6 +9,9 @@ Ficha de agente, consulta de ameaças, rituais e itens para **Ordem Paranormal R
 - `index.html`: o app inteiro (ficha, combate, campanhas, homebrew, busca).
 - `efeitos.css` / `efeitos.js`: efeitos visuais usados pelo app.
 - `efeitos-demo.html`: página de demonstração dos efeitos.
+- `schema.sql`: cria o banco inteiro (tabelas, permissões, funções e espaço das fotos).
+- `sw.js`, `manifest.json` e `icone-*.png`: instalar no celular e abrir sem internet.
+- `exemplos/`: modelos fictícios dos arquivos de dados.
 
 ## O que não tem aqui
 
@@ -23,8 +26,14 @@ Sem esses arquivos, o app abre mas não carrega o conteúdo. Para rodar com dado
 
 ## Banco de dados
 
-O app usa Supabase para salvar fichas, homebrew e campanhas. A chave pública fica em `config.js`. Ative RLS nas tabelas antes de usar, senão qualquer pessoa com o site lê os dados.
+O app usa Supabase para salvar fichas, homebrew e campanhas. Para montar o seu:
+
+1. Crie um projeto no Supabase, abra o SQL Editor, cole o `schema.sql` inteiro e rode uma vez. Ele já ativa o RLS: cada conta só enxerga o que é dela.
+2. Coloque a URL e a chave pública (publishable) no `config.js`. Nunca use a chave `service_role` no site.
+3. Para "Esqueci a senha" funcionar para todos, configure um SMTP próprio em Authentication. O e-mail padrão do Supabase só envia para a equipe do projeto.
 
 ## Uso
 
 Abra `index.html` no navegador, ou publique a pasta com GitHub Pages.
+
+Instalar no celular e abrir sem internet só funcionam com o site publicado em https, não com o arquivo aberto direto do computador.
