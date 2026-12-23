@@ -37,6 +37,11 @@ O app usa Supabase para salvar fichas, homebrew e campanhas. Para montar o seu:
 
 Abra `index.html` no navegador, ou publique a pasta com GitHub Pages.
 
+- **Vários aparelhos:** a mesma ficha ou campanha pode ficar aberta em mais de um. O app junta as mudanças; se os dois mudarem o mesmo campo, fica o da tela e ele avisa.
+- **Backup:** em Agentes, "Backup completo" guarda agentes, homebrew e campanhas num arquivo só, com as fotos. "Importar" traz tudo de volta como cópias novas.
+- **Tela da mesa:** o botão na campanha abre uma janela para a TV ou para compartilhar, só com o que todos podem ver.
+- **Conta:** trocar senha, apagar fotos sem uso, sair e apagar a conta ficam no botão "Conta".
+
 Instalar no celular e abrir sem internet só funcionam com o site publicado em https, não com o arquivo aberto direto do computador.
 
 Opcional: imagens das ameaças em `img/ameacas/<slug>-profile.webp`, com o `slug` de cada ameaça do `dados.js`.
@@ -47,6 +52,9 @@ Com o Node 22 ou mais novo e o Edge, Chrome ou Brave instalado:
 
 ```
 node testes/rodar.mjs
+node testes/rodar.mjs combate
 ```
+
+Com uma palavra no fim, roda só os testes que têm essa palavra no nome.
 
 Abre o app num navegador invisível, no tamanho de PC e de celular, e usa um banco de mentira na memória. Não toca no seu Supabase nem precisa de internet.

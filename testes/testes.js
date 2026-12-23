@@ -218,6 +218,7 @@ window.TESTES = (() => {
     await manda(JSON.stringify({ nome: 'Uma' }));
     await manda(JSON.stringify({ agentes: [{ nome: 'A', pv: 'x' }, { nome: 'B' }] }));
     await responde(true);
+    await ate(() => F.length == 3, 'importar as duas');
     igual(F.map((x) => x.nome).sort(), ['A', 'B', 'Uma']);
     avisos();
     await manda('isto não é json');
@@ -247,6 +248,7 @@ window.TESTES = (() => {
     await clica('#cadd');
     sorte(10);
     await clica('[data-a="k:cm:roll"]');
+    await responde(false);
     igual(kord().map((p) => [p.nome, p.ini]), [['Ameaça 1', 15], ['Bia 2', 10]]);
     igual(K.c.data.ativo, K.cm.id, 'jogadores veem depois da iniciativa');
     const am = K.cm.part[1],
@@ -321,6 +323,7 @@ window.TESTES = (() => {
     escreve('#csec', true);
     await clica('#cadd');
     await clica('[data-a="k:cm:roll"]');
+    await responde(false);
     K.c.data.notas = 'SEGREDO';
     ksave();
     await kfl();
@@ -555,11 +558,29 @@ window.TESTES = (() => {
       if (t == 'ameaca') hbFicha(HB[0]);
       hbEdit(t, HB[0], s);
     }
-    await espera(200);
+    const camp = {
+      desc: 'x', capa: 'x', notas: 'x', ativo: 'x', agentes: ['x'], proxima: { quando: 'x', obs: 'x' },
+      sessoes: [{ id: 'x', titulo: 'x', texto: 'x', priv: 'x', d: 'x', pub: 'x' }],
+      pistas: [{ id: 'x', titulo: 'x', texto: 'x', img: 'x', pub: 'x', so: 'x', para: ['x'], per: 'x', dt: 'x' }],
+      combates: [{ id: 'x', nome: 'x', rodada: 'x', turno: 'x', part: [{ id: 'x', tipo: 'ameaca', nome: 'x', ini: 'x', pv: ['x', 'x'], df: 'x', pi: ['x', 'x'], rs: { res: 'x' }, notas: 'x', cond: ['x'], ata: ['x'] }], ef: [{ id: 'x', nome: 'x', alvo: 'x', em: 'x', rest: 'x', t: 'x' }] }],
+    };
+    importa({ cris: 'backup', campanhas: [{ nome: mau('campanha'), data: enche(camp, 'campanha') }] });
+    await responde(true);
+    await kload();
+    for (const t of ['agentes', 'combates', 'mesa', 'sessoes', 'pistas']) await kview(K.list[0].id, t);
+    await kview(K.list[0].id, 'combates');
+    await kact('k:cm:open:' + K.c.data.combates[0].id);
+    const pt = K.cm.part[0].id;
+    for (const o of ['cond', 'dano', 'area']) {
+      await kact('k:cm:' + o + ':' + pt);
+      q('#hm')?.remove();
+    }
+    await busca('x');
+    await espera(300);
     igual([...new Set(window.__campos)], []);
   });
 
-  teste('Sem internet: abre a cópia e pergunta antes de gravar por cima', async () => {
+  teste('Sem internet: abre a cópia e, quando volta, junta com o que mudou', async () => {
     const id = await ficha('Ana');
     await list();
     __rede = false;
@@ -568,12 +589,16 @@ window.TESTES = (() => {
     await clica('.card[data-open]');
     escreve('[data-k="origem"]', 'sem rede');
     await flush();
-    certo(dirty, 'achou que salvou');
+    certo(FILA.size == 1 && /sem conexão/.test(q('#st').textContent), 'achou que salvou');
+    await list();
+    igual(F[0].data.origem, 'sem rede', 'a lista esqueceu a mudança');
+    await clica('.card[data-open]');
+    banco(id).data.jogador = 'mudou no outro';
     banco(id).updated_at = '2099-01-01';
     __rede = true;
-    save();
-    await responde(true);
-    igual(banco(id).data.origem, 'sem rede');
+    retenta();
+    await flush();
+    igual([banco(id).data.origem, banco(id).data.jogador, FILA.size], ['sem rede', 'mudou no outro', 0]);
     OFF = false;
   });
 
@@ -604,23 +629,702 @@ window.TESTES = (() => {
     mede('mesa');
     await abre(m.jf);
     for (const i of [0, 1, 2]) await clica(`.mtb [data-mt="${i}"]`), mede('ficha ' + i);
+    await conta();
+    mede('conta');
+    q('#hm').remove();
+    m.mestre();
+    await tela(m.c);
+    mede('tela da mesa');
+    document.body.classList.remove('mtela');
     igual(largo, []);
   });
 
-  return async () => {
+  teste('Dados: fórmula com vários termos, e crítico só no primeiro', async () => {
+    sorte(20);
+    const t = (s) => (rola(s) || {}).t;
+    igual([t('2d6+2d8'), t('2d6+1d8+3'), t('d20-2'), t('1d4 − 1d4'), t('3'), t('2d6x'), t('101d6'), t('')], [28, 23, 18, 0, undefined, undefined, undefined, undefined]);
+    igual('Dano 2d6 + 1d8+3 de corte e 1d4'.match(FORM), ['2d6 + 1d8+3', '1d4']);
+    igual([vezes('2d6+1d8+3', 3), vezes('d8+2', 2)], ['6d6+1d8+3', '2d8+2']);
+    igual([{ crítico: '19' }, { crítico: 'x3' }, { crítico: '19/x3' }, { crítico: '18', multiplicador: 'x4' }, {}].map(critDe), [{ lim: 19, mul: 2 }, { lim: 20, mul: 3 }, { lim: 19, mul: 3 }, { lim: 18, mul: 4 }, null]);
+  });
+
+  teste('Atacar: rola o teste antes e multiplica o dano no crítico', async () => {
+    await abre(await ficha('Ana', { per: { Luta: { t: 5, o: 0 } }, atq: [{ nome: 'Golpe', teste: 'Luta', dano: '2d6+1d8+1', crítico: '19', multiplicador: '3', atributo: 'Força' }] }));
+    sorte(20);
+    await clica('[data-atk]');
+    certo(/dano crítico x3 6d6\+1d8\+1\+1/.test(LOG[0]) && /= <b>46<\/b>/.test(LOG[0]), 'dano: ' + LOG[0]);
+    certo(/crítico x3/.test(LOG[1]) && /Golpe \(Luta\)|Golpe/.test(LOG[1]), 'teste: ' + LOG[1]);
+    sorte(10);
+    await clica('[data-atk]');
+    certo(!/crítico/.test(LOG[0] + LOG[1]) && /2d6\+1d8\+1\+1/.test(LOG[0]), 'crítico sem tirar 19: ' + LOG[0]);
+  });
+
+  teste('Proteção vestida soma na Defesa; carga demais tira 5', async () => {
+    const id = await ficha('Ana', { per: { Furtividade: { t: 5, o: 0 }, Luta: { t: 5, o: 0 } } });
+    await abre(id);
+    await clica('[data-tab="inv"]');
+    f.inv.push({ item: 'Colete', defesa: '5', espaços: '2' }, { item: 'Escudo', descrição: 'Defesa +2. Texto', espaços: '2' }, { item: 'Armadura', defesa: '10', espaços: '1' });
+    panel();
+    const def = () => +q('[data-d="def"]').textContent,
+      veste = async (n) => clica(`[data-ves="${f.inv.findIndex((x) => x.item == n)}"]`);
+    igual(def(), 12);
+    await veste('Colete');
+    await veste('Escudo');
+    igual(def(), 19, 'colete e escudo');
+    await veste('Armadura');
+    igual([def(), f.inv.filter((x) => x.ves).map((x) => x.item)], [24, ['Armadura', 'Escudo']], 'uma proteção por vez');
+    igual([bon('Furtividade'), bon('Luta')], [5, 5]);
+    f.inv.push({ item: 'Caixa', espaços: '1' });
+    panel();
+    upd();
+    igual([def(), bon('Furtividade'), bon('Luta')], [19, 0, 5], 'sobrecarga');
+    certo(/−5 na Defesa/.test(q('#carga').textContent), 'não avisou');
+    escreve('[data-k="exc"]', '3');
+    igual([def(), bon('Furtividade')], [24, 5], 'limite extra');
+    await flush();
+    igual([defDe(banco(id).data), banco(id).data.inv.find((x) => x.item == 'Armadura').ves], [24, true]);
+  });
+
+  teste('Criar: rituais do ocultista e NEX mais alto, com as escolhas em sequência', async () => {
+    wiz(true);
+    Object.assign(W, { attr: { AGI: 2, FOR: 1, INT: 2, PRE: 2, VIG: 2 }, origem: 'Origem de teste', classe: 'Ocultista', step: 4 });
+    wiz();
+    escreve('[data-wi="nome"]', 'Eva');
+    escreve('[data-wi="nex"]', '20%', 'change');
+    const b = $$('[data-a^="w:r:"]').length;
+    igual(b, 4, 'só os de 1º círculo');
+    for (let i = 0; i < 3; i++) await clica($$('[data-a^="w:r:"]')[i]);
+    certo($$('[data-a^="w:r:"]')[3].disabled, 'deixou escolher quatro');
+    igual([q('[data-wi="nome"]').value, q('[data-wi="nex"]').value], ['Eva', '20%'], 'perdeu o que foi escrito');
+    await clica('#wfin', 60);
+    igual([f.rit.length, f.rit[0]['círculo'], f.nex], [3, '1', '5%']);
+    certo(/Faltam 3 aumentos/.test(q('#hm').textContent), 'não disse quantos faltam');
+    await clica('#nub');
+    igual([f.nex, !!q('#nud')], ['10%', true]);
+    await clica('#nud');
+    igual([f.nex, q('#hm'), f.pv[0]], ['20%', null, f.pv[1]]);
+  });
+
+  teste('Dois aparelhos: a ficha junta as duas mudanças', async () => {
+    const id = await ficha('Ana', { origem: 'a', hab: [{ nome: 'H1', descrição: 'x' }], inv: [{ item: 'Corda' }, { item: 'Lanterna' }], desc: 'Primeira linha.' });
+    await abre(id);
+    await flush();
+    const outro = async (muda) => {
+      const d = JSON.parse(JSON.stringify(banco(id).data));
+      muda(d);
+      await sb.from('fichas').update({ nome: d.nome, data: d }).eq('id', id);
+    };
+    f.pv[0] = 10;
+    await save();
+    await outro((d) => {
+      d.pv[0] -= 4;
+      d.origem = 'do outro';
+      d.hab.push({ nome: 'H2', descrição: 'nova' });
+      d.inv = [{ item: 'Lanterna', usos: '3' }];
+      d.desc += '\nEscrito lá, com texto comprido o bastante para juntar.';
+      d.nome = 'Nome do outro';
+    });
+    f.pv[0] -= 1;
+    f.hab[0].descrição = 'mudei aqui';
+    f.inv.push({ item: 'Mapa' });
+    f.desc += '\nEscrito aqui, também com texto comprido.';
+    avisos();
+    escreve('[data-k="nome"]', 'Meu nome');
+    await flush();
+    const d = banco(id).data;
+    igual([d.pv[0], d.origem, d.nome], [5, 'do outro', 'Meu nome']);
+    igual(d.hab.map((x) => [x.nome, x.descrição]), [['H1', 'mudei aqui'], ['H2', 'nova']]);
+    igual(d.inv.map((x) => [x.item, x.usos]).sort(), [['Lanterna', '3'], ['Mapa', undefined]]);
+    certo(/Escrito lá/.test(d.desc) && /Escrito aqui/.test(d.desc), 'texto: ' + d.desc);
+    certo(/Mudou nos dois aparelhos.*ficou “Meu nome”.*“Nome do outro”/.test(avisos()), 'não avisou do conflito');
+    igual([q('[data-k="pv.0"]').value, q('[data-k="origem"]').value], ['5', 'do outro'], 'a tela');
+    // só o outro mudou: a tela parada recebe sozinha, sem gravar nada por cima
+    await outro((x) => (x.origem = 'de novo'));
+    await puxa();
+    igual([f.origem, dirty, banco(id).data.origem], ['de novo', false, 'de novo']);
+  });
+
+  teste('Dois aparelhos: o mesmo dano nos dois soma; resposta perdida não conta duas vezes', async () => {
+    const m = await mesa('Z');
+    m.jogador();
+    await abre(m.jf);
+    f.pv[0] = 20;
+    await save();
+    await sb.rpc('ajustar_ficha', { p_ficha: m.jf, p_campo: 'pv', p_delta: -5 });
+    f.pv[0] -= 5;
+    await save();
+    igual([pvDe(m.jf), f.pv[0]], [10, 10]);
+    window.__semResposta = true;
+    f.pv[0] -= 3;
+    await save();
+    igual([pvDe(m.jf), FILA.size], [7, 1], 'gravou sem a tela saber');
+    f.pv[0] -= 1;
+    retenta();
+    await svQ;
+    igual([pvDe(m.jf), f.pv[0], FILA.size], [6, 6, 0]);
+    m.mestre();
+    await kview(m.c, 'agentes');
+    K.c.data.combates = [{ id: 'c', nome: 'C', rodada: 1, turno: 0, part: [{ id: 'p', tipo: 'livre', nome: 'X', pv: [50, 50] }] }];
+    ksave();
+    await kfl();
+    window.__semResposta = true;
+    K.c.data.combates[0].part[0].pv[0] = 40;
+    ksave();
+    await kfl();
+    ksave();
+    await kfl();
+    igual([m.dados().combates[0].part[0].pv[0], K.c.data.combates[0].part[0].pv[0]], [40, 40]);
+  });
+
+  teste('Dois aparelhos: redesenhar não tira o cursor do campo', async () => {
+    const id = await ficha('Ana');
+    await abre(id);
+    await flush();
+    if (innerWidth <= 700) await clica('#topm');
+    const e = q('[data-k="origem"]');
+    e.focus();
+    escreve('[data-k="origem"]', 'escrevendo');
+    e.setSelectionRange(3, 3);
+    const d = JSON.parse(JSON.stringify(banco(id).data));
+    d.jogador = 'Outro';
+    await sb.from('fichas').update({ data: d }).eq('id', id);
+    await flush();
+    const a = document.activeElement;
+    igual([a.dataset.k, a.value, a.selectionStart, q('[data-k="jogador"]').value], ['origem', 'escrevendo', 3, 'Outro']);
+  });
+
+  teste('Dois aparelhos: a campanha junta sessões, pistas e combate', async () => {
+    const m = await mesa('M');
+    await kview(m.c, 'sessoes');
+    await clica('[data-a="k:bl:add:sessoes"]', 60);
+    escreve('[data-kb$="|titulo"]', 'Minha sessão');
+    const c = JSON.parse(JSON.stringify(m.dados()));
+    c.notas = 'Escrito no outro aparelho';
+    c.pistas = [{ id: 'p1', titulo: 'Pista do outro', texto: '' }];
+    await sb.from('campanhas').update({ data: c }).eq('id', m.c);
+    await kfl();
+    const d = m.dados();
+    igual([d.notas, d.pistas.length, d.sessoes.length, d.sessoes[0].titulo], ['Escrito no outro aparelho', 1, 1, 'Minha sessão']);
+    d.notas = 'Mudou de novo';
+    __db.campanhas.find((x) => x.id == m.c).updated_at = '2099-01-01';
+    await kpuxa();
+    igual(K.c.data.notas, 'Mudou de novo');
+  });
+
+  teste('Sessão vencida: entra de novo sem perder o que estava escrito', async () => {
+    const eu = U.id,
+      id = await ficha('Ana');
+    await abre(id);
+    __fimSessao();
+    await ate(() => q('#sfd'), 'janela de entrar de novo');
+    f.origem = 'não perder';
+    await save();
+    igual([banco(id).data.origem, FILA.size, q('#st').textContent], ['', 1, 'entre de novo para salvar']);
+    const entra = async (em, s) => {
+      q('#sfe').value = em;
+      q('#sfp').value = s;
+      await clica('#sfb', 60);
+    };
+    await entra(eu + '@teste.invalid', 'errada');
+    igual(q('#sfm').textContent, 'E-mail ou senha incorretos.');
+    await entra('outra@teste.invalid', 'certa');
+    certo(/outra conta/.test(q('#sfm').textContent), 'aceitou outra conta');
+    await entra(eu + '@teste.invalid', 'certa');
+    await ate(() => banco(id).data.origem == 'não perder', 'salvar depois de entrar');
+    igual([q('#sfd'), FILA.size], [null, 0]);
+  });
+
+  teste('Erro que não é de internet não vira “Sem conexão”', async () => {
+    await ficha('Ana');
+    await list();
+    const de = sb.from;
+    sb.from = () => ({ select: () => ({ order: async () => ({ data: null, error: { message: 'JWT expired' } }) }) });
+    await list();
+    sb.from = de;
+    igual([OFF, q('.bkpw b')?.textContent == 'Sem conexão.', $$('.card[data-open]').length], [false, false, 1]);
+    certo(/sessão venceu/.test(avisos()), 'não explicou o erro');
+  });
+
+  teste('Backup completo: leva tudo e volta com a campanha apontando para as cópias', async () => {
+    const a = await ficha('Ana', { foto: 'https://x.invalid/storage/v1/object/public/fotos/u/f.jpg' });
+    await sb.from('homebrew').insert({ tipo: 'item', nome: 'HB', data: { nome: 'HB' } });
+    await sb.from('campanhas').insert({ nome: 'Camp', data: { agentes: [a], combates: [{ id: 'c1', nome: 'Luta', rodada: 2, turno: 0, part: [{ id: 'p1', tipo: 'agente', ref: a, nome: 'Ana', ini: 3 }] }] } });
+    // o banco de teste dá ids curtos; o backup de verdade usa uuid
+    const uuid = '11111111-2222-3333-4444-555555555555';
+    const cria = URL.createObjectURL,
+      busca0 = window.fetch;
+    let blob;
+    URL.createObjectURL = (b) => ((blob = b), cria.call(URL, b));
+    window.fetch = async (u) => (/fotos/.test(u) ? new Response(new Blob(['foto'], { type: 'image/jpeg' })) : busca0(u));
+    const clique = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = () => {};
+    await backupTodos();
+    HTMLAnchorElement.prototype.click = clique;
+    URL.createObjectURL = cria;
+    window.fetch = busca0;
+    const o = JSON.parse((await blob.text()).replaceAll(a, uuid));
+    igual([o.agentes.length, o.homebrew.length, o.campanhas.length, /^data:image\/jpeg/.test(o.agentes[0].foto)], [1, 1, 1, true]);
+    __como('nova');
+    await list();
+    const d = new DataTransfer();
+    d.items.add(new File([JSON.stringify(o)], 'b.json'));
+    q('#imp').files = d.files;
+    q('#imp').dispatchEvent(new Event('change', { bubbles: true }));
+    await responde(true);
+    await ate(() => __db.campanhas.some((x) => x.user_id == 'nova'), 'importar a campanha');
+    const n = __db.fichas.find((x) => x.user_id == 'nova'),
+      c = __db.campanhas.find((x) => x.user_id == 'nova').data;
+    igual([c.agentes, c.combates[0].part[0].ref, c.combates[0].rodada, /^https/.test(n.data.foto)], [[n.id], n.id, 2, true]);
+    igual(__db.homebrew.filter((x) => x.user_id == 'nova').length, 1);
+  });
+
+  teste('Versões da campanha: restaura e desfaz', async () => {
+    window.__intervalo = 0;
+    const m = await mesa('N');
+    await kview(m.c, 'agentes');
+    K.c.data.desc = 'primeira';
+    ksave();
+    await kfl();
+    K.c.data.desc = 'segunda';
+    ksave();
+    await kfl();
+    await clica('[data-a="k:edit"]');
+    await clica('#kdv', 80);
+    const v = __db.versoes_campanha.find((x) => x.data.desc == 'primeira');
+    await clica(`[data-vr="${v.id}"]`, 80);
+    await kfl();
+    igual(m.dados().desc, 'primeira');
+    await clica('.toast.und button', 60);
+    await kfl();
+    igual(m.dados().desc, 'segunda');
+    window.__intervalo = undefined;
+  });
+
+  teste('Imprimir: sai a ficha inteira, com o que está nas outras abas', async () => {
+    await abre(
+      await ficha('Ana <b>', {
+        atq: [{ nome: 'ATQ1', dano: '1d6' }],
+        hab: [{ nome: 'HAB1', descrição: 'texto hab' }],
+        rit: [{ nome: 'RIT1', efeito: 'texto rit' }],
+        inv: [{ item: 'INV1', espaços: '2' }],
+        historico: 'HISTORIA1',
+        diario: [{ d: '2026-01-02', t: 'DIARIO1' }],
+      }),
+    );
+    dispatchEvent(new Event('beforeprint'));
+    const t = q('#papel').textContent;
+    igual('Ana <b>,ATQ1,HAB1,texto hab,RIT1,texto rit,INV1,HISTORIA1,DIARIO1,02/01/2026,Furtividade'.split(',').filter((x) => !t.includes(x)), []);
+    igual(q('#papel').querySelectorAll('.ppe>div').length, 28);
+    dispatchEvent(new Event('afterprint'));
+    igual([q('#papel'), document.body.classList.contains('imp')], [null, false]);
+  });
+
+  teste('Celular: a ficha começa logo e o topo abre para editar', async () => {
+    const m = await mesa('O');
+    m.jogador();
+    await abre(m.jf);
+    await ate(() => !q('#mst').hidden, 'tira da mesa');
+    if (innerWidth > 700) return igual([getComputedStyle(q('.topm')).display, getComputedStyle(q('.top')).display], ['none', 'flex']);
+    const y = Math.round(q('.cols').getBoundingClientRect().top + scrollY);
+    certo(y <= 330, 'o conteúdo começa em ' + y);
+    igual(getComputedStyle(q('.top')).display, 'none');
+    await clica('#topm');
+    igual(getComputedStyle(q('.top')).display, 'flex');
+    escreve('[data-k="nome"]', 'Trocado');
+    igual(q('#topm b').textContent, 'Trocado');
+    await clica('.mtb [data-mt="1"]');
+    certo($$('.bxs').some((e) => e.offsetParent && e.textContent.includes('Próximo teste')), 'sem o próximo teste nas perícias');
+  });
+
+  // mestre no combate com a ficha de um jogador e ameaças
+  const luta = async (n, am = 1, extra) => {
+    const m = await mesa(n, extra);
+    await kview(m.c, 'combates');
+    await clica('[data-a="k:cmb"]');
+    if (am) {
+      await clica('[data-a="k:cm:add"]', 60);
+      escreve('#cs', 't:0');
+      escreve('#cq', String(am));
+      await clica('#cadd');
+    }
+    return { ...m, ag: K.cm.part[0], am: K.cm.part.slice(1) };
+  };
+
+  teste('Ataques de ameaça: lê os formatos do catálogo e do homebrew', async () => {
+    const le = (s) => leAtaque(s).map((a) => [a.nome, a.n, a.b, a.D.map((x) => x.f + ' ' + x.tipo).join(' + '), a.lim, a.mul]);
+    igual(le('PADRÃO – Agredir: GARRAS — Corpo a corpo, 2x — Teste 5d20+40 — Dano 4d10 Sangue — 30 Sangue — Crítico x3'), [['GARRAS', 5, 40, '4d10 sangue + 30 sangue', 20, 3]]);
+    igual(le('PADRÃO – Agredir: A — Corpo a corpo — Teste 4d20+10 — Dano 1d8 Corte — 5 Corte; B — Corpo a corpo, 2x — Teste 4d20+10 — Dano 1d6 Corte — 5 Corte, crítico 19'), [
+      ['A', 4, 10, '1d8 corte + 5 corte', 20, 1],
+      ['B', 4, 10, '1d6 corte + 5 corte', 19, 2],
+    ]);
+    igual(le('X: Y — Distância (Curto), 2x — Teste 5d20+25 — Dano 3d6 Morte — 30 Morte + 3d8 Mental'), [['Y', 5, 25, '3d6 morte + 30 morte + 3d8 mental', 20, 1]]);
+    igual(le('X: Y — Corpo a corpo — Teste 3d20 — Dano 2d8 Impacto — 8 Impacto, + 2d12 Morte')[0][3], '2d8 impacto + 8 impacto + 2d12 morte');
+    igual(le('Garras: Corpo a corpo — Teste 3d20+10 — Dano 2d8+5'), [['Garras', 3, 10, '2d8  + 5 ', 20, 1]]);
+    igual(le('Mordida: Corpo a corpo - Teste 2d20+5 - Dano 1d6+2 perfuração (veneno DT 15)'), [['Mordida', 2, 5, '1d6 perfuracao + 2 perfuracao', 20, 1]]);
+    igual([le('PADRÃO – Agredir: Z — Corpo a corpo — Teste ? — Dano ?'), le('texto solto')], [[], []]);
+  });
+
+  teste('Ameaça ataca: compara com a Defesa, aplica o dano e desfaz', async () => {
+    const m = await luta('P', 1, { res: 'corte 3' }),
+      antes = pvDe(m.jf);
+    sorte(20);
+    await clica(`[data-a="k:cm:atk:${m.am[0].id}"]`);
+    certo(/Defesa 12/.test(q('#akf').textContent), 'defesa do alvo: ' + q('#akf').textContent);
+    escreve('#akm', true);
+    await clica('#ako');
+    // 1d8 dobrado no crítico (16) + 4 de corte, menos a resistência 3, mais 6 de morte
+    igual(q('#dnf').value, '23', q('#akr').textContent);
+    certo(/crítico x2/.test(q('#akr').textContent), 'sem crítico');
+    await clica('#akb');
+    q('#hm').remove();
+    await kfl();
+    igual(pvDe(m.jf), antes - 23);
+    certo(/ataca Bia P: acerto crítico, 23 de dano/.test(__db.rolagens.at(-1).texto), 'mesa: ' + __db.rolagens.at(-1).texto);
+    await clica('.toast.und button');
+    await kfl();
+    igual(pvDe(m.jf), antes, 'desfazer');
+    sorte(1);
+    await clica(`[data-a="k:cm:atk:${m.am[0].id}"]`);
+    await clica('#ako');
+    igual([/errou/.test(q('#akr').textContent), q('#dnf').value], [true, '']);
+  });
+
+  teste('Dano em área: metade, resistência de cada um e um desfazer só', async () => {
+    const m = await luta('Q', 2),
+      antes = pvDe(m.jf);
+    await clica('[data-a="k:cm:area"]');
+    escreve('#dnv', '31', 'change');
+    escreve('#dnt', 'sangue', 'change');
+    for (const p of m.am) await clica(`[data-ar="${p.id}"]`);
+    await clica(`[data-am="${m.ag.id}"]`);
+    igual(q(`[data-av="${m.am[0].id}"]`).textContent, '−11 PV (resistência 20)');
+    await clica('#dnb');
+    await kfl();
+    igual([m.am.map((p) => p.pv[0]), pvDe(m.jf)], [[89, 89], antes - 15]);
+    await clica('.toast.und button');
+    await kfl();
+    igual([m.am.map((p) => p.pv[0]), pvDe(m.jf)], [[100, 100], antes]);
+  });
+
+  teste('Combate: desfazer toques, remover e zerar; voltar o turno', async () => {
+    const m = await luta('R', 2),
+      [a, b] = m.am;
+    for (let i = 0; i < 3; i++) await clica(`[data-a="k:cm:hp:${a.id}:pv:-5"]`);
+    certo(/−15 PV/.test(q('.toast.und').textContent), 'juntou: ' + q('.toast.und').textContent);
+    await clica('.toast.und button');
+    igual(a.pv[0], 100);
+    m.ag.ini = 30;
+    a.ini = 20;
+    b.ini = 10;
+    K.cm.turno = 1;
+    kcmv(K.cm.id);
+    await clica(`[data-a="k:cm:rm:${m.ag.id}"]`);
+    igual([K.cm.part.length, kord()[K.cm.turno].id], [2, a.id]);
+    await clica('.toast.und button');
+    igual([K.cm.part.length, kord()[K.cm.turno].id], [3, a.id]);
+    await clica('[data-a="k:cm:zero"]');
+    igual(K.cm.part.length, 0);
+    await clica('.toast.und button');
+    igual(K.cm.part.length, 3);
+    // efeito de 1 rodada que acaba ao passar o turno volta quando o turno volta
+    K.cm.turno = 0;
+    K.cm.ef = [{ id: 'e1', nome: 'Lento', alvo: m.ag.id, rest: 1, em: a.id, cond: true }];
+    await kcondSet(m.ag, 'Lento', true);
+    await clica('[data-a="k:cm:next"]', 60);
+    igual([K.cm.ef.length, banco(m.jf).data.cond], [0, []]);
+    await clica('[data-a="k:cm:prev"]', 60);
+    igual([K.cm.turno, K.cm.ef.length, banco(m.jf).data.cond], [0, 1, ['Lento']]);
+    K.cm.rodada = 1;
+    await clica('[data-a="k:cm:prev"]');
+    igual([K.cm.turno, K.cm.rodada], [0, 1], 'voltou antes do começo');
+    K.c.data.combates.unshift({ id: 'outro', nome: 'Outro', rodada: 1, turno: 0, part: [] });
+    await kact('k:tab:combates');
+    // dois toques seguidos, antes de a tela mudar
+    const x = q('[data-a="k:cm:del:outro"]');
+    x.dataset.held = '1';
+    x.click();
+    x.dataset.held = '1';
+    x.click();
+    await espera(60);
+    igual(K.c.data.combates.map((y) => y.nome), ['Combate 1'], 'apagou mais do que devia');
+    await clica('[data-a^="k:cm:del"]', 60);
+    igual(K.c.data.combates.length, 0);
+    await clica('.toast.und button', 60);
+    igual(K.c.data.combates.length, 1);
+  });
+
+  teste('Combate no celular: barra do turno presa e cartões curtos', async () => {
+    await luta('S', 7);
+    igual(getComputedStyle(q('.cmf')).position, 'sticky');
+    const alt = q('main').scrollHeight;
+    if (innerWidth <= 900) {
+      certo(alt < 1250, '8 participantes ocupam ' + alt + ' px');
+      const c = $$('.cmr.min')[0];
+      igual(getComputedStyle(c.querySelector('.hp')).display, 'none');
+      await clica(c.querySelector('.cmn'));
+      certo(getComputedStyle(c.querySelector('.hp')).display != 'none', 'não abriu');
+    } else certo(!$$('.cmr .hp').some((e) => getComputedStyle(e).display == 'none'), 'no PC tem que aparecer tudo');
+  });
+
+  teste('Iniciativa: cada jogador rola a sua e a ordem se ajeita', async () => {
+    const m = await luta('T');
+    sorte(5);
+    await clica('[data-a="k:cm:roll"]');
+    await responde(true);
+    await kfl();
+    igual([m.ag.esp, kord()[0].id], [true, m.am[0].id]);
+    certo(/Esperando: Bia T/.test(q('.cmf').textContent), 'não diz quem falta');
+    m.jogador();
+    await abre(m.jf);
+    sorte(20);
+    await clica(await ate(() => q('[data-pdi]'), 'pedido na ficha'), 80);
+    igual(__db.rolagens.at(-1).total, 20);
+    m.mestre();
+    await kload();
+    await combate(m.c + '|' + m.dados().combates[0].id);
+    await aoVivo();
+    await kfl();
+    const p = K.cm.part[0];
+    igual([p.ini, p.esp, kord()[K.cm.turno].id, m.dados().pedido], [20, undefined, p.id, null]);
+    // de novo, mas o mestre rola por quem não respondeu
+    await clica('[data-a="k:cm:roll"]');
+    await responde(true);
+    await clica('[data-a="k:cm:inip"]');
+    igual([K.cm.part.some((x) => x.esp), q('[data-a="k:cm:inip"]')], [false, null]);
+  });
+
+  teste('Ritual no combate: vira efeito, sustenta com PE e o jogador encerra', async () => {
+    const m = await luta('U', 1, { rit: [{ nome: 'Véu', círculo: '1', duração: 'sustentada' }] });
+    K.c.data.ativo = K.cm.id;
+    ksave();
+    await kfl();
+    m.jogador();
+    await abre(m.jf);
+    await ate(() => MSD, 'mesa na ficha');
+    await clica('[data-tab="rit"]');
+    f.pe[0] = 5;
+    await clica('[data-conj]');
+    igual(q('#cjd').value, 'sustentada');
+    escreve('#cja', m.am[0].id);
+    await clica('#cjb', 80);
+    igual(m.dados().combates[0].ef.map((e) => [e.nome, e.alvo, e.t, e.rest]), [['Véu', m.am[0].id, 'sus', null]]);
+    await ate(() => /Véu em Ameaça 1 \(sustentado\)/.test(q('#mst').textContent), 'efeito na tira');
+    igual(f.pe[0], 4);
+    const b = await ate(() => q('[data-esu]'), 'botão de sustentar na sua vez');
+    b.click();
+    igual(f.pe[0], 3);
+    m.mestre();
+    await kload();
+    await combate(m.c + '|' + m.dados().combates[0].id);
+    certo(/Véu \(sustentado\)/.test(q('main').textContent), 'o mestre não vê');
+    await clica('[data-a="k:cm:next"]');
+    await clica('[data-a="k:cm:next"]');
+    igual(K.cm.ef.length, 1, 'sustentado não conta rodada');
+    await kfl();
+    m.jogador();
+    await abre(m.jf);
+    await clica('[data-eff]', 80);
+    igual(m.dados().combates[0].ef.length, 0);
+  });
+
+  teste('Pista com teste: só quem passa recebe', async () => {
+    const m = await mesa('V');
+    await kview(m.c, 'pistas');
+    await clica('[data-a="k:bl:add:pistas"]', 60);
+    escreve('[data-kb$="|titulo"]', 'Diário rasgado');
+    escreve('[data-kb$="|per"]', 'Luta', 'change');
+    escreve('[data-kb$="|dt"]', '15');
+    await clica('[data-a^="k:bl:teste"]', 100);
+    certo(/pista “Diário rasgado”/.test(q('#pdr').textContent), 'mestre: ' + q('#pdr').textContent);
+    const ve = async () => (await sb.rpc('diario_mesa', { p_campanha: m.c })).data.pistas.length;
+    m.jogador();
+    igual(await ve(), 0);
+    await abre(m.jf);
+    sorte(5);
+    await clica(await ate(() => q('[data-pdi]'), 'pedido'), 80);
+    igual(await ve(), 0, 'falhou e recebeu');
+    m.mestre();
+    await kpuxa();
+    await kview(m.c, 'pistas');
+    await clica('[data-a^="k:bl:teste"]', 100);
+    m.jogador();
+    await abre(m.jf);
+    sorte(20);
+    await clica(await ate(() => q('[data-pdi]'), 'pedido de novo'), 80);
+    igual(await ve(), 1, 'passou e não recebeu');
+    m.mestre();
+    await kpuxa();
+    await kview(m.c, 'pistas');
+    igual([q('[data-kbq]').value, q('[data-a^="k:bl:para"]').classList.contains('on')], ['s', true]);
+    await clica('[data-a^="k:bl:para"]', 60);
+    await kfl();
+    m.jogador();
+    igual(await ve(), 0, 'tirar a pista de alguém');
+    m.mestre();
+    escreve('[data-kbq]', 't', 'change');
+    await espera(60);
+    await kfl();
+    m.jogador();
+    igual(await ve(), 1, 'todos veem');
+  });
+
+  teste('Fim de missão: jogador e agente do mestre recebem NEX e prestígio', async () => {
+    const m = await mesa('W'),
+      meu = await ficha('Do mestre', { nex: '5%' });
+    m.dados().agentes = [meu];
+    await kload();
+    await kview(m.c, 'agentes');
+    await clica('[data-a="k:missao"]');
+    igual($$('[data-ms]').length, 2);
+    escreve('#msn', 'O <b>Farol');
+    escreve('#msp', '25');
+    await clica('#msb', 100);
+    igual([__db.entregas.at(-1).item, banco(meu).data.pend], [{ missao: { nome: 'O <b>Farol', nex: 1, pp: 25 } }, [{ nome: 'O <b>Farol', nex: 1, pp: 25 }]]);
+    const recebe = async (id, nex) => {
+      await abre(id);
+      await responde(true);
+      await ate(() => q('#nub'), 'escolhas do NEX');
+      await clica('#nub', 60);
+      await flush();
+      const d = banco(id).data;
+      igual([d.nex, d.prestigio, d.patente, (d.pend || []).length], [nex, 25, 'Operador', 0]);
+    };
+    await recebe(meu, '10%');
+    m.jogador();
+    await recebe(m.jf, '15%');
+    igual(__db.entregas.filter((e) => e.ficha_id == m.jf).length, 0);
+  });
+
+  teste('Próxima sessão: mestre marca, jogador responde, mestre vê', async () => {
+    const m = await mesa('X');
+    await kview(m.c, 'sessoes');
+    escreve('#pxq', '2099-05-06T20:00');
+    escreve('#pxo', 'Tragam dados');
+    await clica('[data-a="k:prox:ok"]', 100);
+    m.jogador();
+    await klist();
+    certo(/06\/05.*Tragam dados/.test(q('.pxt').textContent), 'data: ' + q('.pxt').textContent);
+    await clica('[data-prs*="|sim|"]', 60);
+    igual(q('[data-prs*="|sim|"]').getAttribute('aria-pressed'), 'true');
+    await klist();
+    certo(q('[data-prs*="|sim|"]').classList.contains('on'), 'não lembrou a resposta');
+    m.mestre();
+    await kload();
+    await kview(m.c, 'sessoes');
+    await ate(() => /Bia X.*Vou/.test(q('#pxr').textContent), 'resposta para o mestre');
+    igual(q('#pxq').value, '2099-05-06T20:00');
+    escreve('#pxq', '2099-05-07T20:00');
+    await clica('[data-a="k:prox:ok"]', 100);
+    await ate(() => /sem resposta/.test(q('#pxr').textContent), 'data nova pede resposta nova');
+  });
+
+  teste('Tela da mesa: turnos e pistas de todos, sem segredos', async () => {
+    const m = await luta('Y');
+    m.am[0].sec = true;
+    Object.assign(K.c.data, {
+      ativo: K.cm.id,
+      notas: 'SEGREDO',
+      pedido: { id: 'q', per: 'Luta', dt: 17, ver: false },
+      pistas: [
+        { id: '1', titulo: 'Para todos', texto: 'aberta', pub: true },
+        { id: '2', titulo: 'Só da Bia', texto: 'x', pub: true, so: true, para: [m.jf] },
+        { id: '3', titulo: 'Guardada', texto: 'x' },
+      ],
+    });
+    ksave();
+    await kfl();
+    await tela(m.c);
+    const t = q('#tela').textContent;
+    igual(['???', 'Bia Y', 'Para todos', 'Teste de Luta'].filter((x) => !t.includes(x)), []);
+    igual(['Ameaça 1', 'SEGREDO', 'Só da Bia', 'Guardada', '17'].filter((x) => t.includes(x)), []);
+    igual(getComputedStyle(q('header')).display, 'none');
+    igual(quais(), [m.c]);
+    document.body.classList.remove('mtela');
+  });
+
+  teste('Busca: acha agente, campanha, sessão, pista e homebrew da conta', async () => {
+    await ficha('Zoraide');
+    await sb.from('campanhas').insert({ nome: 'Zona Zero', data: { sessoes: [{ id: 's', titulo: 'Zepelim', texto: '' }], pistas: [{ id: 'p', titulo: 'Pista', texto: 'zinco' }] } });
+    await sb.from('homebrew').insert({ tipo: 'habilidade', nome: 'Zelo', data: { nome: 'Zelo', texto: '' } });
+    await clica('nav a[data-a="busca"]', 80);
+    const acha = (t) => {
+      escreve('#bq', t);
+      return $$('.bhit.meu b').map((x) => x.textContent);
+    };
+    igual([acha('zoraide'), acha('zona zero'), acha('zepelim'), acha('zinco'), acha('zelo')], [['Zoraide'], ['Zona Zero', 'Pista', 'Zepelim'], ['Zepelim'], ['Pista'], ['Zelo']]);
+    acha('zepelim');
+    await clica('.bhit.meu', 100);
+    igual([K.c.nome, K.tab], ['Zona Zero', 'sessoes']);
+    await clica('nav a[data-a="busca"]', 80);
+    acha('zoraide');
+    await clica('.bhit.meu', 60);
+    igual(f.nome, 'Zoraide');
+  });
+
+  teste('Conta: troca a senha, limpa fotos sem uso e apaga tudo', async () => {
+    const eu = U.id,
+      velha = '2020-01-01T00:00:00Z',
+      nome = (n) => n.repeat(8) + '-1111-1111-1111-111111111111.jpg',
+      foto = (n, em) => ({ name: eu + '/' + nome(n), created_at: em, metadata: { size: 1e6 } });
+    window.__fotos = [foto('a', velha), foto('b', velha), foto('c', new Date().toISOString()), { ...foto('d', velha), name: 'outro/' + nome('d') }];
+    await ficha('Ana', { foto: 'https://x.invalid/fotos/' + eu + '/' + nome('a') });
+    await list();
+    await clica('[data-a="conta"]');
+    escreve('#ctp', 'errada');
+    escreve('#ctn', 'nova-senha');
+    avisos();
+    await clica('#ctb', 60);
+    certo(/atual está errada/.test(avisos()), 'aceitou a senha errada');
+    escreve('#ctp', 'certa');
+    await clica('#ctb', 60);
+    certo(__pedidos.includes('senha nova-senha'), 'não trocou');
+    await clica('[data-a="conta"]');
+    await clica('#ctf', 60);
+    await responde(true);
+    igual(__fotos.map((x) => x.name[x.name.indexOf('/') + 1]), ['a', 'c', 'd'], 'só a velha e sem uso');
+    await clica('#cta');
+    escreve('#apc', 'certa');
+    certo(q('#apb').disabled, 'liberou sem escrever APAGAR');
+    escreve('#apt', 'APAGAR');
+    await clica('#apb', 100);
+    igual([__db.fichas.filter((x) => x.user_id == eu).length, __fotos.length, U, !!q('.auth-box')], [0, 1, null, true]);
+  });
+
+  teste('Sair com mudança sem salvar pergunta antes', async () => {
+    const id = await ficha('Ana');
+    await abre(id);
+    __rede = false;
+    escreve('[data-k="origem"]', 'pendente');
+    sair();
+    await responde(false);
+    igual([!!U, FILA.size], [true, 1]);
+    __rede = true;
+    await flush();
+    igual([banco(id).data.origem, FILA.size], ['pendente', 0]);
+    await sair();
+    igual([U, HB, F.length], [null, null, 0]);
+  });
+
+  // parte e de: roda só um pedaço da lista; filtro: só os testes com esse texto no nome
+  return async (parte = 0, de = 1, filtro = '') => {
     const R = [],
       erros = [];
     addEventListener('error', (e) => e.message && erros.push(e.message));
     addEventListener('unhandledrejection', (e) => erros.push(String((e.reason && e.reason.stack) || e.reason).slice(0, 300)));
     let n = 0;
     for (const t of T) {
+      if (n++ % de != parte || !new RegExp(filtro, 'i').test(t.nome)) continue;
       localStorage.clear();
       sorte(0);
       erros.length = 0;
       window.__rede = true;
       $$('.toast,#hm,dialog').forEach((x) => x.remove());
-      __como('conta' + ++n);
+      __como('conta' + n);
       HB = null;
+      dirty = SEMS = OFF = false;
+      FILA.clear();
+      KF.clear();
+      HIS = [];
       K = { list: null, c: null, fd: {}, cm: null, tab: 'agentes', err: '' };
       let erro = null;
       try {
@@ -633,7 +1337,7 @@ window.TESTES = (() => {
         await flush();
         await kfl();
       } catch (e) {}
-      R.push({ nome: t.nome, erro });
+      R.push({ n, nome: t.nome, erro });
     }
     return R;
   };

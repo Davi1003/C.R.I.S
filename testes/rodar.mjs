@@ -1,5 +1,6 @@
 // Roda os testes do C.R.I.S. num navegador invisível, no tamanho de PC e de celular.
 // Uso, na pasta do projeto: node testes/rodar.mjs
+// Só alguns: node testes/rodar.mjs combate (roda os que têm essa palavra no nome)
 // Precisa do Node 22 ou mais novo e do Edge, Chrome ou Brave. Não usa internet nem o seu banco.
 import http from 'http';
 import fs from 'fs';
@@ -48,7 +49,7 @@ await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
 const url = `http://127.0.0.1:${srv.address().port}/`,
   dorme = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function roda(nome, largura, altura) {
+async function roda(largura, altura, parte, de) {
   const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'cris-teste-')),
     nav = spawn(
       NAVEGADORES[0],
@@ -90,7 +91,7 @@ async function roda(nome, largura, altura) {
       await dorme(50);
       if (await js("typeof TESTES=='function' && !!document.querySelector('header')").catch(() => 0)) break;
     }
-    return { nome, res: await js('TESTES()') };
+    return await js(`TESTES(${parte}, ${de}, ${JSON.stringify(process.argv[2] || '')})`);
   } finally {
     ws?.close();
     nav.kill();
@@ -103,8 +104,15 @@ async function roda(nome, largura, altura) {
 
 let falhas = 0;
 try {
-  // os dois tamanhos ao mesmo tempo, cada um no seu navegador
-  for (const { nome, res } of await Promise.all([roda('PC (1300 px)', 1300, 900), roda('Celular (390 px)', 390, 844)])) {
+  // os dois tamanhos ao mesmo tempo, cada um dividido em partes, cada parte no seu navegador
+  const PARTES = 3,
+    tamanhos = [
+      ['PC (1300 px)', 1300, 900],
+      ['Celular (390 px)', 390, 844],
+    ].map(([nome, l, a]) => [nome, Promise.all(Array.from({ length: PARTES }, (_, i) => roda(l, a, i, PARTES)))]);
+  await Promise.all(tamanhos.map((x) => x[1]));
+  for (const [nome, p] of tamanhos) {
+    const res = (await p).flat().sort((a, b) => a.n - b.n);
     console.log('\n' + nome);
     for (const r of res) {
       if (r.erro) falhas++;

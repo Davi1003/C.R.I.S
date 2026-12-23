@@ -26,6 +26,7 @@
     origens: [{ nome: 'Origem de teste', poder: 'Poder de origem', texto: 'Texto.', pericias: 'Luta e Vontade' }],
     paranormais: [{ grupo: 'Energia', nome: 'Paranormal X', texto: 'Texto paranormal.' }],
     rituais: [
+      ...['Um', 'Dois', 'Três', 'Quatro'].map((n) => ({ nome: 'Inicial ' + n, circulo: 1, elemento: 'Morte', duracao: 'cena', efeito: 'Efeito.' })),
       { nome: 'Ritual de teste', circulo: 2, elemento: 'Sangue', normal: '2d6', discente: '4d6', verdadeiro: '', efeito: 'Efeito.\nDiscente (+3 PE): mais forte.\nVerdadeiro (+7 PE): muito mais forte.' },
     ],
     itens: [
@@ -40,5 +41,5 @@
   window.CRIS_DADOS.ameacas.forEach((a) => {
     window.CRIS_FICHAS[a.slug] = { a: [1, 1, 1, 1, 1], pv: 100, def: 15, des: '9m', res: 'Balístico 10, Sangue 20', vuln: 'Morte', imun: 'Dano de Fogo', per: 'Iniciativa 2d20+5', nota: '' };
   });
-  window.CRIS_ATAQUES = {};
+  window.CRIS_ATAQUES = { 'ameaca-1': ['PADRÃO – Agredir: GOLPE — Corpo a corpo, 2x — Teste 2d20+5 — Dano 1d8 Corte — 4 Corte, + 6 Morte, crítico 19'] };
 })();
